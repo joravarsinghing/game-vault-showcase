@@ -484,9 +484,12 @@
   .nfdot.active { background: #fff; }
   @media (max-width: 680px) { .nfdots { top: 20px; left: 18px; right: auto; bottom: auto; } .nfdot { width: 18px; height: 4px; } }
   .stats { gap: 10px; }
-  .stat { border-top: 0; padding: 4px 2px 0; }
-  .stat strong { font-weight: 800; }
-  .stat small { color: #9b9b9b; font-weight: 500; }
+  .statsrow { margin: 8px 0 4px; }
+  .stat { border: 1px solid #2a2a2a; background: #181818; border-radius: 6px; padding: 14px 16px; }
+  .ctile { border-color: #2a2a2a; background: #181818; border-radius: 6px; }
+  .stat strong { font-weight: 800; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; }
+  .stat small { color: #9b9b9b; font-weight: 500; font-size: 12.5px; }
+  @media (max-width: 680px) { .stat { padding: 10px 12px; } }
   /* Library toolbar */
   .toolbar { background: #181818; border: 1px solid #2a2a2a; border-radius: 8px; box-shadow: none; padding: 16px; }
   .toolbar .fld > span { color: #8f8f8f; font-weight: 700; }
@@ -554,7 +557,6 @@
 <main>
   <div id="preview" class="alert" hidden>Private local preview — eligible historical records, your platinum trophies and your must-play list. Not published.</div>
   <section id="nfTop" class="nftop" aria-label="Featured must-play games"></section>
-  <div class="stats" id="summary"></div>
   <section id="home" hidden><div id="homeBody"></div></section>
   <section id="collection">
     <div class="sectionhead"><h2 id="heading">Library</h2><small id="count" role="status" aria-live="polite"></small></div>
@@ -1251,7 +1253,7 @@ function renderStats(sec, games, enrichedReviews) {
       const ratio = r.value / maxVal;
       const g = svgEl('g');
       g.append(svgEl('title', {}, r.detail));
-      g.append(svgEl('rect', { x: ix, y: iy, width: iw, height: ih, rx: 8, fill: `rgb(${Math.round(28 + 58 * ratio)},${Math.round(25 + 44 * ratio)},${Math.round(21 + 27 * ratio)})`, stroke: '#40362a', 'stroke-width': 1 }));
+      g.append(svgEl('rect', { x: ix, y: iy, width: iw, height: ih, rx: 8, fill: `rgb(${Math.round(40 + 88 * ratio)},${Math.round(36 + 24 * ratio)},${Math.round(36 + 24 * ratio)})`, stroke: '#3a3a3a', 'stroke-width': 1 }));
       const pad = iw < 58 ? 5 : 10;
       const fs = Math.max(9, Math.min(16, Math.min(iw, ih) / (iw < 58 ? 5.2 : 4.8)));
       const maxChars = Math.max(4, Math.floor((iw - pad * 2) / (fs * 0.55)));
@@ -1415,6 +1417,17 @@ function buildNfCarousel(mp, gameById) {
   if (top.length === 1) { prev.style.display = 'none'; next.style.display = 'none'; dots.style.display = 'none'; }
   show(0); restart();
 }
+function buildSummary(games, reviews) {
+  const wrap = el('div', undefined, 'stats statsrow');
+  wrap.id = 'summary';
+  const items = [['Games', games.length], ['Platinums', games.filter(g => g.platinum === 1).length], ['Rated', reviews.filter(r => r.rating != null).length], ['Written reviews', reviews.filter(r => r.review_text).length]];
+  wrap.replaceChildren(...items.map(([label, v]) => {
+    const d = el('div', undefined, 'stat');
+    d.append(el('strong', String(v)), el('small', label));
+    return d;
+  }));
+  return wrap;
+}
 function renderHome(games, enrichedReviews, gameById) {
   const body = $('homeBody'); body.replaceChildren();
   const addBlock = (title, linkLabel, linkAction) => {
@@ -1463,6 +1476,7 @@ function renderHome(games, enrichedReviews, gameById) {
   }
   // Stats: four distinct visualizations (column chart, donut, heat tiles, treemap).
   const statsSec = addBlock('Stats', null, null);
+  statsSec.append(buildSummary(games, enrichedReviews));
   renderStats(statsSec, games, enrichedReviews);
   // Recent reviews.
   const revs = enrichedReviews.filter(r => r.review_text).sort((a, b) => String(b.review_date || '').localeCompare(String(a.review_date || '')) || String(a.title).localeCompare(String(b.title)));
@@ -1629,11 +1643,6 @@ function render() {
     const g = gameById.get(r.game_id) || {};
     return { ...g, ...r, id: r.game_id || g.id, game_id: r.game_id || g.id, cover_url: g.cover_url || r.cover_url, platinum: g.platinum === 1 || r.platinum === 1 ? 1 : 0 };
   });
-  $('summary').replaceChildren(...[['Games', games.length], ['Platinums', games.filter(g => g.platinum === 1).length], ['Rated', reviews.filter(r => r.rating != null).length], ['Written reviews', reviews.filter(r => r.review_text).length]].map(([label, v]) => {
-    const d = el('div', undefined, 'stat');
-    d.append(el('strong', String(v)), el('small', label));
-    return d;
-  }));
   const toolbar = document.querySelector('#collection .toolbar');
   const isHome = tab === 'home';
   $('seriesbar').hidden = true;
