@@ -90,6 +90,10 @@
   .seriesgrid { padding: 16px 16px 18px; }
   .seriesgroup.collapsed .seriesgrid { display: none; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; align-items: start; }
+  .liblist { display: flex; flex-direction: column; gap: 10px; }
+  .librow .mid { flex: 1; min-width: 0; }
+  .librow .mt { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .librow .ms { color: var(--muted); font-size: 12.5px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .card { min-width: 0; display: block; text-align: left; border: 0; background: none; padding: 0; min-height: 0; align-self: start; }
   .art { position: relative; aspect-ratio: 3 / 4; width: 100%; border-radius: 10px; overflow: hidden; background: linear-gradient(145deg, #323946, #15171b); display: grid; place-content: center; padding: 14px; text-align: center; border: 1px solid #40444c; }
   .art > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: center; }
@@ -382,6 +386,7 @@
         <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
       </select></label>
       <button id="clearfilters" class="clearfilters" type="button" hidden>Clear filters</button>
+      <button id="viewToggle" class="clearfilters" type="button" aria-pressed="false" title="Switch the library between the poster grid and a compact list">List view</button>
     </div>
     <div id="seriesbar" class="seriesbar" hidden>
       <span id="seriesSummary"></span>
@@ -752,6 +757,25 @@ function gameCard(g) {
   b.onclick = () => detail(g, b);
   return b;
 }
+let libView = 'grid';
+function gameRow(g) {
+  const b = el('button', undefined, 'mustrow librow'); b.type = 'button';
+  b.append(cover({ ...g, rating: null, status: null, review_text: null }, 'mcover'));
+  const mid = el('div', undefined, 'mid');
+  const mt = el('div', undefined, 'mt'); mt.append(titleWithPlat(g.title, g.platinum === 1)); mt.title = g.title; mid.append(mt);
+  const metaText = [g.status, g.genre, g.developer, g.release_year].filter(Boolean).join(' · ');
+  if (metaText) { const ms = el('div', metaText, 'ms'); ms.title = metaText; mid.append(ms); }
+  const pl = platformsOf(g);
+  if (pl.length) mid.append(platformGroup(pl, 'div', 'ms'));
+  b.append(mid);
+  if (g.rating != null) b.append(el('span', g.rating + '/10', 'tag rscore ' + scoreBand(g.rating)));
+  if (g.status) b.append(el('span', g.status, 'tag'));
+  b.onclick = () => detail(g, b);
+  return b;
+}
+function libraryItem(g) {
+  return libView === 'list' && tab === 'library' ? gameRow(g) : gameCard(g);
+}
 function reviewCard(g) {
   const b = el('button', undefined, 'reviewcard'); b.type = 'button';
   const strong = el('strong'); strong.append(titleWithPlat(g.title, g.platinum === 1));
@@ -1051,7 +1075,7 @@ function appendNextPage() {
   const start = $('items').children.length;
   if (start >= currentItems.length) return;
   const frag = document.createDocumentFragment();
-  for (const g of currentItems.slice(start, start + PAGE_SIZE)) frag.append(loadTab === 'reviews' ? reviewCard(g) : gameCard(g));
+  for (const g of currentItems.slice(start, start + PAGE_SIZE)) frag.append(loadTab === 'reviews' ? reviewCard(g) : libraryItem(g));
   $('items').append(frag);
   updateLoadMore();
 }
@@ -1140,10 +1164,10 @@ function renderSeriesGroups(list, kind) {
       head.setAttribute('aria-expanded', String(!collapse));
       updateSeriesToggleLabel();
     };
-    const panel = el('div', undefined, kind === 'reviews' ? 'reviewlist seriesgrid' : 'grid seriesgrid');
+    const panel = el('div', undefined, kind === 'reviews' ? 'reviewlist seriesgrid' : (libView === 'list' && tab === 'library' ? 'liblist seriesgrid' : 'grid seriesgrid'));
     panel.id = 'seriespanel-' + idx;
     panel.setAttribute('aria-labelledby', head.id);
-    sec.items.forEach(item => panel.append(kind === 'reviews' ? reviewCard(item) : gameCard(item)));
+    sec.items.forEach(item => panel.append(kind === 'reviews' ? reviewCard(item) : libraryItem(item)));
     group.append(head, panel); frag.append(group);
   });
   $('items').className = 'serieswrap';
@@ -1204,6 +1228,9 @@ function render() {
   if (!filtersFilled) { fillFilterOptions(games); filtersFilled = true; }
   const isPlatinumTab = tab === 'platinum';
   $('fldPlatinum').hidden = isPlatinumTab;
+  $('viewToggle').hidden = tab !== 'library';
+  $('viewToggle').setAttribute('aria-pressed', String(libView === 'list'));
+  $('viewToggle').textContent = libView === 'list' ? 'Grid view' : 'List view';
   const includePlatinum = !isPlatinumTab;
   const base = tab === 'reviews' ? enrichedReviews.filter(g => g.review_text) : isPlatinumTab ? games.filter(g => g.platinum === 1) : games;
   const active = filtersActive(includePlatinum);
@@ -1223,7 +1250,7 @@ function render() {
     return;
   }
   currentItems = filtered; loadTab = tab;
-  $('items').className = tab === 'reviews' ? 'reviewlist' : 'grid';
+  $('items').className = tab === 'reviews' ? 'reviewlist' : (libView === 'list' && tab === 'library' ? 'liblist' : 'grid');
   appendNextPage();
   $('notice').textContent = filtered.length ? '' : (active ? 'No published games match these filters.' : 'No published games match this view.');
   scheduleLoadMore();
@@ -1237,6 +1264,7 @@ function setTab(name) {
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
 for (const id of ['query', 'genre', 'series', 'platform', 'status', 'score', 'platinum', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => render());
+$('viewToggle').onclick = () => { libView = libView === 'list' ? 'grid' : 'list'; render(); };
 $('clearfilters').onclick = () => {
   for (const id of ['query', 'genre', 'series', 'platform', 'status', 'score', 'platinum']) $(id).value = '';
   render();
