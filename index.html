@@ -74,6 +74,21 @@
   .toolbar select { width: 100%; min-width: 0; padding: 9px 11px; min-height: 44px; }
   .toolbar .clearfilters { min-height: 44px; padding: 9px 14px; background: #12151b; border-color: #4e4437; color: var(--muted); font-weight: 700; }
   .toolbar .clearfilters:hover { color: var(--text); }
+  .seriesbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: #171411; color: var(--muted); font-size: 13px; }
+  .seriesbar[hidden] { display: none !important; }
+  .seriesbar button { min-height: 36px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; background: #12151b; }
+  .serieswrap { display: flex; flex-direction: column; gap: 18px; }
+  .seriesgroup { border: 1px solid var(--border); border-radius: 14px; background: #191612; overflow: hidden; }
+  .serieshead { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: #1d1914; color: var(--accent); text-align: left; cursor: pointer; }
+  .serieshead:hover, .serieshead:focus-visible { background: #231e17; border-color: var(--accent); }
+  .seriesgroup.collapsed .serieshead { border-bottom-color: transparent; }
+  .schev { color: var(--accent); transform: rotate(90deg); transition: transform .15s ease; }
+  .seriesgroup.collapsed .schev { transform: rotate(0deg); }
+  .sname { font: 600 clamp(19px, 2vw, 25px)/1.15 var(--serif); letter-spacing: -.015em; color: var(--accent); }
+  .sname.uncat { color: var(--text); }
+  .scount { color: var(--muted); font-size: 12.5px; margin-left: 2px; white-space: nowrap; }
+  .seriesgrid { padding: 16px 16px 18px; }
+  .seriesgroup.collapsed .seriesgrid { display: none; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; align-items: start; }
   .card { min-width: 0; display: block; text-align: left; border: 0; background: none; padding: 0; min-height: 0; align-self: start; }
   .art { position: relative; aspect-ratio: 3 / 4; width: 100%; border-radius: 10px; overflow: hidden; background: linear-gradient(145deg, #323946, #15171b); display: grid; place-content: center; padding: 14px; text-align: center; border: 1px solid #40444c; }
@@ -273,6 +288,9 @@
     .toolbar .fld { min-width: 0; }
     .toolbar select { max-width: none; }
     .toolbar .clearfilters { grid-column: 1 / -1; }
+    .serieshead { padding: 11px 12px; gap: 8px; }
+    .seriesgrid { padding: 12px 10px 14px; }
+    .sname { font-size: 20px; }
     .stats { grid-template-columns: repeat(2, 1fr); gap: 2px; }
     .stat { padding: 8px; }
     .mustrow { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
@@ -364,6 +382,10 @@
         <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
       </select></label>
       <button id="clearfilters" class="clearfilters" type="button" hidden>Clear filters</button>
+    </div>
+    <div id="seriesbar" class="seriesbar" hidden>
+      <span id="seriesSummary"></span>
+      <button id="seriesToggleAll" type="button">Collapse all</button>
     </div>
     <div id="items" class="grid"></div>
     <div id="loadmorewrap" class="loadmore" hidden>
@@ -1058,6 +1080,79 @@ function scheduleLoadMore() {
   if (loadRaf) return;
   loadRaf = requestAnimationFrame(() => { loadRaf = 0; maybeLoadMore(); });
 }
+const collapsedSeries = new Set();
+const SERIES_UNCATEGORIZED = '__uncategorized__';
+function seriesOrderValue(v) {
+  if (v === null || v === undefined || v === '') return Infinity;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : Infinity;
+}
+function groupBySeries(list) {
+  const map = new Map();
+  for (const item of list) {
+    const f = String(item.franchise || '').trim();
+    const key = f || SERIES_UNCATEGORIZED;
+    if (!map.has(key)) map.set(key, { key, name: f || 'Uncategorized', uncat: !f, items: [] });
+    map.get(key).items.push(item);
+  }
+  const sections = [...map.values()];
+  for (const sec of sections) {
+    sec.items.sort((a, b) => {
+      if (!sec.uncat) {
+        const oa = seriesOrderValue(a.franchise_order), ob = seriesOrderValue(b.franchise_order);
+        if (oa !== ob) return oa - ob;
+      }
+      return String(a.title || '').localeCompare(String(b.title || ''));
+    });
+  }
+  sections.sort((a, b) => {
+    if (a.uncat !== b.uncat) return a.uncat ? 1 : -1;
+    return a.name.localeCompare(b.name);
+  });
+  return sections;
+}
+function updateSeriesToggleLabel() {
+  const bar = $('seriesbar');
+  if (!bar || bar.hidden) return;
+  const heads = [...$('items').querySelectorAll('.serieshead')];
+  $('seriesToggleAll').textContent = heads.some(h => h.getAttribute('aria-expanded') === 'false') ? 'Expand all' : 'Collapse all';
+}
+function renderSeriesGroups(list, kind) {
+  const sections = groupBySeries(list);
+  const frag = document.createDocumentFragment();
+  sections.forEach((sec, idx) => {
+    const collapsed = collapsedSeries.has(sec.key);
+    const group = el('section', undefined, 'seriesgroup' + (collapsed ? ' collapsed' : ''));
+    group.dataset.key = sec.key;
+    const head = el('button', undefined, 'serieshead'); head.type = 'button';
+    head.id = 'serieshead-' + idx;
+    head.setAttribute('aria-expanded', String(!collapsed));
+    head.setAttribute('aria-controls', 'seriespanel-' + idx);
+    const chev = svgEl('svg', { class: 'ic sm schev', 'aria-hidden': 'true' });
+    chev.append(svgEl('use', { href: '#ic-nav-arrow-right' }));
+    const name = el('span', sec.name, 'sname' + (sec.uncat ? ' uncat' : ''));
+    const count = el('span', sec.items.length + (sec.items.length === 1 ? ' game' : ' games'), 'scount');
+    head.append(chev, name, count);
+    head.onclick = () => {
+      const collapse = !group.classList.contains('collapsed');
+      if (collapse) collapsedSeries.add(sec.key); else collapsedSeries.delete(sec.key);
+      group.classList.toggle('collapsed', collapse);
+      head.setAttribute('aria-expanded', String(!collapse));
+      updateSeriesToggleLabel();
+    };
+    const panel = el('div', undefined, kind === 'reviews' ? 'reviewlist seriesgrid' : 'grid seriesgrid');
+    panel.id = 'seriespanel-' + idx;
+    panel.setAttribute('aria-labelledby', head.id);
+    sec.items.forEach(item => panel.append(kind === 'reviews' ? reviewCard(item) : gameCard(item)));
+    group.append(head, panel); frag.append(group);
+  });
+  $('items').className = 'serieswrap';
+  $('items').append(frag);
+  $('seriesbar').hidden = false;
+  const uncat = sections.some(s => s.uncat);
+  $('seriesSummary').textContent = sections.length + (sections.length === 1 ? ' section' : ' sections') + ' · ' + list.length + (list.length === 1 ? ' game' : ' games') + (uncat ? ' · Uncategorized last' : '');
+  updateSeriesToggleLabel();
+}
 function render() {
   const reviews = data.reviews, by = new Map();
   for (const r of reviews) {
@@ -1093,6 +1188,7 @@ function render() {
   }));
   const toolbar = document.querySelector('#collection .toolbar');
   const isHome = tab === 'home';
+  $('seriesbar').hidden = true;
   $('hero').hidden = !isHome;
   $('home').hidden = !isHome;
   $('collection').hidden = isHome;
@@ -1111,15 +1207,23 @@ function render() {
   const includePlatinum = !isPlatinumTab;
   const base = tab === 'reviews' ? enrichedReviews.filter(g => g.review_text) : isPlatinumTab ? games.filter(g => g.platinum === 1) : games;
   const active = filtersActive(includePlatinum);
-  const filtered = sortGames(applyFilters(base, includePlatinum), $('sort').value);
+  const sortMode = $('sort').value;
+  const filtered = sortGames(applyFilters(base, includePlatinum), sortMode);
   $('clearfilters').hidden = !active;
   $('heading').textContent = TAB_HEADING[tab] || 'Library';
   $('count').textContent = active
     ? filtered.length + ' of ' + base.length + (base.length === 1 ? ' result' : ' results')
     : filtered.length + (filtered.length === 1 ? ' result' : ' results');
-  $('items').className = tab === 'reviews' ? 'reviewlist' : 'grid';
   $('items').replaceChildren();
+  if (sortMode === 'series' && filtered.length) {
+    currentItems = []; loadTab = tab;
+    renderSeriesGroups(filtered, tab === 'reviews' ? 'reviews' : 'games');
+    $('notice').textContent = '';
+    updateLoadMore();
+    return;
+  }
   currentItems = filtered; loadTab = tab;
+  $('items').className = tab === 'reviews' ? 'reviewlist' : 'grid';
   appendNextPage();
   $('notice').textContent = filtered.length ? '' : (active ? 'No published games match these filters.' : 'No published games match this view.');
   scheduleLoadMore();
@@ -1137,6 +1241,17 @@ $('clearfilters').onclick = () => {
   for (const id of ['query', 'genre', 'series', 'platform', 'status', 'score', 'platinum']) $(id).value = '';
   render();
   $('query').focus();
+};
+$('seriesToggleAll').onclick = () => {
+  const groups = [...$('items').querySelectorAll('.seriesgroup')];
+  const anyCollapsed = groups.some(g => g.classList.contains('collapsed'));
+  for (const g of groups) {
+    const key = g.dataset.key;
+    if (anyCollapsed) collapsedSeries.delete(key); else collapsedSeries.add(key);
+    g.classList.toggle('collapsed', !anyCollapsed);
+    const head = g.querySelector('.serieshead'); if (head) head.setAttribute('aria-expanded', String(anyCollapsed));
+  }
+  updateSeriesToggleLabel();
 };
 $('loadmore').onclick = loadMore;
 window.addEventListener('scroll', scheduleLoadMore, { passive: true });
