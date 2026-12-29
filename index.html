@@ -119,6 +119,9 @@
   .mustrow .art.mcover .platbadge { width: 17px; height: 21px; right: 2px; left: auto; top: 2px; }
   .mustrow .art.mcover .platbadge.fallback { width: auto; height: auto; padding: 1px 4px; }
   .mustlist { display: grid; gap: 10px; }
+  .mustgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 18px; align-items: start; }
+  .mustgrid .top10item { align-items: flex-end; }
+  @media (max-width: 420px) { .mustgrid { grid-template-columns: 1fr; } }
   .mustrow { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 0; padding: 12px 16px; text-align: left; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
   .mustrow:hover:not(:disabled), .mustrow:focus-visible { border-color: var(--accent); }
   .mustrow:disabled { opacity: 1; cursor: default; }
@@ -1505,10 +1508,10 @@ function renderMustPlay(games) {
   $('searchPreview').hidden = true;
   $('heading').textContent = TAB_HEADING.mustplay;
   $('count').textContent = items.length + (items.length === 1 ? ' game' : ' games') + ', in order';
-  $('items').className = 'mustlist';
+  $('items').className = 'mustgrid';
   $('items').replaceChildren();
   const by = new Map(games.map(g => [g.id, g]));
-  for (const m of items) $('items').append(mustRowEl(m, by));
+  for (const m of items) $('items').append(rankedCard(m.position, mustCardEl(m, by, true)));
   $('notice').textContent = items.length ? '' : 'No must-play games available.';
   currentItems = []; loadTab = ''; updateLoadMore();
 }
