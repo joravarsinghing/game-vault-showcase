@@ -322,7 +322,7 @@ function cover(g, extra) {
     b.append(im);
     a.append(b);
   }
-  if (g.rating != null) a.append(el('span', g.rating + '/10', 'score'));
+  if (g.rating != null) { const s = el('span', String(g.rating), 'score'); s.title = 'Your rating: ' + g.rating + ' out of 10'; a.append(s); }
   return a;
 }
 function starsEl(rating) {
