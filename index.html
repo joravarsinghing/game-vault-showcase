@@ -374,6 +374,56 @@
     .mcscores { margin-left: 0; flex-basis: 100%; }
     .reviewtext { font-size: 14.5px; line-height: 1.72; }
   }
+
+  /* home shelves: arrows, Top 10, peek popover, more-like-this, search preview */
+  .shelfwrap { position: relative; }
+  .railnav { position: absolute; top: 38%; transform: translateY(-50%); z-index: 4; width: 42px; height: 42px; border-radius: 999px;
+    border: 1px solid #ffffff2e; background: #14110fd9; color: var(--text); cursor: pointer; display: grid; place-items: center;
+    backdrop-filter: blur(4px); opacity: 0; transition: opacity .15s, background .15s, border-color .15s; }
+  .shelfwrap:hover .railnav, .railnav:focus-visible { opacity: 1; }
+  .railnav:hover { border-color: var(--accent); background: #14110ff2; }
+  .railnav.prev { left: -8px; } .railnav.next { right: -8px; }
+  .railnav[hidden] { display: none; }
+  @media (hover: none) { .railnav { opacity: 1; } }
+  .top10item { display: flex; align-items: flex-end; gap: 2px; min-width: 0; scroll-snap-align: start; }
+  .top10rank { flex: none; width: 66px; text-align: right; box-sizing: border-box; font: 900 118px/0.78 var(--serif); letter-spacing: -.1em; color: transparent; -webkit-text-stroke: 2px #8a7048; user-select: none; padding-right: 6px; }
+  .top10item .card { flex: 1; min-width: 0; scroll-snap-align: none; }
+  .shelfrail.top10rail { grid-auto-columns: 288px; }
+  @media (max-width: 680px) { .shelfrail.top10rail { grid-auto-columns: 246px; } .top10rank { font-size: 92px; } }
+  .cardpeek { position: fixed; z-index: 60; width: 324px; max-width: calc(100vw - 24px); display: flex; gap: 12px; padding: 12px;
+    background: #1b1814f5; border: 1px solid #4a3f30; border-radius: 14px; box-shadow: 0 24px 60px #000d; pointer-events: none;
+    backdrop-filter: blur(8px); color: var(--text); }
+  .cardpeek[hidden] { display: none; }
+  .cardpeek .pkart { width: 64px; flex: none; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #2a251e; position: relative; }
+  .cardpeek .pkart img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cardpeek .pkbody { min-width: 0; flex: 1; }
+  .cardpeek .pktitle { font-weight: 800; font-size: 14.5px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cardpeek .pkmeta { color: var(--muted); font-size: 12px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cardpeek .pktext { color: #d8cfbf; font-size: 12.5px; line-height: 1.45; margin-top: 7px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .cardpeek .pktags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .cardpeek .pktags span { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .cardpeek .pktags span.pk-status { color: var(--text); border-color: #6d583d; }
+  .detailmore { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 18px; }
+  .detailmore[hidden] { display: none; }
+  .detailmore h3 { margin: 0 0 12px; font: 500 21px/1.1 var(--serif); letter-spacing: -.03em; }
+  .moregrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; }
+  .morecard { display: flex; flex-direction: column; gap: 4px; border: 0; background: none; padding: 0; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+  .morecard .art { border-radius: 8px; }
+  .morecard strong { font-size: 12px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .morecard small { color: var(--muted); font-size: 11px; }
+  .searchpreview { display: flex; gap: 16px; align-items: center; padding: 14px 16px; margin: 0 0 18px; border: 1px solid var(--border); border-radius: 14px;
+    background: linear-gradient(135deg, #201c16, var(--panel) 70%); }
+  .searchpreview[hidden] { display: none; }
+  .searchpreview .spart { width: 74px; flex: none; aspect-ratio: 3 / 4; border-radius: 9px; overflow: hidden; background: #2a251e; position: relative; }
+  .searchpreview .spart img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .searchpreview .spbody { min-width: 0; flex: 1; }
+  .searchpreview .spkicker { color: var(--accent); font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .searchpreview h3 { margin: 3px 0 4px; font: 500 22px/1.1 var(--serif); letter-spacing: -.03em; }
+  .searchpreview p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .searchpreview .spacts { display: flex; flex-direction: column; gap: 8px; flex: none; }
+  .searchpreview button { min-height: 38px; padding: 8px 14px; font-weight: 700; cursor: pointer; border-radius: 9px; border: 1px solid var(--border); background: #12151b; color: var(--text); }
+  .searchpreview button.primary { background: var(--accent); border-color: var(--accent); color: #171513; }
+  @media (max-width: 560px) { .searchpreview { flex-wrap: wrap; } .searchpreview .spacts { flex-direction: row; width: 100%; } }
 </style>
 </head>
 <body>
@@ -435,6 +485,7 @@
       <span id="seriesSummary"></span>
       <button id="seriesToggleAll" type="button">Collapse all</button>
     </div>
+    <div id="searchPreview" class="searchpreview" hidden></div>
     <div id="items" class="grid"></div>
     <div id="loadmorewrap" class="loadmore" hidden>
       <button id="loadmore" type="button">Load more</button>
@@ -455,6 +506,7 @@
       <div id="detailReview" class="detailreview"></div>
     </div>
   </div>
+  <div id="detailMore" class="detailmore" hidden></div>
 </dialog>
 <footer>Game Vault · A personal gaming archive by <strong>JV</strong> <span id="attribution"></span> · <a href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio ↗</a> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> (CC0) · PS2 glyph via <a href="https://www.svgrepo.com/svg/306573/playstation2" target="_blank" rel="noopener noreferrer">SVG Repo</a> (Logo license) · PS3 glyph by <a href="https://www.svgrepo.com/svg/443333/brand-playstation3" target="_blank" rel="noopener noreferrer">Diemen Design / SVG Repo</a> (MIT) · PS4 glyph via <a href="https://thesvg.org/icon/playstation-4" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0) · PSP glyph via <a href="https://thesvg.org/icon/playstation-portable" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0)</footer>
 <script>
@@ -462,6 +514,7 @@ const embedded=null; // SAFE_PREVIEW_DATA
 let STATIC_SITE=true; let SITE_BASE='./'; // BUILD_CONFIG
 const $ = id => document.getElementById(id);
 let data = { games: [], reviews: [], must_play: [], platinum: [] }, tab = 'home', lastOpener = null;
+let allGames = [];
 let currentItems = [], loadTab = '', loadRaf = 0;
 const PAGE_SIZE = 48;
 const IGDB_COVER = /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/[a-z0-9_]+\/[a-z0-9]+\.(jpg|png|webp)$/i;
@@ -715,9 +768,43 @@ function detail(g, opener) {
     } else reviewBody.push(body);
   } else reviewBody.push(el('p', 'No written review published for this entry.', 'reviewplaceholder'));
   d.replaceChildren(reviewLabel, ...reviewBody);
-  $('detail').showModal();
+  renderMoreLike(g);
+  if (!$('detail').open) $('detail').showModal();
   $('detail').scrollTop = 0;
   $('close').focus();
+}
+// "More like this": same franchise first, then same genre, then same developer.
+// Reuses existing posters only.
+function renderMoreLike(g) {
+  const box = $('detailMore');
+  const seen = new Set([g.id]);
+  const picks = [];
+  const add = (list, max) => {
+    for (const o of list) {
+      if (picks.length >= 4 || max <= 0) break;
+      if (!o || seen.has(o.id) || !isCover(o.cover_url)) continue;
+      seen.add(o.id); picks.push(o); max--;
+    }
+  };
+  const all = allGames || [];
+  const franchise = (g.franchise || '').trim();
+  if (franchise) add(all.filter(o => (o.franchise || '').trim() === franchise), 4);
+  if (picks.length < 4 && g.genre) add(all.filter(o => (o.genre || '').trim() === g.genre && o.rating != null), 4 - picks.length);
+  if (picks.length < 4 && g.developer) add(all.filter(o => (o.developer || '').trim() === g.developer), 4 - picks.length);
+  box.replaceChildren();
+  if (!picks.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.append(el('h3', 'More like this'));
+  const grid = el('div', undefined, 'moregrid');
+  for (const o of picks) {
+    const b = el('button', undefined, 'morecard'); b.type = 'button';
+    b.append(cover({ ...o, platinum: 0 }, ''));
+    b.append(el('strong', o.title));
+    b.append(el('small', [o.status, o.genre].filter(Boolean).join(' ? ') || 'Game'));
+    b.onclick = () => detail(o, b);
+    grid.append(b);
+  }
+  box.append(grid);
 }
 function bar(target, rows, max, bandFn, labelFn) {
   target.replaceChildren();
@@ -787,8 +874,54 @@ function mustCardEl(m, by) {
   if (m.note) b.append(el('div', m.note, 'mustnote'));
   const pl = platformsOf(info);
   if (pl.length) b.append(platformGroup(pl));
+  if (g) attachPeek(b, g);
   return b;
 }
+// Hover/focus preview popover: reuses the card's existing poster; text only.
+let peekEl = null, peekTimer = 0;
+function ensurePeek() {
+  if (!peekEl) { peekEl = el('div', undefined, 'cardpeek'); peekEl.hidden = true; peekEl.setAttribute('aria-hidden', 'true'); document.body.append(peekEl); }
+  return peekEl;
+}
+function hidePeek() { clearTimeout(peekTimer); if (peekEl) peekEl.hidden = true; }
+function showPeek(card, g) {
+  if (!g || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+  const pk = ensurePeek();
+  pk.replaceChildren();
+  const art = el('div', undefined, 'pkart');
+  if (isCover(g.cover_url)) { const im = el('img'); im.src = g.cover_url; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); art.append(im); }
+  const body = el('div', undefined, 'pkbody');
+  body.append(el('div', g.title, 'pktitle'));
+  const meta = [g.status, g.genre, g.developer, g.release_year].filter(Boolean).join(' ? ');
+  body.append(el('div', meta || 'Game', 'pkmeta'));
+  const text = g.spoiler === 1 ? 'Spoiler-marked review' : (g.review_text || g.note || '');
+  if (text) body.append(el('div', text, 'pktext'));
+  const tags = el('div', undefined, 'pktags');
+  if (g.status) tags.append(el('span', g.status, 'pk-status'));
+  if (g.rating != null) tags.append(el('span', g.rating + '/10'));
+  if (g.platinum === 1) tags.append(el('span', 'Platinum'));
+  const pl = platformsOf(g); if (pl.length) tags.append(el('span', pl.join(' ? ')));
+  if (tags.childNodes.length) body.append(tags);
+  pk.append(art, body);
+  pk.hidden = false;
+  const r = card.getBoundingClientRect(), w = 324, h = pk.offsetHeight || 150, gap = 10;
+  let left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+  let top = r.bottom + gap;
+  if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - gap);
+  pk.style.left = left + 'px'; pk.style.top = top + 'px';
+}
+function attachPeek(card, g) {
+  if (!g) return;
+  const arm = () => { clearTimeout(peekTimer); peekTimer = setTimeout(() => showPeek(card, g), 260); };
+  card.addEventListener('mouseenter', arm);
+  card.addEventListener('focus', arm);
+  card.addEventListener('mouseleave', hidePeek);
+  card.addEventListener('blur', hidePeek);
+  card.addEventListener('click', hidePeek);
+}
+window.addEventListener('scroll', hidePeek, { passive: true });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePeek(); });
+
 function gameCard(g) {
   const b = el('button', undefined, 'card'); b.type = 'button';
   const h3 = el('h3'); h3.append(titleWithPlat(g.title, g.platinum === 1)); h3.title = g.title;
@@ -798,6 +931,7 @@ function gameCard(g) {
   const pl = platformsOf(g);
   if (pl.length) b.append(platformGroup(pl));
   b.onclick = () => detail(g, b);
+  attachPeek(b, g);
   return b;
 }
 let libView = 'grid';
@@ -1037,13 +1171,76 @@ function renderStats(sec, games, enrichedReviews) {
   sp.append(c1, c2, c3, c4); sec.append(sp);
 }
 function steamAppidOf(m, g) {
+  if (m && m.steam_appid) return String(m.steam_appid);
   for (const u of [g && g.cover_url, m && m.cover_url]) {
     const mm = String(u || '').match(/steam-(\d+)-/);
     if (mm) return mm[1];
   }
   return null;
 }
-let nfTimer = null, nfIndex = 0;
+// Horizontal shelf with prev/next arrows (homehost-style paged rails).
+function shelfRail(extraCls, label, items, cardFn) {
+  const wrap = el('div', undefined, 'shelfwrap');
+  const rail = el('div', undefined, 'shelfrail' + (extraCls ? ' ' + extraCls : ''));
+  rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', label + ', scroll horizontally');
+  items.forEach((it, i) => rail.append(cardFn(it, i)));
+  wrap.append(rail);
+  if (items.length > 1) {
+    const mk = dir => {
+      const b = el('button', undefined, 'railnav ' + dir); b.type = 'button';
+      b.setAttribute('aria-label', (dir === 'prev' ? 'Previous' : 'Next') + ' ' + label);
+      b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-nav-arrow-' + (dir === 'prev' ? 'left' : 'right') + '"></use></svg>';
+      b.onclick = () => rail.scrollBy({ left: (dir === 'next' ? 1 : -1) * Math.max(220, rail.clientWidth * 0.82), behavior: 'smooth' });
+      return b;
+    };
+    const prev = mk('prev'), next = mk('next');
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      prev.hidden = rail.scrollLeft <= 4;
+      next.hidden = max <= 4 || rail.scrollLeft >= max - 4;
+    };
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync(); setTimeout(sync, 60); setTimeout(sync, 400);
+    wrap.append(prev, next);
+  }
+  return wrap;
+}
+// Top 10 card: poster card with a big outlined rank numeral beside it.
+function top10Card(g, i) {
+  const item = el('div', undefined, 'top10item');
+  const num = el('span', String(i + 1), 'top10rank');
+  num.setAttribute('aria-hidden', 'true');
+  item.append(num, gameCard(g));
+  return item;
+}
+let pendingLibFilter = null;
+function gotoLib(id, value) {
+  pendingLibFilter = { [id]: value };
+  setTab('library');
+}
+function renderSearchPreview(list) {
+  const box = $('searchPreview');
+  const q = $('query').value.trim();
+  const g = tab === 'library' && q && list.length ? list[0] : null;
+  box.replaceChildren();
+  if (!g) { box.hidden = true; return; }
+  box.hidden = false;
+  const art = el('div', undefined, 'spart');
+  if (isCover(g.cover_url)) { const im = el('img'); im.src = g.cover_url; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); art.append(im); }
+  const body = el('div', undefined, 'spbody');
+  body.append(el('div', 'Best match for \u201c' + q + '\u201d', 'spkicker'));
+  const h = el('h3'); h.append(titleWithPlat(g.title, g.platinum === 1)); body.append(h);
+  const meta = [g.status, g.genre, g.developer, g.release_year, g.rating != null ? g.rating + '/10' : null].filter(Boolean).join(' \u00b7 ');
+  if (meta) body.append(el('div', meta, 'pkmeta'));
+  const text = g.spoiler === 1 ? 'Spoiler-marked review' : (g.review_text || '');
+  if (text) body.append(el('p', text));
+  const acts = el('div', undefined, 'spacts');
+  const b = el('button', undefined, 'primary'); b.type = 'button'; b.textContent = 'Details'; b.onclick = () => detail(g, b);
+  acts.append(b);
+  box.append(art, body, acts);
+}
+let nfTimer = null, nfIndex = 0, nfStopCarousel = null;
 function buildNfCarousel(mp, gameById) {
   const top = mp.slice(0, 5);
   const host = $('nfTop');
@@ -1084,9 +1281,6 @@ function buildNfCarousel(mp, gameById) {
       a.append(document.createTextNode('Steam'));
       btns.append(a);
     }
-    const more = el('button', undefined, 'nfbtn'); more.type = 'button'; more.textContent = 'All must-play';
-    more.onclick = () => setTab('mustplay');
-    btns.append(more);
     copy.append(btns);
     slide.append(copy);
     host.append(slide);
@@ -1109,52 +1303,61 @@ function buildNfCarousel(mp, gameById) {
     slides.forEach((s, j) => { s.classList.toggle('active', j === nfIndex); s.setAttribute('aria-hidden', String(j !== nfIndex)); });
     dotEls.forEach((d, j) => d.classList.toggle('active', j === nfIndex));
   }
-  let nfHover = false;
   function stop() { if (nfTimer) { clearInterval(nfTimer); nfTimer = null; } }
-  function restart() { stop(); if (top.length > 1 && !host.hidden && !nfHover) nfTimer = setInterval(() => show(nfIndex + 1), 6000); }
+  function restart() { stop(); if (top.length > 1 && !host.hidden) nfTimer = setInterval(() => show(nfIndex + 1), 6000); }
+  nfStopCarousel = stop;
   prev.onclick = () => { show(nfIndex - 1); restart(); };
   next.onclick = () => { show(nfIndex + 1); restart(); };
-  host.onmouseenter = () => { nfHover = true; stop(); };
-  host.onmouseleave = () => { nfHover = false; restart(); };
-  host.addEventListener('focusin', stop); host.addEventListener('focusout', restart);
+  dots.addEventListener('mouseenter', stop);
+  dots.addEventListener('mouseleave', restart);
   if (top.length === 1) { prev.style.display = 'none'; next.style.display = 'none'; dots.style.display = 'none'; }
   show(0); restart();
 }
 function renderHome(games, enrichedReviews, gameById) {
   const body = $('homeBody'); body.replaceChildren();
-  const addBlock = (title, linkLabel, linkTab) => {
+  const addBlock = (title, linkLabel, linkAction) => {
     const sec = el('section', undefined, 'homeblock');
     const head = el('div', undefined, 'homehead');
     head.append(el('h2', title));
-    if (linkLabel) head.append(chevronLink(linkLabel, () => setTab(linkTab)));
+    if (linkLabel) head.append(chevronLink(linkLabel, typeof linkAction === 'function' ? linkAction : () => setTab(linkAction)));
     sec.append(head); body.append(sec); return sec;
   };
-  // Must play: top-5 scrolling carousel lives in #nfTop (replaces the old
-  // homepage hero); the full ranked rail follows here.
+  // Must play: top-5 carousel lives in #nfTop; full ranked rail follows.
   const mp = data.must_play || [];
   if (mp.length) {
     buildNfCarousel(mp, gameById);
     const sec = addBlock('Must play', 'See all ' + mp.length + ' ranked', 'mustplay');
-    const rail = el('div', undefined, 'shelfrail');
-    rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Must-play ranking, scroll horizontally');
-    mp.forEach(m => rail.append(mustCardEl(m, gameById)));
-    sec.append(rail);
+    sec.append(shelfRail('', 'Must-play ranking', mp, m => mustCardEl(m, gameById)));
   }
-  // Highest rated: personal scores 9-10 first.
+  // Top 10 rated: big outlined rank numerals beside each poster.
   const rated = games.filter(g => g.rating != null).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(b.title));
   if (rated.length) {
-    const sec = addBlock('Highest rated', 'Open the library', 'library');
-    const rail = el('div', undefined, 'shelfrail'); rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Highest rated games, scroll horizontally');
-    rated.slice(0, 10).forEach(g => rail.append(gameCard(g)));
-    sec.append(rail);
+    const sec = addBlock('Top 10 rated', 'Open the library', 'library');
+    sec.append(shelfRail('top10rail', 'Top 10 rated games', rated.slice(0, 10), top10Card));
   }
   // Platinum trophies.
   const plats = games.filter(g => g.platinum === 1).sort((a, b) => a.title.localeCompare(b.title));
   if (plats.length) {
     const sec = addBlock('Platinum trophies', 'All ' + plats.length + ' platinum games', 'platinum');
-    const rail = el('div', undefined, 'shelfrail'); rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Platinum trophy games, scroll horizontally');
-    plats.forEach(g => rail.append(gameCard(g)));
-    sec.append(rail);
+    sec.append(shelfRail('', 'Platinum trophy games', plats, g => gameCard(g)));
+  }
+  // By genre: one rail per top 3 genres (existing posters only).
+  const genreCounts = new Map();
+  for (const g of games) { const k = (g.genre || '').trim(); if (k) genreCounts.set(k, (genreCounts.get(k) || 0) + 1); }
+  const topGenres = [...genreCounts.entries()].filter(([, n]) => n >= 4).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+  for (const [genre, n] of topGenres) {
+    const list = games.filter(g => (g.genre || '').trim() === genre).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.title.localeCompare(b.title));
+    const sec = addBlock(genre, 'See all ' + n, () => gotoLib('genre', genre));
+    sec.append(shelfRail('', genre + ' games', list.slice(0, 14), g => gameCard(g)));
+  }
+  // By series: one rail per top 3 franchises with 2+ public games.
+  const seriesCounts = new Map();
+  for (const g of games) { const k = (g.franchise || '').trim(); if (k) seriesCounts.set(k, (seriesCounts.get(k) || 0) + 1); }
+  const topSeries = [...seriesCounts.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+  for (const [name, n] of topSeries) {
+    const list = games.filter(g => (g.franchise || '').trim() === name).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || a.title.localeCompare(b.title));
+    const sec = addBlock(name, 'See all ' + n, () => gotoLib('series', name));
+    sec.append(shelfRail('', name + ' series', list.slice(0, 14), g => gameCard(g)));
   }
   // Stats: four distinct visualizations (column chart, donut, heat tiles, treemap).
   const statsSec = addBlock('Stats', null, null);
@@ -1163,15 +1366,13 @@ function renderHome(games, enrichedReviews, gameById) {
   const revs = enrichedReviews.filter(r => r.review_text).sort((a, b) => String(b.review_date || '').localeCompare(String(a.review_date || '')) || String(a.title).localeCompare(String(b.title)));
   if (revs.length) {
     const sec = addBlock('Recent reviews', 'All ' + revs.length + ' reviews', 'reviews');
-    const rail = el('div', undefined, 'shelfrail reviewrail'); rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Recent reviews, scroll horizontally');
-    revs.slice(0, 6).forEach(r => rail.append(reviewCard(r)));
-    sec.append(rail);
+    sec.append(shelfRail('reviewrail', 'Recent reviews', revs.slice(0, 6), r => reviewCard(r)));
   }
   // Library call-to-action.
   const ctaSec = el('section', undefined, 'homeblock');
   const cta = el('div', undefined, 'librarycta');
   const txt = el('div', undefined, 'lcta-text');
-  txt.append(el('h2', 'The full library'), el('p', games.length + ' games · ' + enrichedReviews.filter(r => r.rating != null).length + ' rated · ' + enrichedReviews.filter(r => r.review_text).length + ' written reviews. Open the library to search and filter by genre, series, platform, status, score and platinum.'));
+  txt.append(el('h2', 'The full library'), el('p', games.length + ' games \u00b7 ' + enrichedReviews.filter(r => r.rating != null).length + ' rated \u00b7 ' + enrichedReviews.filter(r => r.review_text).length + ' written reviews. Open the library to search and filter by genre, series, platform, status, score and platinum.'));
   const acts = el('div', undefined, 'lcta-actions');
   const b1 = el('button', undefined, 'primary'); b1.type = 'button'; b1.textContent = 'Open library'; b1.onclick = () => setTab('library');
   const b2 = el('button'); b2.type = 'button'; b2.textContent = 'Read reviews'; b2.onclick = () => setTab('reviews');
@@ -1181,6 +1382,7 @@ function renderMustPlay(games) {
   const toolbar = document.querySelector('#collection .toolbar');
   const items = data.must_play || [];
   toolbar.hidden = true;
+  $('searchPreview').hidden = true;
   $('heading').textContent = TAB_HEADING.mustplay;
   $('count').textContent = items.length + (items.length === 1 ? ' game' : ' games') + ', in order';
   $('items').className = 'mustlist';
@@ -1317,6 +1519,7 @@ function render() {
     have.add(p.game_id);
   }
   for (const g of games) if (platIds.has(g.id) || g.platinum === 1) g.platinum = 1;
+  allGames = games;
   const gameById = new Map(games.map(g => [g.id, g]));
   // Enrich every review row with its game's art/metadata so dialogs opened from
   // the reviews list or home shelves show the same poster, stars and platinum.
@@ -1333,11 +1536,11 @@ function render() {
   const isHome = tab === 'home';
   $('seriesbar').hidden = true;
   $('nfTop').hidden = !isHome;
-  if (isHome) { /* carousel timer (re)starts in renderHome */ }
+  if (!isHome && nfStopCarousel) nfStopCarousel();
   $('home').hidden = !isHome;
   $('collection').hidden = isHome;
   if (isHome) {
-    currentItems = []; loadTab = '';
+    currentItems = []; loadTab = ''; $('searchPreview').hidden = true;
     renderHome(games, enrichedReviews, gameById); $('notice').textContent = '';
     updateLoadMore();
     return;
@@ -1346,6 +1549,10 @@ function render() {
   if (tab === 'mustplay') { renderMustPlay(games); return; }
   toolbar.hidden = false;
   if (!filtersFilled) { fillFilterOptions(games); filtersFilled = true; }
+  if (pendingLibFilter) {
+    for (const [id, v] of Object.entries(pendingLibFilter)) { const s = $(id); if (s && [...s.options].some(o => o.value === v)) s.value = v; }
+    pendingLibFilter = null;
+  }
   const isPlatinumTab = tab === 'platinum';
   $('fldPlatinum').hidden = isPlatinumTab;
   $('fldView').hidden = tab !== 'library';
@@ -1362,6 +1569,7 @@ function render() {
     ? filtered.length + ' of ' + base.length + (base.length === 1 ? ' result' : ' results')
     : filtered.length + (filtered.length === 1 ? ' result' : ' results');
   $('items').replaceChildren();
+  renderSearchPreview(filtered);
   if (sortMode === 'series' && filtered.length) {
     currentItems = []; loadTab = tab;
     renderSeriesGroups(filtered, tab === 'reviews' ? 'reviews' : 'games');
@@ -1420,7 +1628,7 @@ async function start() {
   try {
     if (embedded) { data = embedded; $('preview').hidden = false; }
     else {
-      const r = await fetch(STATIC_SITE ? SITE_BASE + 'data.json' : '/api/public/library', { cache: STATIC_SITE ? 'no-cache' : 'no-store' });
+      const r = await fetch(STATIC_SITE ? SITE_BASE + 'data.json?v=' + Date.now() : '/api/public/library', { cache: STATIC_SITE ? 'no-cache' : 'no-store' });
       if (!r.ok) throw Error();
       data = await r.json();
       $('preview').hidden = true;
