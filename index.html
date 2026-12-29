@@ -510,8 +510,11 @@
   .reviewcard { background: #1c1c1c; border: 1px solid #2a2a2a; border-left: 3px solid #e50914; border-radius: 6px; }
   /* Detail dialog */
   dialog { background: #181818; border: 1px solid #2a2a2a; border-radius: 8px; box-shadow: 0 24px 80px #000c; }
-  .dialogclose { background: #2a2a2a; border-color: transparent; border-radius: 50%; padding: 8px 10px; }
-  .dialogclose:hover { background: #3a3a3a; border-color: transparent; }
+  .dialogclose { background: #2a2a2a; border: 0; border-radius: 50%; width: 40px; height: 40px; min-height: 40px; padding: 0; display: grid; place-items: center; color: #fff; top: 14px; right: 14px; }
+  .dialogclose:hover { background: #3a3a3a; border: 0; color: #fff; }
+  .dialogclose:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .dialogclose .closetext { display: none; }
+  .dialogclose .ic { width: 18px; height: 18px; }
   .detailposter .art { border-radius: 6px; }
   .metatext, .detailmeta { color: #a8a8a8; }
   .detailmore { border-top-color: #2a2a2a; }
