@@ -119,7 +119,7 @@
   .mustrow .art.mcover .platbadge { width: 17px; height: 21px; right: 2px; left: auto; top: 2px; }
   .mustrow .art.mcover .platbadge.fallback { width: auto; height: auto; padding: 1px 4px; }
   .mustlist { display: grid; gap: 10px; }
-  .mustgrid { display: flex; gap: 24px 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #5a5a5a transparent; align-items: start; }
+  .mustgrid { display: flex; gap: 24px 18px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #5a5a5a transparent; align-items: start; }
   .mustgrid .top10item { align-items: flex-end; flex: 0 0 auto; width: 210px; }
   .mustgrid > .top10item > .card, .mustgrid > .top10item > .mustcard { width: 100%; }
   @media (max-width: 420px) { .mustgrid > .top10item { width: 140px; } }
@@ -312,9 +312,7 @@
   .rankbadge .ranknum { position: absolute; top: 6px; left: 0; width: 26px; text-align: center; line-height: 1; }
   .mustcard .art .platbadge { left: auto; right: 7px; }
   .mustcard .mustnote { font-size: 12px; color: var(--muted); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .shelfrail.mustrail { grid-template-rows: repeat(2, auto); align-content: start; }
-  .shelfrail.mustrail .card { align-self: start; }
-  .shelfrail { display: grid; grid-auto-flow: column; grid-auto-columns: 208px; gap: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #5a5a5a transparent; align-items: start; }
+  .shelfrail { display: grid; grid-auto-flow: column; grid-auto-columns: 208px; gap: 18px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #5a5a5a transparent; align-items: start; }
   .shelfrail .card, .shelfrail .reviewcard { scroll-snap-align: start; }
   .shelfrail.reviewrail { grid-auto-columns: 320px; }
   .shelfrail.reviewrail .reviewcard { height: 100%; }
@@ -343,8 +341,7 @@
     .hero-film { inset-inline-start: 16%; opacity: .55; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
     .shelfrail { grid-auto-columns: 138px; gap: 12px; }
-    .shelfrail.mustrail { grid-auto-columns: 138px; }
-    .rankbadge { width: 38px; height: 38px; }
+      .rankbadge { width: 38px; height: 38px; }
     .rankbadge .ranknum { top: 5px; width: 22px; font-size: 12px; }
     .shelfrail.reviewrail { grid-auto-columns: min(78vw, 300px); }
     .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; margin: 16px 0 20px; }
