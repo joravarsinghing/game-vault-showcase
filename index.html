@@ -163,6 +163,13 @@
   .homelink:hover { color: #f2d08f; }
   .homelink .ic { width: 15px; height: 15px; }
   .homeblock .grid { margin-bottom: 0; }
+  .shelfrail { display: grid; grid-auto-flow: column; grid-auto-columns: 208px; gap: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #6d583d transparent; }
+  .shelfrail .card, .shelfrail .reviewcard { scroll-snap-align: start; }
+  .shelfrail.reviewrail { grid-auto-columns: 320px; }
+  .shelfrail.reviewrail .reviewcard { height: 100%; }
+  .shelfrail::-webkit-scrollbar { height: 8px; }
+  .shelfrail::-webkit-scrollbar-thumb { background: #6d583d; border-radius: 99px; }
+  .shelfrail::-webkit-scrollbar-track { background: #241f19; border-radius: 99px; }
   .librarycta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 24px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(135deg, #1d2027 0%, var(--panel) 70%); }
   .librarycta .lcta-text { flex: 1 1 260px; min-width: 0; }
   .librarycta h2 { font-size: 23px; margin: 0 0 5px; }
@@ -183,6 +190,8 @@
     .hero-film { inset-inline-start: 16%; opacity: .55; }
     #homeBody .mustlist { grid-template-columns: 1fr; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .shelfrail { grid-auto-columns: 138px; gap: 12px; }
+    .shelfrail.reviewrail { grid-auto-columns: min(78vw, 300px); }
     .toolbar input { min-width: 0; flex-basis: 100%; }
     .toolbar select { flex: 1; max-width: 100%; }
     .stats { grid-template-columns: repeat(2, 1fr); gap: 2px; }
@@ -492,17 +501,17 @@ function renderHome(games, enrichedReviews, gameById) {
   const rated = games.filter(g => g.rating != null).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(b.title));
   if (rated.length) {
     const sec = addBlock('Highest rated', 'Open the library', 'library');
-    const grid = el('div', undefined, 'grid');
-    rated.slice(0, 10).forEach(g => grid.append(gameCard(g)));
-    sec.append(grid);
+    const rail = el('div', undefined, 'shelfrail'); rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Highest rated games, scroll horizontally');
+    rated.slice(0, 10).forEach(g => rail.append(gameCard(g)));
+    sec.append(rail);
   }
   // Platinum trophies.
   const plats = games.filter(g => g.platinum === 1).sort((a, b) => a.title.localeCompare(b.title));
   if (plats.length) {
     const sec = addBlock('Platinum trophies', 'All ' + plats.length + ' platinum games', 'platinum');
-    const grid = el('div', undefined, 'grid');
-    plats.forEach(g => grid.append(gameCard(g)));
-    sec.append(grid);
+    const rail = el('div', undefined, 'shelfrail'); rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Platinum trophy games, scroll horizontally');
+    plats.forEach(g => rail.append(gameCard(g)));
+    sec.append(rail);
   }
   // Stats: rating distribution, play status, top genres.
   const statsSec = addBlock('Stats', null, null);
@@ -528,9 +537,9 @@ function renderHome(games, enrichedReviews, gameById) {
   const revs = enrichedReviews.filter(r => r.review_text).sort((a, b) => String(b.review_date || '').localeCompare(String(a.review_date || '')) || String(a.title).localeCompare(String(b.title)));
   if (revs.length) {
     const sec = addBlock('Recent reviews', 'All ' + revs.length + ' reviews', 'reviews');
-    const grid = el('div', undefined, 'reviewlist');
-    revs.slice(0, 6).forEach(r => grid.append(reviewCard(r)));
-    sec.append(grid);
+    const rail = el('div', undefined, 'shelfrail reviewrail'); rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Recent reviews, scroll horizontally');
+    revs.slice(0, 6).forEach(r => rail.append(reviewCard(r)));
+    sec.append(rail);
   }
   // Library call-to-action.
   const ctaSec = el('section', undefined, 'homeblock');
