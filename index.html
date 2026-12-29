@@ -140,11 +140,9 @@
   .platicon { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 24px; height: 23px; padding: 0 5px; border-radius: 6px; background: #12151b; border: 1px solid #2f3b4a; color: #cfe3f5; font-size: 10.5px; font-weight: 850; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; flex: none; }
   .platicon .plat-logo { width: 14px; height: 14px; flex: none; display: block; }
   .platicon .platsfx { display: block; transform: translateY(-.3px); }
-  .platicon .platxenia { position: absolute; right: -3px; top: -4px; padding: 0 3px; border-radius: 999px; background: #8d6be6; color: #fff; font-size: 7px; line-height: 11px; letter-spacing: 0; box-shadow: 0 0 0 1px #12151b; }
   .platicon[data-plat="pc"] { color: #b5d2f3; }
   .platicon[data-plat^="ps"] { color: #a6c7ff; }
   .platicon[data-plat^="xbox"] { color: #a6dfac; }
-  .platicon[data-plat="xbox360-xenia"] { color: #cdbcf8; border-color: #4e4370; }
   .platicon[data-plat="quest"] { color: #c7b6ff; }
   .platicon[data-plat="android"] { color: #b4e2a6; }
   .platicon[data-plat="ios"] { color: #eceef2; }
@@ -196,7 +194,8 @@
   .homelink:hover { color: #f2d08f; }
   .homelink .ic { width: 15px; height: 15px; }
   .homeblock .grid { margin-bottom: 0; }
-  .rankbadge { position: absolute; left: 0; top: 0; z-index: 2; width: 46px; height: 46px; padding: 6px 0 0 7px; display: block; clip-path: polygon(0 0, 100% 0, 0 100%); background: #17120df5; color: var(--accent); font-size: 14px; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: .01em; border-radius: 0; }
+  .rankbadge { position: absolute; left: 0; top: 0; z-index: 2; width: 46px; height: 46px; display: block; clip-path: polygon(0 0, 100% 0, 0 100%); background: #17120df5; color: var(--accent); font-size: 14px; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1; border-radius: 0; }
+  .rankbadge .ranknum { position: absolute; top: 6px; left: 0; width: 26px; text-align: center; line-height: 1; }
   .mustcard .art .platbadge { left: auto; right: 7px; }
   .mustcard .mustnote { font-size: 12px; color: var(--muted); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .shelfrail.mustrail { grid-template-rows: repeat(2, auto); align-content: start; }
@@ -231,7 +230,8 @@
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
     .shelfrail { grid-auto-columns: 138px; gap: 12px; }
     .shelfrail.mustrail { grid-auto-columns: 138px; }
-    .rankbadge { width: 38px; height: 38px; padding: 4px 0 0 5px; font-size: 12px; }
+    .rankbadge { width: 38px; height: 38px; }
+    .rankbadge .ranknum { top: 5px; width: 22px; font-size: 12px; }
     .shelfrail.reviewrail { grid-auto-columns: min(78vw, 300px); }
     .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; margin: 16px 0 20px; }
     .toolbar .searchwrap { grid-column: 1 / -1; }
@@ -396,7 +396,6 @@ const PLATFORM_ICONS = {
   'PSP': { key: 'psp', logo: 'ic-logo-playstation', suffix: 'P' },
   'PS Vita': { key: 'psvita', logo: 'ic-logo-playstation', suffix: 'V' },
   'Xbox 360': { key: 'xbox360', logo: 'ic-logo-xbox', suffix: '360' },
-  'Xbox 360 (Xenia)': { key: 'xbox360-xenia', logo: 'ic-logo-xbox', suffix: '360', xenia: true },
   'Xbox One': { key: 'xboxone', logo: 'ic-logo-xbox', suffix: 'ONE' },
   'Xbox Series X|S': { key: 'xboxseries', logo: 'ic-logo-xbox', suffix: 'X|S' },
   'Quest': { key: 'quest', logo: 'ic-logo-quest' },
@@ -417,7 +416,6 @@ function platformChip(p, extra) {
   use.setAttribute('href', '#' + def.logo);
   svg.append(use); chip.append(svg);
   if (def.suffix) { const sfx = el('span', def.suffix, 'platsfx'); sfx.setAttribute('aria-hidden', 'true'); chip.append(sfx); }
-  if (def.xenia) { const xe = el('span', 'X', 'platxenia'); xe.setAttribute('aria-hidden', 'true'); chip.append(xe); }
   return chip;
 }
 function platformGroup(pl, tag, cls) {
@@ -428,7 +426,7 @@ function platformGroup(pl, tag, cls) {
   return line;
 }
 const SERIES_NONE = '__none__';
-const PLAT_ORDER = ['PC', 'PS2', 'PS3', 'PS4', 'PS5', 'PSP', 'PS Vita', 'Xbox 360', 'Xbox 360 (Xenia)', 'Xbox One', 'Xbox Series X|S', 'Quest', 'Android', 'iOS'];
+const PLAT_ORDER = ['PC', 'PS2', 'PS3', 'PS4', 'PS5', 'PSP', 'PS Vita', 'Xbox 360', 'Xbox One', 'Xbox Series X|S', 'Quest', 'Android', 'iOS'];
 let filtersFilled = false;
 const normSearch = s => String(s || '').toLowerCase().replace(/[\u2018\u2019']/g, '');
 function setSelectOptions(sel, pairs) {
@@ -661,9 +659,13 @@ function mustCardEl(m, by) {
   if (g) { b.type = 'button'; b.onclick = () => detail(g, b); }
   const info = g || { title: m.title, cover_url: m.cover_url, platforms: m.platforms };
   const art = cover(g || { title: m.title, cover_url: m.cover_url });
-  const rank = el('span', String(m.position), 'rankbadge');
+  const rank = el('span', undefined, 'rankbadge');
+  const rankNum = el('span', String(m.position), 'ranknum');
+  rankNum.setAttribute('aria-hidden', 'true');
+  rank.append(rankNum);
   rank.title = 'Must-play rank ' + m.position;
   rank.setAttribute('aria-label', 'Must-play rank ' + m.position);
+  rank.setAttribute('role', 'img');
   art.prepend(rank);
   b.append(art);
   const h3 = el('h3'); h3.append(titleWithPlat(m.title, g && g.platinum === 1)); b.append(h3);
