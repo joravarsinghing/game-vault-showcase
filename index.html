@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Game Vault — Personal gaming archive</title>
-<meta name="description" content="A personal archive of games, ratings and reviews.">
+<title>Game Vault — Personal gaming archive by JV</title>
+<meta name="description" content="A personal archive of games, ratings and reviews by JV.">
 <meta name="theme-color" content="#11100e">
 <link rel="icon" type="image/png" href="icons/platinum-trophy.png">
 <style>
@@ -49,6 +49,8 @@
   .brand span { color: var(--accent); }
   nav button { border: 0; background: none; color: var(--muted); padding: 8px 4px; }
   nav button[aria-current="true"] { color: var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0; }
+  .navlink { color: var(--muted); text-decoration: none; padding: 8px 4px; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 500; }
+  .navlink:hover, .navlink:focus-visible { color: var(--accent); }
   main { max-width: 1320px; margin: auto; padding: 34px 24px 60px; }
   .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 32px; margin-bottom: 36px; padding: clamp(22px, 5vw, 72px); border: 1px solid var(--border); border-radius: 20px 20px 6px 6px; background: radial-gradient(ellipse at 80% 0%, #44311e, transparent 70%), #1c1712; }
   .hero-copy { max-width: 31rem; }
@@ -72,8 +74,8 @@
   .toolbar select { width: 100%; min-width: 0; padding: 9px 11px; min-height: 44px; }
   .toolbar .clearfilters { min-height: 44px; padding: 9px 14px; background: #12151b; border-color: #4e4437; color: var(--muted); font-weight: 700; }
   .toolbar .clearfilters:hover { color: var(--text); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
-  .card { min-width: 0; display: block; text-align: left; border: 0; background: none; padding: 0; min-height: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; align-items: start; }
+  .card { min-width: 0; display: block; text-align: left; border: 0; background: none; padding: 0; min-height: 0; align-self: start; }
   .art { position: relative; aspect-ratio: 3 / 4; width: 100%; border-radius: 10px; overflow: hidden; background: linear-gradient(145deg, #323946, #15171b); display: grid; place-content: center; padding: 14px; text-align: center; border: 1px solid #40444c; }
   .art > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: center; }
   .art .placeholder { position: absolute; inset: 0; padding: 14px; display: grid; place-content: center; font-size: 18px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; pointer-events: none; }
@@ -95,7 +97,8 @@
   .mustrow .ms { color: var(--muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
   .mustrow .tag { color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; flex: none; }
   .mustrow .tag.rscore { color: var(--score-color, var(--accent)); }
-  .card h3 { font-size: 14px; line-height: 1.3; margin: 9px 0 2px; overflow-wrap: anywhere; }
+  .card h3 { font-size: 14px; line-height: 1.3; margin: 9px 0 2px; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; min-height: 1.3em; max-height: 1.3em; }
+  .card .cardmeta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; font-size: 12.5px; line-height: 1.4; height: 1.4em; }
   .card:hover .art, .card:focus-visible .art { border-color: var(--accent); }
   .sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   h2 { letter-spacing: -.035em; font-size: 26px; margin: 0; }
@@ -139,6 +142,9 @@
   .platline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
   .platicon { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 24px; height: 23px; padding: 0 5px; border-radius: 6px; background: #12151b; border: 1px solid #2f3b4a; color: #cfe3f5; font-size: 10.5px; font-weight: 850; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; flex: none; }
   .platicon .plat-logo { width: 14px; height: 14px; flex: none; display: block; }
+  .platicon.wide { min-width: 0; padding: 0 6px; }
+  .platicon .plat-logo.wide { width: 34px; height: 7px; }
+  .detailmeta .metapill.platform .plat-logo.wide { width: 36px; height: 7.5px; }
   .platicon .platsfx { display: block; transform: translateY(-.3px); }
   .platicon[data-plat="pc"] { color: #b5d2f3; }
   .platicon[data-plat^="ps"] { color: #a6c7ff; }
@@ -174,9 +180,38 @@
   .bar { display: grid; grid-template-columns: 86px 1fr 30px; gap: 10px; align-items: center; margin: 11px 0; }
   .track { height: 12px; background: #0f1115; border: 1px solid #2a2e36; border-radius: 8px; overflow: hidden; }
   .fill { height: 100%; background: var(--score-color, var(--accent)); }
-  .statspanel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .statscol { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-  .statscol h2 { font-size: 21px; margin: 0 0 16px; }
+  .statspanel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
+  .statscol { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
+  .statscol h2 { font-size: 21px; margin: 0 0 12px; }
+  /* Stats: four distinct visualizations (column chart, donut, heat tiles, treemap). */
+  .chartkey { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; font-size: 10.5px; color: var(--muted); }
+  .chartkey span { display: inline-flex; align-items: center; gap: 5px; }
+  .chartkey i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+  .vchart { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; align-items: end; margin-top: auto; padding-top: 4px; }
+  .vcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+  .vcount { font-size: 10px; line-height: 12px; height: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .vtrack { width: 100%; max-width: 18px; height: 132px; display: flex; align-items: flex-end; border-radius: 5px; background: #0f1115; border: 1px solid #2a2e36; overflow: hidden; }
+  .vfill { width: 100%; border-radius: 3px 3px 0 0; background: var(--score-color, var(--accent)); transform-origin: bottom; animation: gv-growbar .55s cubic-bezier(.2,.8,.2,1) both; }
+  .vfill.zero { background: transparent; animation: none; }
+  .vaxis { font-size: 10px; line-height: 12px; color: var(--muted); }
+  .vcol.zero .vcount { color: #6f675d; }
+  @keyframes gv-growbar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .statusviz { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: auto; }
+  .donutring { width: 132px; height: 132px; flex: none; display: block; }
+  .donutring text { font-family: var(--serif); }
+  .statuslegend { display: grid; gap: 6px; flex: 1 1 112px; min-width: 104px; }
+  .statuslegend .srow { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+  .statuslegend .srow i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .statuslegend .srow span { flex: 1; min-width: 0; white-space: nowrap; }
+  .statuslegend .srow b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11.5px; }
+  .ctiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+  .ctile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 5px 8px; border-radius: 10px; border: 1px solid #332e27; background: #141311; min-width: 0; }
+  .ctile .platicon { pointer-events: none; }
+  .ctilenum { font: 600 21px/1 var(--serif); color: var(--text); font-variant-numeric: tabular-nums; }
+  .ctilebar { width: 100%; max-width: 54px; height: 3px; border-radius: 999px; background: #2a2620; overflow: hidden; }
+  .ctilebar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .tmap { width: 100%; height: auto; display: block; margin-top: auto; border-radius: 8px; }
+  .tmap text { font-family: system-ui, sans-serif; }
   .herocta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
   .herocta button { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
   .herocta button.primary { background: var(--accent); border-color: var(--accent); color: #171513; }
@@ -200,7 +235,7 @@
   .mustcard .mustnote { font-size: 12px; color: var(--muted); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .shelfrail.mustrail { grid-template-rows: repeat(2, auto); align-content: start; }
   .shelfrail.mustrail .card { align-self: start; }
-  .shelfrail { display: grid; grid-auto-flow: column; grid-auto-columns: 208px; gap: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #6d583d transparent; }
+  .shelfrail { display: grid; grid-auto-flow: column; grid-auto-columns: 208px; gap: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #6d583d transparent; align-items: start; }
   .shelfrail .card, .shelfrail .reviewcard { scroll-snap-align: start; }
   .shelfrail.reviewrail { grid-auto-columns: 320px; }
   .shelfrail.reviewrail .reviewcard { height: 100%; }
@@ -268,9 +303,13 @@
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ic-view-grid" viewBox="0 0 24 24"><path d="M14 20.4V14.6C14 14.2686 14.2686 14 14.6 14H20.4C20.7314 14 21 14.2686 21 14.6V20.4C21 20.7314 20.7314 21 20.4 21H14.6C14.2686 21 14 20.7314 14 20.4Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3 20.4V14.6C3 14.2686 3.26863 14 3.6 14H9.4C9.73137 14 10 14.2686 10 14.6V20.4C10 20.7314 9.73137 21 9.4 21H3.6C3.26863 21 3 20.7314 3 20.4Z" stroke="currentColor" stroke-width="1.5"/> <path d="M14 9.4V3.6C14 3.26863 14.2686 3 14.6 3H20.4C20.7314 3 21 3.26863 21 3.6V9.4C21 9.73137 20.7314 10 20.4 10H14.6C14.2686 10 14 9.73137 14 9.4Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3 9.4V3.6C3 3.26863 3.26863 3 3.6 3H9.4C9.73137 3 10 3.26863 10 3.6V9.4C10 9.73137 9.73137 10 9.4 10H3.6C3.26863 10 3 9.73137 3 9.4Z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19V5C4 3.89543 4.89543 3 6 3H19.4C19.7314 3 20 3.26863 20 3.6V16.7143" stroke="currentColor" stroke-linecap="round"/> <path d="M6 17L20 17" stroke="currentColor" stroke-linecap="round"/> <path d="M6 21L20 21" stroke="currentColor" stroke-linecap="round"/> <path d="M6 21C4.89543 21 4 20.1046 4 19C4 17.8954 4.89543 17 6 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 7L15 7" stroke="currentColor" stroke-linecap="round"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M8.58737 8.23597L11.1849 3.00376C11.5183 2.33208 12.4817 2.33208 12.8151 3.00376L15.4126 8.23597L21.2215 9.08017C21.9668 9.18848 22.2638 10.0994 21.7243 10.6219L17.5217 14.6918L18.5135 20.4414C18.6409 21.1798 17.8614 21.7428 17.1945 21.3941L12 18.678L6.80547 21.3941C6.1386 21.7428 5.35909 21.1798 5.48645 20.4414L6.47825 14.6918L2.27575 10.6219C1.73617 10.0994 2.03322 9.18848 2.77852 9.08017L8.58737 8.23597Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-stats-report" viewBox="0 0 24 24"><path d="M10 9H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M15.5 11C14.1193 11 13 9.88071 13 8.5C13 7.11929 14.1193 6 15.5 6C16.8807 6 18 7.11929 18 8.5C18 9.88071 16.8807 11 15.5 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6 6H9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 18L13.5 15L11 17L6 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M3 20.4V3.6C3 3.26863 3.26863 3 3.6 3H20.4C20.7314 3 21 3.26863 21 3.6V20.4C21 20.7314 20.7314 21 20.4 21H3.6C3.26863 21 3 20.7314 3 20.4Z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-check-circle" viewBox="0 0 24 24"><path d="M7 12.5L10 15.5L17 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M6 12H12M18 12H12M12 12V6M12 12V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-edit-pencil" viewBox="0 0 24 24"><path d="M14.3632 5.65156L15.8431 4.17157C16.6242 3.39052 17.8905 3.39052 18.6716 4.17157L20.0858 5.58579C20.8668 6.36683 20.8668 7.63316 20.0858 8.41421L18.6058 9.8942M14.3632 5.65156L4.74749 15.2672C4.41542 15.5993 4.21079 16.0376 4.16947 16.5054L3.92738 19.2459C3.87261 19.8659 4.39148 20.3848 5.0115 20.33L7.75191 20.0879C8.21972 20.0466 8.65806 19.8419 8.99013 19.5099L18.6058 9.8942M14.3632 5.65156L18.6058 9.8942" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-xmark" viewBox="0 0 24 24"><path d="M6.75827 17.2426L12.0009 12M17.2435 6.75736L12.0009 12M12.0009 12L6.75827 6.75736M12.0009 12L17.2435 17.2426" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-nav-arrow-left" viewBox="0 0 24 24"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-nav-arrow-right" viewBox="0 0 24 24"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 21L12 3M12 3L20.5 11.5M12 3L3.5 11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-arrow-down" viewBox="0 0 24 24"><path d="M12 3L12 21M12 21L20.5 12.5M12 21L3.5 12.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-arrow-up-circle" viewBox="0 0 24 24"><path d="M12 16V8M12 8L15.5 11.5M12 8L8.5 11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-drag-hand-gesture" viewBox="0 0 24 24"><path d="M7 10.5L4.99591 13.1721C4.41845 13.9421 4.47127 15.0141 5.1216 15.7236L8.9055 19.8515C9.28432 20.2647 9.81826 20.5 10.3789 20.5C11.4651 20.5 13.2415 20.5 15 20.5C17.4 20.5 19 19 19 16.5C19 16.5 19 16.5 19 16.5C19 16.5 19 9.64287 19 7.92859" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 8.49995C16 8.49995 16 8.37483 16 7.92852C16 5.6428 19 5.6428 19 7.92852" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 8.50008C13 8.50008 13 7.91978 13 7.02715M13 6.50008C13 6.50008 13 6.804 13 7.02715M16 8.50008C16 8.50008 16 8.37496 16 7.92865C16 7.70549 16 7.25031 16 7.02715C16 4.74144 13 4.74144 13 7.02715" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 8.50008C13 8.50008 13 7.91978 13 7.02715C13 4.74144 16 4.74144 16 7.02715C16 7.25031 16 7.70549 16 7.92865C16 8.37496 16 8.50008 16 8.50008" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10 8.50005C10 8.50005 10 7.85719 10 6.50005C10 4.21434 13 4.21434 13 6.50005C13 6.50005 13 6.50005 13 6.50005C13 6.50005 13 6.80397 13 7.02713C13 7.91975 13 8.50005 13 8.50005" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 13.5001V6.50006C7 5.67164 7.67157 5.00006 8.5 5.00006V5.00006C9.32843 5.00006 10 5.55527 10 6.38369C10 6.42151 10 6.4603 10 6.50006C10 7.85721 10 8.50006 10 8.50006" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M22 8.86222C22 10.4087 21.4062 11.8941 20.3458 12.9929C17.9049 15.523 15.5374 18.1613 13.0053 20.5997C12.4249 21.1505 11.5042 21.1304 10.9488 20.5547L3.65376 12.9929C1.44875 10.7072 1.44875 7.01723 3.65376 4.73157C5.88044 2.42345 9.50794 2.42345 11.7346 4.73157L11.9998 5.00642L12.2648 4.73173C13.3324 3.6245 14.7864 3 16.3053 3C17.8242 3 19.2781 3.62444 20.3458 4.73157C21.4063 5.83045 22 7.31577 22 8.86222Z" stroke="currentColor" stroke-linejoin="round"/></symbol><symbol id="ic-message-text" viewBox="0 0 24 24"><path d="M7 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 8L13 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M3 20.2895V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V15C21 16.1046 20.1046 17 19 17H7.96125C7.35368 17 6.77906 17.2762 6.39951 17.7506L4.06852 20.6643C3.71421 21.1072 3 20.8567 3 20.2895Z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M21.8883 13.5C21.1645 18.3113 17.013 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C16.1006 2 19.6248 4.46819 21.1679 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M3 11C3 15.4183 6.58172 19 11 19C13.213 19 15.2161 18.1015 16.6644 16.6493C18.1077 15.2022 19 13.2053 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-filter-list" viewBox="0 0 24 24"><path d="M3 6H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11 18L13 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-sort-up" viewBox="0 0 24 24"><path d="M14 14L2 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10 10H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6 6H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 18H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M19 14V4M19 4L22 7M19 4L16 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-sort-down" viewBox="0 0 24 24"><path d="M14 10L2 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10 14H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6 18H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 6L2 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M19 10V20M19 20L22 17M19 20L16 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M6.74534 4H17.3132C17.3132 4 16.4326 17.2571 12.0293 17.2571C9.87826 17.2571 8.56786 14.0935 7.79011 10.8571C6.97574 7.46844 6.74534 4 6.74534 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17.3132 4C17.3132 4 18.2344 3.01733 19 2.99999C20.5 2.96603 20.7773 4 20.7773 4C21.0709 4.60953 21.3057 6.19429 19.8967 7.65715C18.4876 9.12 16.9103 10.4 16.2684 10.8571" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6.74527 4.00001C6.74527 4.00001 5.78547 3.00614 4.99995 3.00001C3.49995 2.9883 3.22264 4.00001 3.22264 4.00001C2.92908 4.60953 2.69424 6.19429 4.1033 7.65715C5.51235 9.12001 7.14823 10.4 7.79004 10.8572" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.50662 20C8.50662 18.1714 12.0292 17.2571 12.0292 17.2571C12.0292 17.2571 15.5519 18.1714 15.5519 20H8.50662Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-gamepad" viewBox="0 0 24 24"><path d="M17.5 17.5C20 21 23.9486 18.4151 23 15C21.5753 9.87113 20.8001 7.01556 20.3969 5.50793C20.1597 4.62136 19.3562 4 18.4384 4L5.56155 4C4.64382 4 3.844 4.62481 3.62085 5.515C2.7815 8.86349 2.0326 11.8016 1.14415 15C0.195501 18.4151 4.14415 21 6.64415 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 8.5L18.0111 8.51" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.49 7L16.5011 7.01" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.49 10L16.5011 10.01" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M15 8.5L15.0111 8.51" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 7V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M5.5 8.5H8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 16C9.10457 16 10 15.1046 10 14C10 12.8954 9.10457 12 8 12C6.89543 12 6 12.8954 6 14C6 15.1046 6.89543 16 8 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 16C17.1046 16 18 15.1046 18 14C18 12.8954 17.1046 12 16 12C14.8954 12 14 12.8954 14 14C14 15.1046 14.8954 16 16 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-plus-circle" viewBox="0 0 24 24"><path d="M8 12H12M16 12H12M12 12V8M12 12V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-badge-check" viewBox="0 0 24 24"><path d="M10.5213 2.62368C11.3147 1.75255 12.6853 1.75255 13.4787 2.62368L14.4989 3.74391C14.8998 4.18418 15.4761 4.42288 16.071 4.39508L17.5845 4.32435C18.7614 4.26934 19.7307 5.23857 19.6757 6.41554L19.6049 7.92905C19.5771 8.52388 19.8158 9.10016 20.2561 9.50111L21.3763 10.5213C22.2475 11.3147 22.2475 12.6853 21.3763 13.4787L20.2561 14.4989C19.8158 14.8998 19.5771 15.4761 19.6049 16.071L19.6757 17.5845C19.7307 18.7614 18.7614 19.7307 17.5845 19.6757L16.071 19.6049C15.4761 19.5771 14.8998 19.8158 14.4989 20.2561L13.4787 21.3763C12.6853 22.2475 11.3147 22.2475 10.5213 21.3763L9.50111 20.2561C9.10016 19.8158 8.52388 19.5771 7.92905 19.6049L6.41553 19.6757C5.23857 19.7307 4.26934 18.7614 4.32435 17.5845L4.39508 16.071C4.42288 15.4761 4.18418 14.8998 3.74391 14.4989L2.62368 13.4787C1.75255 12.6853 1.75255 11.3147 2.62368 10.5213L3.74391 9.50111C4.18418 9.10016 4.42288 8.52388 4.39508 7.92905L4.32435 6.41553C4.26934 5.23857 5.23857 4.26934 6.41554 4.32435L7.92905 4.39508C8.52388 4.42288 9.10016 4.18418 9.50111 3.74391L10.5213 2.62368Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <!-- Platform brand glyphs: Simple Icons 16.42.0 (CC0-1.0) for PlayStation, Xbox, Android, Apple, Oculus; PC monitor drawn for Game Vault. -->
+  <!-- PS2 glyph: Playstation2 via SVG Repo (Logo license, https://www.svgrepo.com/svg/306573/playstation2), viewBox cropped to glyph bounds only. PS3 glyph: Brand Playstation3 by Diemen Design via SVG Repo (MIT, https://www.svgrepo.com/svg/443333/brand-playstation3), viewBox cropped. PS4 glyph: PlayStation 4 via theSVG (CC0, https://thesvg.org/icon/playstation-4), viewBox cropped. PSP glyph: PlayStation Portable via theSVG (CC0, https://thesvg.org/icon/playstation-portable), viewBox cropped. Other platform glyphs: Simple Icons 16.42.0 (CC0-1.0); PC monitor drawn for Game Vault. -->
   <symbol id="ic-logo-pc" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6v2h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2H5a3 3 0 0 1-3-3V5zm3-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5z"/></symbol>
   <symbol id="ic-logo-playstation" viewBox="0 0 24 24"><path fill="currentColor" d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></symbol>
+  <symbol id="ic-logo-ps3" viewBox="0 0 12.2 2.8"><path transform="translate(-0.9 -5.6)" fill="currentColor" d="m 8.68118,5.7163015 -1.5739345,0 c -0.4849798,0 -0.7234698,0.299988 -0.7234698,0.689971 l 0,1.182951 c 0,0.24149 -0.1139953,0.414983 -0.3549852,0.414983 l -1.3769427,0 c -0.01,0 -0.017499,0.0085 -0.017499,0.0175 l 0,0.23499 c 0,0.01 0.005,0.016 0.014999,0.016 l 1.5549353,0 c 0.4849797,0 0.7249697,-0.298488 0.7249697,-0.688472 l 0,-1.181951 c 0,-0.241989 0.1124954,-0.415982 0.3549853,-0.415982 l 1.390942,0 c 0.01,0 0.019999,-0.007 0.019999,-0.0165 l 0,-0.23749 c 0,-0.01 -0.01,-0.0175 -0.019999,-0.0175 z m -4.633307,0 -3.0288738,0 C 1.0079997,5.7163015 1,5.7248015 1,5.7338005 l 0,0.23849 c 0,0.01 0.008,0.018 0.018999,0.018 l 2.8468814,0 c 0.23999,0 0.3549852,0.173492 0.3549852,0.414982 0,0.24149 -0.1139953,0.414983 -0.3549852,0.414983 l -2.2519062,0 c -0.3499852,0 -0.6134742,0.293488 -0.6134742,0.682972 l 0,0.756468 c 0,0.01 0.01,0.0185 0.019999,0.0185 l 0.5149786,0 c 0.01,0 0.019999,-0.008 0.019999,-0.0185 l 0,-0.756468 c 0,-0.23999 0.1399941,-0.409983 0.3399858,-0.409983 l 2.1544102,0 c 0.4849798,0 0.7219699,-0.297488 0.7219699,-0.687472 0,-0.388983 -0.2364901,-0.689971 -0.7209699,-0.689971 z m 8.726636,1.248948 c -0.0075,-0.0075 -0.0075,-0.02 0,-0.028 0.149994,-0.124995 0.224991,-0.313487 0.224991,-0.530978 0,-0.388984 -0.23699,-0.689971 -0.72297,-0.689971 l -3.0283737,0 c -0.01,0 -0.017999,0.009 -0.017999,0.019 l 0,0.23749 c 0,0.01 0.01,0.02 0.019999,0.02 l 2.8498807,0 c 0.23999,0 0.357486,0.174992 0.357486,0.414982 0,0.23999 -0.114996,0.414983 -0.355986,0.414983 l -2.8498807,0 c -0.01,0 -0.017999,0.01 -0.017999,0.02 l 0,0.23999 c 0,0.01 0.008,0.017 0.018499,0.017 l 2.8498807,0 c 0.314987,0.0035 0.354986,0.309987 0.354986,0.464981 l 0,0.03 c 0,0.24249 -0.114996,0.416482 -0.354986,0.416482 l -2.8498807,0 c -0.01,0 -0.017999,0.0075 -0.017999,0.017 l 0,0.23849 c 0,0.01 0.0075,0.0185 0.017999,0.0185 l 3.0248737,0 C 12.76351,8.2851945 13,7.9627075 13,7.5952235 l 0,-0.0285 c 0,-0.23499 -0.075,-0.457981 -0.224991,-0.594975 z"/></symbol>
+  <symbol id="ic-logo-ps4" viewBox="0 0 24 5.4"><path transform="translate(0 -9.3)" fill="currentColor" d="M12.302 13.18v-2.387c0-.486.227-.834.712-.834h2.99c.017 0 .035-.018.035-.036v-.475c0-.004 0-.008-.003-.012h-3.66c-.792.1-1.18.653-1.18 1.357v2.386c0 .482-.233.831-.71.831H7.332c-.018 0-.036.012-.036.036v.475c0 .02.01.035.023.04h3.584c.933-.025 1.393-.62 1.393-1.385zM.024 14.564h1.05a.042.042 0 00.025-.04v-1.52c0-.487.275-.823.676-.823h4.323c.974 0 1.445-.6 1.445-1.384 0-.705-.386-1.257-1.18-1.357H.006c0 .003-.006.005-.006.01v.475c0 .024.013.036.037.036h5.697c.484 0 .712.35.712.833 0 .484-.227.836-.712.836H1.226c-.7 0-1.226.592-1.226 1.373v1.519c0 .02.01.036.028.04zm15.998-.55h5.738c.017 0 .03.012.03.024v.483c0 .024.017.036.035.036h1.035c.018 0 .036-.01.036-.036v-.475c0-.018.02-.036.04-.036h1.028c.024 0 .036-.018.036-.036v-.484c0-.018-.01-.036-.035-.036h-1.03c-.02 0-.037-.017-.037-.035V9.96c0-.283-.104-.463-.28-.523h-.3a1.153 1.153 0 00-.303.132l-6.18 3.815c-.24.15-.323.318-.263.445.048.104.185.182.454.182zm.895-.637l4.79-2.961c.03-.024.09-.018.09.048v2.961c0 .018-.016.036-.034.036h-4.817c-.04 0-.06-.012-.065-.024-.006-.024.005-.042.036-.06z"/></symbol>
+  <symbol id="ic-logo-ps2" viewBox="0 0 24 4.4"><path transform="translate(0 -9.8)" fill="currentColor" d="M7.46 13.779v.292h4.142v-3.85h3.796V9.93h-4.115v3.85zm16.248-3.558v1.62h-7.195v2.23H24v-.292h-7.168v-1.646H24V9.929h-7.487v.292zm-16.513 0v1.62H0v2.23h.292v-1.938H7.46V9.929H0v.292Z"/></symbol>
+  <symbol id="ic-logo-psp" viewBox="0 0 24 4.4"><path transform="translate(0 -9.8)" fill="currentColor" d="M0 9.93v.296h7.182v1.626H.001v2.217h.295v-1.921h7.182V9.93zm11.29 0v3.844H7.478v.296h4.124v-3.844h3.813V9.93zm5.233 0v.296h7.182v1.626h-7.182v2.217h.296v-1.921H24V9.93z"/></symbol>
   <symbol id="ic-logo-xbox" viewBox="0 0 24 24"><path fill="currentColor" d="M4.102 21.033C6.211 22.881 8.977 24 12 24c3.026 0 5.789-1.119 7.902-2.967 1.877-1.912-4.316-8.709-7.902-11.417-3.582 2.708-9.779 9.505-7.898 11.417zm11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912C23.002 17.48 24 14.861 24 12.004c0-3.34-1.365-6.362-3.57-8.536 0 0-.027-.022-.082-.042-.063-.022-.152-.045-.281-.045-.592 0-1.985.434-4.805 3.246zM3.654 3.426c-.057.02-.082.041-.086.042C1.365 5.642 0 8.664 0 12.004c0 2.854.998 5.473 2.661 7.533-1.401-2.605 3.579-9.951 6.08-12.91-2.82-2.813-4.216-3.245-4.806-3.245-.131 0-.223.021-.281.046v-.002zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545v.006z"/></symbol>
   <symbol id="ic-logo-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
   <symbol id="ic-logo-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
@@ -286,6 +325,7 @@
     <button data-tab="mustplay"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>Must-play</button>
     <button data-tab="platinum"><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg>Platinum</button>
     <button data-tab="reviews"><svg class="ic" aria-hidden="true"><use href="#ic-message-text"></use></svg>Reviews</button>
+    <a class="navlink" href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer" title="JV's personal website (opens in a new tab)">JV's portfolio ↗</a>
   </nav>
 </header>
 <main>
@@ -293,7 +333,7 @@
   <section class="hero" id="hero">
     <div class="hero-film" id="heroFilm" aria-hidden="true"></div>
     <div class="hero-copy">
-      <div class="hero-kicker">A personal games archive</div>
+      <div class="hero-kicker">A personal games archive · JV</div>
       <h1>Game <em>Vault</em></h1>
       <p>Games played, reviews written, and what’s up next.</p>
       <div class="herocta">
@@ -346,7 +386,7 @@
     </div>
   </div>
 </dialog>
-<footer>Game Vault · A personal gaming archive <span id="attribution"></span> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> (CC0)</footer>
+<footer>Game Vault · A personal gaming archive by <strong>JV</strong> <span id="attribution"></span> · <a href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio ↗</a> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> (CC0) · PS2 glyph via <a href="https://www.svgrepo.com/svg/306573/playstation2" target="_blank" rel="noopener noreferrer">SVG Repo</a> (Logo license) · PS3 glyph by <a href="https://www.svgrepo.com/svg/443333/brand-playstation3" target="_blank" rel="noopener noreferrer">Diemen Design / SVG Repo</a> (MIT) · PS4 glyph via <a href="https://thesvg.org/icon/playstation-4" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0) · PSP glyph via <a href="https://thesvg.org/icon/playstation-portable" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0)</footer>
 <script>
 const embedded=null; // SAFE_PREVIEW_DATA
 let STATIC_SITE=true; let SITE_BASE='./'; // BUILD_CONFIG
@@ -389,11 +429,11 @@ function platformsOf(g) {
 }
 const PLATFORM_ICONS = {
   'PC': { key: 'pc', logo: 'ic-logo-pc' },
-  'PS2': { key: 'ps2', logo: 'ic-logo-playstation', suffix: '2' },
-  'PS3': { key: 'ps3', logo: 'ic-logo-playstation', suffix: '3' },
-  'PS4': { key: 'ps4', logo: 'ic-logo-playstation', suffix: '4' },
+  'PS2': { key: 'ps2', logo: 'ic-logo-ps2', viewBox: '0 0 24 4.4', wide: true },
+  'PS3': { key: 'ps3', logo: 'ic-logo-ps3', viewBox: '0 0 12.2 2.8', wide: true },
+  'PS4': { key: 'ps4', logo: 'ic-logo-ps4', viewBox: '0 0 24 5.4', wide: true },
   'PS5': { key: 'ps5', logo: 'ic-logo-playstation', suffix: '5' },
-  'PSP': { key: 'psp', logo: 'ic-logo-playstation', suffix: 'P' },
+  'PSP': { key: 'psp', logo: 'ic-logo-psp', viewBox: '0 0 24 4.4', wide: true },
   'PS Vita': { key: 'psvita', logo: 'ic-logo-playstation', suffix: 'V' },
   'Xbox 360': { key: 'xbox360', logo: 'ic-logo-xbox', suffix: '360' },
   'Xbox One': { key: 'xboxone', logo: 'ic-logo-xbox', suffix: 'ONE' },
@@ -404,13 +444,14 @@ const PLATFORM_ICONS = {
 };
 function platformChip(p, extra) {
   const def = PLATFORM_ICONS[p] || { key: 'other', logo: 'ic-gamepad' };
-  const chip = el('span', undefined, 'platicon' + (extra ? ' ' + extra : ''));
+  const chip = el('span', undefined, 'platicon' + (def.wide ? ' wide' : '') + (extra ? ' ' + extra : ''));
   chip.dataset.plat = def.key;
   chip.title = p;
   chip.setAttribute('role', 'img');
   chip.setAttribute('aria-label', p);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'plat-logo'); svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'plat-logo' + (def.wide ? ' wide' : ''));
+  svg.setAttribute('viewBox', def.viewBox || '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
   const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
   use.setAttribute('href', '#' + def.logo);
@@ -668,9 +709,11 @@ function mustCardEl(m, by) {
   rank.setAttribute('role', 'img');
   art.prepend(rank);
   b.append(art);
-  const h3 = el('h3'); h3.append(titleWithPlat(m.title, g && g.platinum === 1)); b.append(h3);
-  const meta = g ? [g.status, g.genre, g.developer].filter(Boolean).join(' · ') : '';
-  b.append(el('small', meta || (g ? 'Catalogue: ' + g.title : 'Not linked to a catalogue game')));
+  const h3 = el('h3'); h3.append(titleWithPlat(m.title, g && g.platinum === 1)); h3.title = m.title; b.append(h3);
+  const metaText = g ? [g.status, g.genre, g.developer].filter(Boolean).join(' · ') : '';
+  const meta = el('small', metaText || (g ? 'Catalogue: ' + g.title : 'Not linked to a catalogue game'), 'cardmeta');
+  meta.title = meta.textContent;
+  b.append(meta);
   if (m.note) b.append(el('div', m.note, 'mustnote'));
   const pl = platformsOf(info);
   if (pl.length) b.append(platformGroup(pl));
@@ -678,8 +721,10 @@ function mustCardEl(m, by) {
 }
 function gameCard(g) {
   const b = el('button', undefined, 'card'); b.type = 'button';
-  const h3 = el('h3'); h3.append(titleWithPlat(g.title, g.platinum === 1));
-  b.append(cover(g), h3, el('small', [g.status, g.genre, g.release_year].filter(Boolean).join(' · ') || 'Game'));
+  const h3 = el('h3'); h3.append(titleWithPlat(g.title, g.platinum === 1)); h3.title = g.title;
+  const metaText = [g.status, g.genre, g.release_year].filter(Boolean).join(' · ') || 'Game';
+  const meta = el('small', metaText, 'cardmeta'); meta.title = metaText;
+  b.append(cover(g), h3, meta);
   const pl = platformsOf(g);
   if (pl.length) b.append(platformGroup(pl));
   b.onclick = () => detail(g, b);
@@ -698,6 +743,209 @@ function chevronLink(label, onClick) {
   lb.insertAdjacentHTML('beforeend', '<svg class="ic" aria-hidden="true"><use href="#ic-nav-arrow-right"></use></svg>');
   lb.onclick = onClick;
   return lb;
+}
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, text) {
+  const n = document.createElementNS(SVG_NS, tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function wrapTileLabel(text, maxChars, maxLines) {
+  const tokens = [];
+  for (const raw of text.split(/\s+/)) {
+    if (raw.length > maxChars && raw.includes('-')) {
+      for (const part of raw.match(/[^-]+-?/g) || [raw]) tokens.push(part.length > maxChars ? part.slice(0, Math.max(1, maxChars - 1)) + '…' : part);
+    } else tokens.push(raw.length > maxChars ? raw.slice(0, Math.max(1, maxChars - 1)) + '…' : raw);
+  }
+  const lines = [];
+  let cur = '';
+  let omitted = false;
+  for (const token of tokens) {
+    const sep = cur && !cur.endsWith('-') ? ' ' : '';
+    const next = cur + sep + token;
+    if (!cur || next.length <= maxChars) cur = next;
+    else {
+      lines.push(cur);
+      cur = token;
+      if (lines.length === maxLines) { omitted = true; break; }
+    }
+  }
+  if (cur && lines.length < maxLines) lines.push(cur);
+  else if (cur) omitted = true;
+  if (omitted && lines.length) {
+    const last = lines[lines.length - 1];
+    lines[lines.length - 1] = (last.length >= maxChars ? last.slice(0, Math.max(1, maxChars - 1)) : last) + '…';
+  }
+  return lines;
+}
+function treemapRects(items, W, H) {
+  const out = [];
+  const total = items.reduce((s, it) => s + it.value, 0);
+  if (!total) return out;
+  const scale = (W * H) / total;
+  const vals = items.map(it => ({ ...it, area: it.value * scale }));
+  const worst = (row, side) => {
+    const sum = row.reduce((s, i) => s + i.area, 0);
+    const max = Math.max(...row.map(i => i.area));
+    const min = Math.min(...row.map(i => i.area));
+    if (!sum || !side || !min) return Infinity;
+    return Math.max((side * side * max) / (sum * sum), (sum * sum) / (side * side * min));
+  };
+  const rect = { x: 0, y: 0, w: W, h: H };
+  const layoutRow = row => {
+    const sum = row.reduce((s, i) => s + i.area, 0);
+    if (rect.w >= rect.h) {
+      const rw = sum / rect.h;
+      let yy = rect.y;
+      for (const it of row) { const ih = it.area / rw; out.push({ ...it, x: rect.x, y: yy, w: rw, h: ih }); yy += ih; }
+      rect.x += rw; rect.w -= rw;
+    } else {
+      const rh = sum / rect.w;
+      let xx = rect.x;
+      for (const it of row) { const iw = it.area / rh; out.push({ ...it, x: xx, y: rect.y, w: iw, h: rh }); xx += iw; }
+      rect.y += rh; rect.h -= rh;
+    }
+  };
+  let row = [];
+  let i = 0;
+  while (i < vals.length) {
+    const item = vals[i];
+    if (!row.length) { row.push(item); i++; continue; }
+    const side = Math.min(rect.w, rect.h);
+    if (worst(row.concat([item]), side) <= worst(row, side)) { row.push(item); i++; }
+    else { layoutRow(row); row = []; }
+  }
+  if (row.length) layoutRow(row);
+  return out;
+}
+function renderStats(sec, games, enrichedReviews) {
+  sec.append(el('p', 'Read from the published library and reviews only.', 'muted'));
+  const sp = el('div', undefined, 'statspanel'); sp.style.marginTop = '10px';
+
+  // 1) Rating distribution: vertical column chart coloured by score band.
+  const c1 = el('div', undefined, 'statscol'); c1.append(el('h2', 'Rating distribution'));
+  const key = el('div', undefined, 'chartkey');
+  [['1–4', 'var(--band-low)'], ['5–7', 'var(--band-mid)'], ['8–10', 'var(--band-high)']].forEach(([t, c]) => {
+    const s = el('span'), i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); key.append(s);
+  });
+  c1.append(key);
+  const dist = Array.from({ length: 11 }, (_, i) => [i, enrichedReviews.filter(r => r.rating != null && Math.floor(r.rating) === i).length]);
+  const maxDist = Math.max(1, ...dist.map(x => x[1]));
+  const vchart = el('div', undefined, 'vchart');
+  vchart.setAttribute('role', 'img');
+  vchart.setAttribute('aria-label', 'Rating distribution: ' + dist.map(([k, v]) => k + ': ' + v).join(', '));
+  for (const [score, count] of dist) {
+    const col = el('div', undefined, 'vcol' + (count ? '' : ' zero'));
+    col.append(el('span', String(count), 'vcount'));
+    const track = el('div', undefined, 'vtrack');
+    const fill = el('div'); fill.className = 'vfill ' + scoreBand(score) + (count ? '' : ' zero');
+    fill.style.height = (count ? Math.max(3, count / maxDist * 100) : 0) + '%';
+    track.append(fill); col.append(track, el('span', String(score), 'vaxis')); vchart.append(col);
+  }
+  c1.append(vchart);
+
+  // 2) Play status: SVG donut ring with percentage legend.
+  const c2 = el('div', undefined, 'statscol'); c2.append(el('h2', 'Play status'));
+  const statuses = ['Beat', 'Quit', 'Playing', 'Paused', 'Backlog'];
+  const colors = { Beat: '#93d68f', Quit: '#f29b8e', Playing: '#8fbdf0', Paused: '#f0c45c', Backlog: '#7d8794' };
+  const st = statuses.map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
+  const totalSt = st.reduce((a, x) => a + x[1], 0);
+  const viz = el('div', undefined, 'statusviz');
+  const R = 50, C = 2 * Math.PI * R;
+  const donut = svgEl('svg', {
+    viewBox: '0 0 140 140', class: 'donutring', role: 'img',
+    'aria-label': 'Play status: ' + st.map(([s, v]) => s + ' ' + v + (totalSt ? ' (' + Math.round(v / totalSt * 100) + '%)' : '')).join(', ')
+  });
+  donut.append(svgEl('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#24211d', 'stroke-width': 14 }));
+  let off = 0;
+  for (const [s, v] of st) {
+    if (!v || !totalSt) continue;
+    const seg = (v / totalSt) * C;
+    donut.append(svgEl('circle', {
+      cx: 70, cy: 70, r: R, fill: 'none', stroke: colors[s], 'stroke-width': 14,
+      'stroke-dasharray': Math.max(0.5, seg - 1.5) + ' ' + C, 'stroke-dashoffset': -off, transform: 'rotate(-90 70 70)'
+    }));
+    off += seg;
+  }
+  const beatCount = st.find(x => x[0] === 'Beat')[1];
+  const beatPct = totalSt ? Math.round(beatCount / totalSt * 100) : 0;
+  donut.append(svgEl('text', { x: 70, y: 67, 'text-anchor': 'middle', fill: '#f6efe3', 'font-size': '27' }, beatPct + '%'));
+  donut.append(svgEl('text', { x: 70, y: 84, 'text-anchor': 'middle', fill: '#b9afa0', 'font-size': '10', 'letter-spacing': '1.2' }, 'BEAT'));
+  viz.append(donut);
+  const legend = el('div', undefined, 'statuslegend');
+  for (const [s, v] of st) {
+    const row = el('div', undefined, 'srow');
+    const dot = el('i'); dot.style.background = colors[s];
+    row.append(dot, el('span', s), el('b', String(v) + (totalSt ? ' · ' + Math.round(v / totalSt * 100) + '%' : '')));
+    legend.append(row);
+  }
+  viz.append(legend); c2.append(viz);
+
+  // 3) Consoles played: 3x3 icon heat tiles, tint + bar scaled by count.
+  const c3 = el('div', undefined, 'statscol'); c3.append(el('h2', 'Consoles played'));
+  const platCount = new Map();
+  for (const g of games) for (const p of platformsOf(g)) platCount.set(p, (platCount.get(p) || 0) + 1);
+  const pRows = [...platCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (pRows.length) {
+    const maxP = Math.max(1, ...pRows.map(x => x[1]));
+    const grid = el('div', undefined, 'ctiles');
+    grid.setAttribute('role', 'list');
+    grid.setAttribute('aria-label', 'Consoles played: ' + pRows.map(([p, v]) => p + ' ' + v).join(', '));
+    for (const [p, v] of pRows) {
+      const ratio = v / maxP;
+      const tile = el('div', undefined, 'ctile');
+      tile.setAttribute('role', 'listitem');
+      tile.title = p + ': ' + v + (v === 1 ? ' game' : ' games');
+      tile.style.background = `linear-gradient(180deg, rgba(239,188,112,${(0.05 + 0.20 * ratio).toFixed(3)}), rgba(18,17,15,.72))`;
+      tile.style.borderColor = `rgba(239,188,112,${(0.16 + 0.34 * ratio).toFixed(3)})`;
+      tile.append(platformChip(p), el('span', String(v), 'ctilenum'));
+      const bar = el('span', undefined, 'ctilebar'); const fill = el('i');
+      fill.style.width = Math.max(8, ratio * 100) + '%'; bar.append(fill); tile.append(bar);
+      grid.append(tile);
+    }
+    c3.append(grid);
+  } else c3.append(el('p', 'No platform data published.', 'muted'));
+
+  // 4) Top genres: treemap of top 4 genres + Other, area proportional to game count.
+  const c4 = el('div', undefined, 'statscol'); c4.append(el('h2', 'Top genres'));
+  const genreCount = new Map();
+  for (const g of games) { const ge = (g.genre || '').trim(); if (ge) genreCount.set(ge, (genreCount.get(ge) || 0) + 1); }
+  const allGenres = [...genreCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (!allGenres.length) c4.append(el('p', 'No genre data published.', 'muted'));
+  else {
+    const top = allGenres.slice(0, 4);
+    const rest = allGenres.slice(4);
+    const restCount = rest.reduce((s, x) => s + x[1], 0);
+    const items = top.map(([name, value]) => ({ name, value, detail: name + ': ' + value + (value === 1 ? ' game' : ' games') }));
+    if (restCount) items.push({ name: 'Other genres', value: restCount, detail: 'Other genres: ' + restCount + ' games — ' + rest.map(([n, v]) => n + ' ' + v).join(', ') });
+    items.sort((a, b) => b.value - a.value);
+    const W = 300, H = 176;
+    const rects = treemapRects(items, W, H);
+    const tmap = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'tmap', role: 'img', 'aria-label': 'Top genres by games: ' + items.map(i => i.name + ' ' + i.value).join(', ') });
+    const maxVal = Math.max(...items.map(i => i.value));
+    for (const r of rects) {
+      const ix = r.x + 1.5, iy = r.y + 1.5, iw = Math.max(0, r.w - 3), ih = Math.max(0, r.h - 3);
+      const ratio = r.value / maxVal;
+      const g = svgEl('g');
+      g.append(svgEl('title', {}, r.detail));
+      g.append(svgEl('rect', { x: ix, y: iy, width: iw, height: ih, rx: 8, fill: `rgb(${Math.round(28 + 58 * ratio)},${Math.round(25 + 44 * ratio)},${Math.round(21 + 27 * ratio)})`, stroke: '#40362a', 'stroke-width': 1 }));
+      const pad = iw < 58 ? 5 : 10;
+      const fs = Math.max(9, Math.min(16, Math.min(iw, ih) / (iw < 58 ? 5.2 : 4.8)));
+      const maxChars = Math.max(4, Math.floor((iw - pad * 2) / (fs * 0.55)));
+      const lines = wrapTileLabel(r.name, maxChars, 2);
+      const lineH = fs * 1.12;
+      lines.forEach((line, i) => {
+        g.append(svgEl('text', { x: ix + pad, y: iy + pad + fs * 0.82 + i * lineH, fill: '#f6efe3', 'font-size': fs.toFixed(1), 'font-weight': 750 }, line));
+      });
+      const cfs = fs + 2;
+      g.append(svgEl('text', { x: ix + pad, y: iy + ih - pad - 1, fill: '#efbc70', 'font-size': cfs.toFixed(1), 'font-weight': 800 }, String(r.value)));
+      tmap.append(g);
+    }
+    c4.append(tmap);
+  }
+
+  sp.append(c1, c2, c3, c4); sec.append(sp);
 }
 function renderHome(games, enrichedReviews, gameById) {
   const rankedCovers = (data.must_play || []).map(m => gameById.get(m.game_id)?.cover_url || m.cover_url);
@@ -743,33 +991,9 @@ function renderHome(games, enrichedReviews, gameById) {
     plats.forEach(g => rail.append(gameCard(g)));
     sec.append(rail);
   }
-  // Stats: rating distribution, play status, top genres.
+  // Stats: four distinct visualizations (column chart, donut, heat tiles, treemap).
   const statsSec = addBlock('Stats', null, null);
-  statsSec.append(el('p', 'Read from the published library and reviews only.', 'muted'));
-  const sp = el('div', undefined, 'statspanel'); sp.style.marginTop = '10px';
-  const c1 = el('div', undefined, 'statscol'); c1.append(el('h2', 'Rating distribution'));
-  const ch = el('div'); c1.append(ch);
-  const dist = Array.from({ length: 11 }, (_, i) => [String(i), enrichedReviews.filter(r => r.rating != null && Math.floor(r.rating) === i).length]);
-  bar(ch, dist, Math.max(0, ...dist.map(x => x[1])), label => scoreBand(Number(label)));
-  const c2 = el('div', undefined, 'statscol'); c2.append(el('h2', 'Play status'));
-  const sc = el('div'); c2.append(sc);
-  const st = ['Beat', 'Quit', 'Playing', 'Paused', 'Backlog'].map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
-  bar(sc, st, Math.max(0, ...st.map(x => x[1])));
-  const c3 = el('div', undefined, 'statscol'); c3.append(el('h2', 'Consoles played'));
-  const pc = el('div'); c3.append(pc);
-  const platCount = new Map();
-  for (const g of games) for (const p of platformsOf(g)) platCount.set(p, (platCount.get(p) || 0) + 1);
-  const pRows = [...platCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  if (pRows.length) bar(pc, pRows, Math.max(1, ...pRows.map(x => x[1])), null, label => platformChip(label));
-  else pc.append(el('p', 'No platform data published.', 'muted'));
-  const c4 = el('div', undefined, 'statscol'); c4.append(el('h2', 'Top genres'));
-  const gc = el('div'); c4.append(gc);
-  const genreCount = new Map();
-  for (const g of games) { const ge = (g.genre || '').trim(); if (ge) genreCount.set(ge, (genreCount.get(ge) || 0) + 1); }
-  const gRows = [...genreCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
-  if (gRows.length) bar(gc, gRows, Math.max(1, ...gRows.map(x => x[1])));
-  else gc.append(el('p', 'No genre data published.', 'muted'));
-  sp.append(c1, c2, c3, c4); statsSec.append(sp);
+  renderStats(statsSec, games, enrichedReviews);
   // Recent reviews.
   const revs = enrichedReviews.filter(r => r.review_text).sort((a, b) => String(b.review_date || '').localeCompare(String(a.review_date || '')) || String(a.title).localeCompare(String(b.title)));
   if (revs.length) {
