@@ -144,7 +144,7 @@
   }
   .detailmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; min-height: 0; }
   .detailmeta .metapill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: #12151b; font-weight: 750; font-size: 12px; color: var(--text); letter-spacing: .01em; }
-  .detailmeta .metapill.beat { color: #b9e3a8; border-color: #3d5a34; background: #9fd68f12; }
+  .detailmeta .metapill.beat, .detailmeta .metapill.played { color: #b9e3a8; border-color: #3d5a34; background: #9fd68f12; }
   .detailmeta .metapill.quit { color: #f1a391; border-color: #6e3a2e; background: #f0937f10; }
   .detailmeta .metapill.playing { color: #a9cbf2; border-color: #33527a; background: #9fc3f010; }
   .detailmeta .metapill.platinum { color: #c9ecff; border-color: #35577a; background: #9fc3f012; }
@@ -370,7 +370,7 @@
       <label class="fld"><span>Series</span><select id="series" aria-label="Series"><option value="">All series</option></select></label>
       <label class="fld"><span>Platform</span><select id="platform" aria-label="Platform"><option value="">All platforms</option></select></label>
       <label class="fld"><span>Status</span><select id="status" aria-label="Status">
-        <option value="">All statuses</option><option>Beat</option><option>Quit</option><option>Playing</option><option>Paused</option><option>Backlog</option>
+        <option value="">All statuses</option><option>Beat</option><option>Played</option><option>Quit</option><option>Playing</option><option>Paused</option><option>Backlog</option>
       </select></label>
       <label class="fld"><span>Score</span><select id="score" aria-label="Score band">
         <option value="">Any score</option><option value="high">8–10</option><option value="mid">5–7</option><option value="low">1–4</option><option value="none">Unrated</option>
@@ -869,8 +869,8 @@ function renderStats(sec, games, enrichedReviews) {
 
   // 2) Play status: SVG donut ring with percentage legend.
   const c2 = el('div', undefined, 'statscol'); c2.append(el('h2', 'Play status'));
-  const statuses = ['Beat', 'Quit', 'Playing', 'Paused', 'Backlog'];
-  const colors = { Beat: '#93d68f', Quit: '#f29b8e', Playing: '#8fbdf0', Paused: '#f0c45c', Backlog: '#7d8794' };
+  const statuses = ['Beat', 'Played', 'Quit', 'Playing', 'Paused', 'Backlog'];
+  const colors = { Beat: '#93d68f', Played: '#93d68f', Quit: '#f29b8e', Playing: '#8fbdf0', Paused: '#f0c45c', Backlog: '#7d8794' };
   const st = statuses.map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
   const totalSt = st.reduce((a, x) => a + x[1], 0);
   const viz = el('div', undefined, 'statusviz');
