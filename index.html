@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Game Vault — Personal gaming archive</title>
+<meta name="description" content="A personal archive of games, ratings and reviews.">
+<meta name="theme-color" content="#11100e">
+<link rel="icon" type="image/png" href="icons/platinum-trophy.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #11100e; --panel: #1c1915; --text: #f6efe3; --muted: #b9afa0; --accent: #efbc70; --border: #3d3429;
+    --serif: Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  button, input, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; min-height: 44px; }
+  button { cursor: pointer; }
+  button:hover, button:focus-visible, input:focus-visible, select:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+  button:disabled { opacity: .4; cursor: default; }
+  a { color: var(--accent); }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #171513; padding: 10px 16px; z-index: 10; }
+  .skip:focus { left: 8px; top: 8px; }
+  /* Iconoir icons (MIT) + platinum trophy image, with text fallback on load error */
+  .ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -0.2em; pointer-events: none; }
+  .ic.sm { width: 15px; height: 15px; }
+  .plat-ico { width: 18px; height: 22px; object-fit: contain; flex: none; vertical-align: -0.28em; filter: drop-shadow(0 1px 2px #0009); margin-left: 5px; }
+  .plat-ico.lg { width: 22px; height: 27px; vertical-align: -0.32em; }
+  .plat-ico.sm { width: 14px; height: 17px; vertical-align: -0.18em; }
+  .plat-text { font-size: .72em; font-weight: 800; color: #a9dcff; letter-spacing: .03em; }
+  .name-plat { display: inline-flex; align-items: center; margin-left: 5px; color: #fff; vertical-align: -0.14em; }
+  .name-plat .ic { width: 1em; height: 1em; opacity: .96; filter: drop-shadow(0 0 5px #ffffff2e); }
+  #detailTitle .name-plat .ic { width: 19px; height: 19px; }
+  .brand .ic { color: var(--accent); width: 22px; height: 22px; vertical-align: -0.28em; margin-right: 4px; }
+  nav button, .pager button, #close, #retry { display: inline-flex; align-items: center; gap: 6px; }
+  .searchwrap { position: relative; display: flex; flex: 1; min-width: 200px; }
+  .searchwrap .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .searchwrap input { padding-left: 38px; min-width: 0; }
+  .reviewcard strong .plat-ico { margin-left: 5px; }
+  header { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #11100ef5; z-index: 3; }
+  nav { max-width: 1320px; margin: auto; display: flex; align-items: center; gap: 22px; padding: 14px 24px; flex-wrap: wrap; }
+  .brand { font-weight: 900; font-size: 20px; letter-spacing: -1px; margin-right: auto; }
+  .brand span { color: var(--accent); }
+  nav button { border: 0; background: none; color: var(--muted); padding: 8px 4px; }
+  nav button[aria-current="true"] { color: var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0; }
+  main { max-width: 1320px; margin: auto; padding: 34px 24px 60px; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 32px; margin-bottom: 36px; padding: clamp(22px, 5vw, 72px); border: 1px solid var(--border); border-radius: 20px 20px 6px 6px; background: radial-gradient(ellipse at 80% 0%, #44311e, transparent 70%), #1c1712; }
+  .hero-copy { max-width: 31rem; }
+  .hero-kicker { color: var(--accent); font: 700 .75rem/1.4 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .hero h1 { font: 500 clamp(44px, 7vw, 100px)/.94 var(--serif); letter-spacing: -.065em; margin: 12px 0 16px; }
+  .hero h1 em { color: var(--accent); }
+  .hero-film { position: absolute; z-index: -1; inset: 0 0 0 40%; overflow: hidden; display: flex; align-items: center; justify-content: end; gap: 12px; }
+  .hero-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #211a13, transparent 70%), linear-gradient(0deg, #1c1712 2%, transparent 60%); }
+  .hero-film img { width: 34%; height: 86%; object-fit: cover; opacity: .6; transform: rotate(9deg) translateY(-12%); border: 1px solid #f6efe348; border-radius: 10px; }
+  .hero-film img:nth-child(2) { transform: rotate(9deg) translateY(5%); }
+  .hero-film img:nth-child(3) { transform: rotate(9deg) translateY(20%); }
+  .muted, small { color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat { border-top: 1px solid #a38a66; padding: 10px 2px 0; }
+  .stat strong { display: block; font-size: clamp(22px, 3vw, 38px); font-variant-numeric: tabular-nums; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 20px 0; }
+  .toolbar input { flex: 1; min-width: 220px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
+  .card { min-width: 0; display: block; text-align: left; border: 0; background: none; padding: 0; min-height: 0; }
+  .art { position: relative; aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; background: linear-gradient(145deg, #323946, #15171b); display: grid; place-content: center; padding: 14px; text-align: center; border: 1px solid #40444c; }
+  .art img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+  .art .placeholder { font-size: 18px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  .score { position: absolute; right: 7px; bottom: 7px; background: var(--accent); color: #171513; padding: 5px 8px; border-radius: 6px; font-weight: 850; z-index: 2; }
+  .platbadge { position: absolute; left: 7px; top: 7px; z-index: 2; width: 28px; height: 34px; display: inline-flex; align-items: center; justify-content: center; pointer-events: none; }
+  .platbadge img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 5px #000c); }
+  .platbadge.fallback { width: auto; height: auto; padding: 3px 7px; border-radius: 6px; background: #10141c; border: 1px solid #bfe9ff; color: #c9ecff; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+  .mustrow .art.mcover .platbadge { width: 17px; height: 21px; right: 2px; left: auto; top: 2px; }
+  .mustrow .art.mcover .platbadge.fallback { width: auto; height: auto; padding: 1px 4px; }
+  .mustlist { display: grid; gap: 10px; }
+  .mustrow { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 0; padding: 12px 16px; text-align: left; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+  .mustrow:hover:not(:disabled), .mustrow:focus-visible { border-color: var(--accent); }
+  .mustrow:disabled { opacity: 1; cursor: default; }
+  .mustrow .rank { font-size: 25px; font-weight: 850; color: var(--accent); min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+  .mustrow .art.mcover { width: 42px; height: 56px; flex: none; aspect-ratio: auto; padding: 0; border-radius: 6px; }
+  .mustrow .art.mcover .placeholder { display: none; }
+  .mustrow .mid { flex: 1; min-width: 0; }
+  .mustrow .mt { font-weight: 750; font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; }
+  .mustrow .ms { color: var(--muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+  .mustrow .tag { color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; flex: none; }
+  .card h3 { font-size: 14px; line-height: 1.3; margin: 9px 0 2px; overflow-wrap: anywhere; }
+  .card:hover .art, .card:focus-visible .art { border-color: var(--accent); }
+  .sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h2 { letter-spacing: -.035em; font-size: 26px; margin: 0; }
+  .reviewlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 12px; }
+  .reviewcard { display: flex; flex-direction: column; align-items: start; text-align: left; gap: 10px; padding: 20px; background: var(--panel); }
+  .reviewcard strong { font-size: 20px; }
+  .reviewcard p { margin: 0; color: #d0d1d5; }
+  .reviewcard span { color: var(--accent); }
+  dialog { position: relative; max-width: min(880px, 94vw); width: 100%; max-height: 90vh; overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(180deg, #1d2027 0%, var(--panel) 240px); color: inherit; padding: 26px 28px 28px; }
+  dialog::backdrop { background: #000c; backdrop-filter: blur(2px); }
+  #detail { padding-top: 24px; }
+  .dialogclose { position: absolute; top: 16px; right: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; background: #12151b; border: 1px solid var(--border); border-radius: 9px; color: var(--muted); font-size: 13px; font-weight: 650; }
+  .dialogclose:hover { color: var(--text); border-color: var(--accent); }
+  .detailgrid { display: grid; grid-template-columns: 204px minmax(0, 1fr); gap: 26px; align-items: start; }
+  .detailposter { min-width: 0; }
+  .detailposter .art { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; padding: 12px; box-shadow: 0 18px 40px -18px #000e; }
+  .detailposter .art .placeholder { font-size: 21px; }
+  .detailposter .platbadge { width: 38px; height: 46px; left: 10px; top: 10px; }
+  .detailposter .platbadge.fallback { width: auto; height: auto; padding: 4px 8px; font-size: 11px; }
+  .detailcontent { min-width: 0; }
+  .detailhead { padding-right: 86px; }
+  #detailTitle { font-size: clamp(25px, 3.3vw, 38px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 12px; overflow-wrap: anywhere; }
+  #detailTitle .name-plat .ic { width: 0.82em; height: 0.82em; vertical-align: -0.08em; }
+  .detailmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; min-height: 0; }
+  .detailmeta .metapill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: #12151b; font-weight: 750; font-size: 12px; color: var(--text); letter-spacing: .01em; }
+  .detailmeta .metapill.beat { color: #b9e3a8; border-color: #3d5a34; background: #9fd68f12; }
+  .detailmeta .metapill.quit { color: #f1a391; border-color: #6e3a2e; background: #f0937f10; }
+  .detailmeta .metapill.playing { color: #a9cbf2; border-color: #33527a; background: #9fc3f010; }
+  .detailmeta .metapill.platinum { color: #c9ecff; border-color: #35577a; background: #9fc3f012; }
+  .detailmeta .metapill img { width: 11px; height: 14px; object-fit: contain; }
+  .detailmeta .metatext { overflow-wrap: anywhere; }
+  .detailrating { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 13px 0 15px; border-top: 1px solid var(--border); margin-bottom: 2px; }
+  .stars { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); }
+  .star { position: relative; width: 23px; height: 23px; display: inline-block; flex: none; }
+  .star > svg { width: 23px; height: 23px; display: block; opacity: .6; fill: none; stroke: #8f95a1; color: #8f95a1; }
+  .star.on > svg { opacity: 1; fill: var(--accent); stroke: var(--accent); color: var(--accent); }
+  .starfill { position: absolute; left: 0; top: 0; width: 50%; height: 100%; overflow: hidden; pointer-events: none; }
+  .starfill svg { width: 23px; height: 23px; display: block; fill: var(--accent); stroke: var(--accent); }
+  .ratingnum { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1; color: var(--text); }
+  .ratinglabel { color: var(--muted); font-size: 12.5px; }
+  .mcscores { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+  .mcscore { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 4px; border-radius: 9px; border: 1px solid var(--border); background: #12151b; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+  .mcscore b { display: inline-grid; place-items: center; min-width: 32px; height: 28px; border-radius: 7px; font-size: 16px; font-weight: 850; color: #10140c; font-variant-numeric: tabular-nums; }
+  .mcscore.good b { background: #7bd06b; }
+  .mcscore.mixed b { background: #e8c35a; }
+  .mcscore.bad b { background: #e07662; }
+  .mcuser { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 9px; border: 1px solid var(--border); background: #12151b; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+  .mcuser b { color: var(--text); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .detailreview { border-top: 1px solid var(--border); padding-top: 14px; }
+  .reviewlabel { margin: 0 0 8px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--muted); }
+  .reviewtext { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.78; font-size: 15px; color: #dedcd6; max-width: 68ch; margin: 0; }
+  .reviewplaceholder { color: var(--muted); font-style: italic; margin: 0; }
+  .revealbtn { margin: 2px 0; }
+  .alert { background: #30291e; border: 1px solid #614d2b; padding: 12px; border-radius: 8px; margin: 16px 0; }
+  .bar { display: grid; grid-template-columns: 86px 1fr 30px; gap: 10px; align-items: center; margin: 11px 0; }
+  .track { height: 12px; background: #0f1115; border: 1px solid #2a2e36; border-radius: 8px; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); }
+  .statspanel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .statscol { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .statscol h2 { font-size: 21px; margin: 0 0 16px; }
+  .herocta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .herocta button { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+  .herocta button.primary { background: var(--accent); border-color: var(--accent); color: #171513; }
+  .herocta button.primary:hover { background: #f2d08f; border-color: #f2d08f; }
+  .homeblock { margin-top: 48px; }
+  .homehead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; flex-wrap: wrap; }
+  .homehead { border-top: 1px solid var(--border); padding-top: 14px; }
+  .homehead h2, #heading { font: 500 clamp(28px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.045em; margin: 0; }
+  #homeBody .mustlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card .art img { transition: transform .22s ease; }
+  @media (hover: hover) { .card:hover .art > img { transform: scale(1.045); } }
+  .reviewcard { border-left: 2px solid #81603a; }
+  a.mcscore:hover, a.mcscore:focus-visible { border-color: var(--accent); outline-offset: 3px; }
+  a.mcscore { text-decoration: none; }
+  .homelink { background: none; border: 0; color: var(--accent); font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 2px; min-height: 36px; cursor: pointer; }
+  .homelink:hover { color: #f2d08f; }
+  .homelink .ic { width: 15px; height: 15px; }
+  .homeblock .grid { margin-bottom: 0; }
+  .librarycta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 24px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(135deg, #1d2027 0%, var(--panel) 70%); }
+  .librarycta .lcta-text { flex: 1 1 260px; min-width: 0; }
+  .librarycta h2 { font-size: 23px; margin: 0 0 5px; }
+  .librarycta p { margin: 0; color: var(--muted); font-size: 14px; }
+  .librarycta .lcta-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+  .librarycta button { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+  .librarycta button.primary { background: var(--accent); border-color: var(--accent); color: #171513; }
+  .homeblock .statspanel { margin-top: 0; padding-top: 0; border-top: 0; }
+  footer { border-top: 1px solid var(--border); padding: 20px 24px; color: var(--muted); text-align: center; }
+  .pager { display: flex; justify-content: center; gap: 8px; margin: 28px 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  @media (max-width: 680px) {
+    nav { gap: 12px; padding: 10px 16px; }
+    .brand { width: 100%; margin: 0; }
+    main { padding: 25px 16px 40px; }
+    .hero { gap: 22px; }
+    .hero-film { inset-inline-start: 16%; opacity: .55; }
+    #homeBody .mustlist { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .toolbar input { min-width: 0; flex-basis: 100%; }
+    .toolbar select { flex: 1; max-width: 100%; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .stat { padding: 8px; }
+    .mustrow { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
+    .reviewlist { grid-template-columns: 1fr; }
+    .statspanel { grid-template-columns: 1fr; gap: 14px; margin-top: 34px; }
+    .statscol { padding: 16px; }
+    dialog { padding: 18px; }
+    #detail { padding-top: 16px; }
+    .dialogclose { top: 12px; right: 12px; padding: 8px; min-height: 36px; }
+    .dialogclose .closetext { display: none; }
+    .detailgrid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .detailposter { width: 112px; }
+    .detailhead { padding-right: 40px; }
+    .detailposter .art { border-radius: 9px; padding: 6px; }
+    .detailposter .art .placeholder { font-size: 12px; }
+    .detailposter .platbadge { width: 25px; height: 31px; left: 4px; top: 4px; }
+    .detailposter .platbadge.fallback { width: auto; height: auto; padding: 2px 5px; font-size: 9px; }
+    #detailTitle { font-size: 23px; margin-bottom: 9px; }
+    .detailmeta { font-size: 12px; margin-bottom: 10px; gap: 5px 6px; }
+    .detailrating { padding: 10px 0 11px; gap: 6px 10px; }
+    .star, .star > svg, .starfill svg { width: 20px; height: 20px; }
+    .ratingnum { font-size: 21px; }
+    .mcscores { margin-left: 0; flex-basis: 100%; }
+    .reviewtext { font-size: 14.5px; line-height: 1.72; }
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ic-view-grid" viewBox="0 0 24 24"><path d="M14 20.4V14.6C14 14.2686 14.2686 14 14.6 14H20.4C20.7314 14 21 14.2686 21 14.6V20.4C21 20.7314 20.7314 21 20.4 21H14.6C14.2686 21 14 20.7314 14 20.4Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3 20.4V14.6C3 14.2686 3.26863 14 3.6 14H9.4C9.73137 14 10 14.2686 10 14.6V20.4C10 20.7314 9.73137 21 9.4 21H3.6C3.26863 21 3 20.7314 3 20.4Z" stroke="currentColor" stroke-width="1.5"/> <path d="M14 9.4V3.6C14 3.26863 14.2686 3 14.6 3H20.4C20.7314 3 21 3.26863 21 3.6V9.4C21 9.73137 20.7314 10 20.4 10H14.6C14.2686 10 14 9.73137 14 9.4Z" stroke="currentColor" stroke-width="1.5"/> <path d="M3 9.4V3.6C3 3.26863 3.26863 3 3.6 3H9.4C9.73137 3 10 3.26863 10 3.6V9.4C10 9.73137 9.73137 10 9.4 10H3.6C3.26863 10 3 9.73137 3 9.4Z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19V5C4 3.89543 4.89543 3 6 3H19.4C19.7314 3 20 3.26863 20 3.6V16.7143" stroke="currentColor" stroke-linecap="round"/> <path d="M6 17L20 17" stroke="currentColor" stroke-linecap="round"/> <path d="M6 21L20 21" stroke="currentColor" stroke-linecap="round"/> <path d="M6 21C4.89543 21 4 20.1046 4 19C4 17.8954 4.89543 17 6 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 7L15 7" stroke="currentColor" stroke-linecap="round"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M8.58737 8.23597L11.1849 3.00376C11.5183 2.33208 12.4817 2.33208 12.8151 3.00376L15.4126 8.23597L21.2215 9.08017C21.9668 9.18848 22.2638 10.0994 21.7243 10.6219L17.5217 14.6918L18.5135 20.4414C18.6409 21.1798 17.8614 21.7428 17.1945 21.3941L12 18.678L6.80547 21.3941C6.1386 21.7428 5.35909 21.1798 5.48645 20.4414L6.47825 14.6918L2.27575 10.6219C1.73617 10.0994 2.03322 9.18848 2.77852 9.08017L8.58737 8.23597Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-stats-report" viewBox="0 0 24 24"><path d="M10 9H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M15.5 11C14.1193 11 13 9.88071 13 8.5C13 7.11929 14.1193 6 15.5 6C16.8807 6 18 7.11929 18 8.5C18 9.88071 16.8807 11 15.5 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6 6H9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 18L13.5 15L11 17L6 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M3 20.4V3.6C3 3.26863 3.26863 3 3.6 3H20.4C20.7314 3 21 3.26863 21 3.6V20.4C21 20.7314 20.7314 21 20.4 21H3.6C3.26863 21 3 20.7314 3 20.4Z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-check-circle" viewBox="0 0 24 24"><path d="M7 12.5L10 15.5L17 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M6 12H12M18 12H12M12 12V6M12 12V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-edit-pencil" viewBox="0 0 24 24"><path d="M14.3632 5.65156L15.8431 4.17157C16.6242 3.39052 17.8905 3.39052 18.6716 4.17157L20.0858 5.58579C20.8668 6.36683 20.8668 7.63316 20.0858 8.41421L18.6058 9.8942M14.3632 5.65156L4.74749 15.2672C4.41542 15.5993 4.21079 16.0376 4.16947 16.5054L3.92738 19.2459C3.87261 19.8659 4.39148 20.3848 5.0115 20.33L7.75191 20.0879C8.21972 20.0466 8.65806 19.8419 8.99013 19.5099L18.6058 9.8942M14.3632 5.65156L18.6058 9.8942" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-xmark" viewBox="0 0 24 24"><path d="M6.75827 17.2426L12.0009 12M17.2435 6.75736L12.0009 12M12.0009 12L6.75827 6.75736M12.0009 12L17.2435 17.2426" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-nav-arrow-left" viewBox="0 0 24 24"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-nav-arrow-right" viewBox="0 0 24 24"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 21L12 3M12 3L20.5 11.5M12 3L3.5 11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-arrow-down" viewBox="0 0 24 24"><path d="M12 3L12 21M12 21L20.5 12.5M12 21L3.5 12.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-arrow-up-circle" viewBox="0 0 24 24"><path d="M12 16V8M12 8L15.5 11.5M12 8L8.5 11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-drag-hand-gesture" viewBox="0 0 24 24"><path d="M7 10.5L4.99591 13.1721C4.41845 13.9421 4.47127 15.0141 5.1216 15.7236L8.9055 19.8515C9.28432 20.2647 9.81826 20.5 10.3789 20.5C11.4651 20.5 13.2415 20.5 15 20.5C17.4 20.5 19 19 19 16.5C19 16.5 19 16.5 19 16.5C19 16.5 19 9.64287 19 7.92859" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 8.49995C16 8.49995 16 8.37483 16 7.92852C16 5.6428 19 5.6428 19 7.92852" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 8.50008C13 8.50008 13 7.91978 13 7.02715M13 6.50008C13 6.50008 13 6.804 13 7.02715M16 8.50008C16 8.50008 16 8.37496 16 7.92865C16 7.70549 16 7.25031 16 7.02715C16 4.74144 13 4.74144 13 7.02715" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M13 8.50008C13 8.50008 13 7.91978 13 7.02715C13 4.74144 16 4.74144 16 7.02715C16 7.25031 16 7.70549 16 7.92865C16 8.37496 16 8.50008 16 8.50008" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10 8.50005C10 8.50005 10 7.85719 10 6.50005C10 4.21434 13 4.21434 13 6.50005C13 6.50005 13 6.50005 13 6.50005C13 6.50005 13 6.80397 13 7.02713C13 7.91975 13 8.50005 13 8.50005" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 13.5001V6.50006C7 5.67164 7.67157 5.00006 8.5 5.00006V5.00006C9.32843 5.00006 10 5.55527 10 6.38369C10 6.42151 10 6.4603 10 6.50006C10 7.85721 10 8.50006 10 8.50006" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M22 8.86222C22 10.4087 21.4062 11.8941 20.3458 12.9929C17.9049 15.523 15.5374 18.1613 13.0053 20.5997C12.4249 21.1505 11.5042 21.1304 10.9488 20.5547L3.65376 12.9929C1.44875 10.7072 1.44875 7.01723 3.65376 4.73157C5.88044 2.42345 9.50794 2.42345 11.7346 4.73157L11.9998 5.00642L12.2648 4.73173C13.3324 3.6245 14.7864 3 16.3053 3C17.8242 3 19.2781 3.62444 20.3458 4.73157C21.4063 5.83045 22 7.31577 22 8.86222Z" stroke="currentColor" stroke-linejoin="round"/></symbol><symbol id="ic-message-text" viewBox="0 0 24 24"><path d="M7 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 8L13 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M3 20.2895V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V15C21 16.1046 20.1046 17 19 17H7.96125C7.35368 17 6.77906 17.2762 6.39951 17.7506L4.06852 20.6643C3.71421 21.1072 3 20.8567 3 20.2895Z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M21.8883 13.5C21.1645 18.3113 17.013 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C16.1006 2 19.6248 4.46819 21.1679 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M3 11C3 15.4183 6.58172 19 11 19C13.213 19 15.2161 18.1015 16.6644 16.6493C18.1077 15.2022 19 13.2053 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-filter-list" viewBox="0 0 24 24"><path d="M3 6H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 12L17 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M11 18L13 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-sort-up" viewBox="0 0 24 24"><path d="M14 14L2 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10 10H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6 6H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 18H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M19 14V4M19 4L22 7M19 4L16 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-sort-down" viewBox="0 0 24 24"><path d="M14 10L2 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M10 14H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6 18H2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 6L2 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M19 10V20M19 20L22 17M19 20L16 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M6.74534 4H17.3132C17.3132 4 16.4326 17.2571 12.0293 17.2571C9.87826 17.2571 8.56786 14.0935 7.79011 10.8571C6.97574 7.46844 6.74534 4 6.74534 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17.3132 4C17.3132 4 18.2344 3.01733 19 2.99999C20.5 2.96603 20.7773 4 20.7773 4C21.0709 4.60953 21.3057 6.19429 19.8967 7.65715C18.4876 9.12 16.9103 10.4 16.2684 10.8571" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M6.74527 4.00001C6.74527 4.00001 5.78547 3.00614 4.99995 3.00001C3.49995 2.9883 3.22264 4.00001 3.22264 4.00001C2.92908 4.60953 2.69424 6.19429 4.1033 7.65715C5.51235 9.12001 7.14823 10.4 7.79004 10.8572" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8.50662 20C8.50662 18.1714 12.0292 17.2571 12.0292 17.2571C12.0292 17.2571 15.5519 18.1714 15.5519 20H8.50662Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-gamepad" viewBox="0 0 24 24"><path d="M17.5 17.5C20 21 23.9486 18.4151 23 15C21.5753 9.87113 20.8001 7.01556 20.3969 5.50793C20.1597 4.62136 19.3562 4 18.4384 4L5.56155 4C4.64382 4 3.844 4.62481 3.62085 5.515C2.7815 8.86349 2.0326 11.8016 1.14415 15C0.195501 18.4151 4.14415 21 6.64415 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18 8.5L18.0111 8.51" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.49 7L16.5011 7.01" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.49 10L16.5011 10.01" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M15 8.5L15.0111 8.51" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M7 7V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M5.5 8.5H8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M8 16C9.10457 16 10 15.1046 10 14C10 12.8954 9.10457 12 8 12C6.89543 12 6 12.8954 6 14C6 15.1046 6.89543 16 8 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 16C17.1046 16 18 15.1046 18 14C18 12.8954 17.1046 12 16 12C14.8954 12 14 12.8954 14 14C14 15.1046 14.8954 16 16 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-plus-circle" viewBox="0 0 24 24"><path d="M8 12H12M16 12H12M12 12V8M12 12V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/> <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-badge-check" viewBox="0 0 24 24"><path d="M10.5213 2.62368C11.3147 1.75255 12.6853 1.75255 13.4787 2.62368L14.4989 3.74391C14.8998 4.18418 15.4761 4.42288 16.071 4.39508L17.5845 4.32435C18.7614 4.26934 19.7307 5.23857 19.6757 6.41554L19.6049 7.92905C19.5771 8.52388 19.8158 9.10016 20.2561 9.50111L21.3763 10.5213C22.2475 11.3147 22.2475 12.6853 21.3763 13.4787L20.2561 14.4989C19.8158 14.8998 19.5771 15.4761 19.6049 16.071L19.6757 17.5845C19.7307 18.7614 18.7614 19.7307 17.5845 19.6757L16.071 19.6049C15.4761 19.5771 14.8998 19.8158 14.4989 20.2561L13.4787 21.3763C12.6853 22.2475 11.3147 22.2475 10.5213 21.3763L9.50111 20.2561C9.10016 19.8158 8.52388 19.5771 7.92905 19.6049L6.41553 19.6757C5.23857 19.7307 4.26934 18.7614 4.32435 17.5845L4.39508 16.071C4.42288 15.4761 4.18418 14.8998 3.74391 14.4989L2.62368 13.4787C1.75255 12.6853 1.75255 11.3147 2.62368 10.5213L3.74391 9.50111C4.18418 9.10016 4.42288 8.52388 4.39508 7.92905L4.32435 6.41553C4.26934 5.23857 5.23857 4.26934 6.41554 4.32435L7.92905 4.39508C8.52388 4.42288 9.10016 4.18418 9.50111 3.74391L10.5213 2.62368Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<a class="skip" href="#collection">Skip to collection</a>
+<header>
+  <nav aria-label="Main">
+    <div class="brand"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>GAME<span>VAULT</span></div>
+    <button data-tab="home" aria-current="true"><svg class="ic" aria-hidden="true"><use href="#ic-view-grid"></use></svg>Home</button>
+    <button data-tab="library"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>Library</button>
+    <button data-tab="mustplay"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>Must-play</button>
+    <button data-tab="platinum"><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg>Platinum</button>
+    <button data-tab="reviews"><svg class="ic" aria-hidden="true"><use href="#ic-message-text"></use></svg>Reviews</button>
+  </nav>
+</header>
+<main>
+  <div id="preview" class="alert" hidden>Private local preview — eligible historical records, your platinum trophies and your must-play list. Not published.</div>
+  <section class="hero" id="hero">
+    <div class="hero-film" id="heroFilm" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="hero-kicker">A personal games archive</div>
+      <h1>Game <em>Vault</em></h1>
+      <p>Games played, reviews written, and what’s up next.</p>
+      <div class="herocta">
+        <button class="primary" type="button" data-goto="library">Browse the library</button>
+        <button type="button" data-goto="mustplay">See the must-play list</button>
+      </div>
+    </div>
+    <div class="stats" id="summary"></div>
+  </section>
+  <section id="home" hidden><div id="homeBody"></div></section>
+  <section id="collection">
+    <div class="sectionhead"><h2 id="heading">Library</h2><small id="count" role="status" aria-live="polite"></small></div>
+    <div class="toolbar">
+      <div class="searchwrap"><svg class="ic sm" aria-hidden="true"><use href="#ic-search"></use></svg><input id="query" type="search" placeholder="Search games or developers" aria-label="Search"></div>
+      <select id="status" aria-label="Status">
+        <option value="">All statuses</option><option>Beat</option><option>Quit</option><option>Playing</option><option>Paused</option><option>Backlog</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option>
+      </select>
+    </div>
+    <div id="items" class="grid"></div>
+    <div class="pager"><button id="prev"><svg class="ic sm" aria-hidden="true"><use href="#ic-nav-arrow-left"></use></svg>Previous</button><button id="next">Next<svg class="ic sm" aria-hidden="true"><use href="#ic-nav-arrow-right"></use></svg></button></div>
+  </section>
+  <p class="muted" id="notice" role="status"></p>
+  <button id="retry" hidden>Retry loading</button>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <button id="close" class="dialogclose" aria-label="Close"><svg class="ic sm" aria-hidden="true"><use href="#ic-xmark"></use></svg><span class="closetext">Close</span></button>
+  <div class="detailgrid">
+    <div id="detailPoster" class="detailposter"></div>
+    <div class="detailcontent">
+      <div class="detailhead"><h2 id="detailTitle"></h2></div>
+      <div id="detailMeta" class="detailmeta"></div>
+      <div id="detailRating" class="detailrating"></div>
+      <div id="detailReview" class="detailreview"></div>
+    </div>
+  </div>
+</dialog>
+<footer>Game Vault · A personal gaming archive <span id="attribution"></span> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT)</footer>
+<script>
+const embedded=null; // SAFE_PREVIEW_DATA
+let STATIC_SITE=true; let SITE_BASE='./'; // BUILD_CONFIG
+const $ = id => document.getElementById(id);
+let data = { games: [], reviews: [], must_play: [], platinum: [] }, tab = 'home', page = 0, lastOpener = null;
+const IGDB_COVER = /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/[a-z0-9_]+\/[a-z0-9]+\.(jpg|png|webp)$/i;
+const COVER_URL = /^(?:\/artwork\/|artwork\/|artwork-cache\/)[a-z0-9][a-z0-9._-]{0,120}\.(jpg|jpeg|png|webp)$/i;
+const isCover = v => typeof v === 'string' && (IGDB_COVER.test(v) || COVER_URL.test(v));
+const PLAT_PNG = embedded ? 'artwork-cache/platinum-trophy.png' : SITE_BASE + 'icons/platinum-trophy.png';
+/* Icon first, text fallback second: if the trophy image fails to load, show "Platinum". */
+function platImg(cls) {
+  const i = el('img', undefined, 'plat-ico' + (cls ? ' ' + cls : ''));
+  i.src = PLAT_PNG; i.alt = 'Platinum trophy'; i.width = 23; i.height = 28; i.loading = 'lazy';
+  i.onerror = () => i.replaceWith(el('span', 'Platinum', 'plat-text'));
+  return i;
+}
+function titleWithPlat(text, platinum) {
+  const n = document.createDocumentFragment(); n.append(document.createTextNode(text));
+  if (platinum) {
+    const w = el('span', undefined, 'name-plat'); w.title = 'Platinum earned';
+    w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'Platinum earned');
+    w.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-badge-check"></use></svg>';
+    n.append(w);
+  }
+  return n;
+}
+const TAB_HEADING = { library: 'Library', mustplay: 'Must-play', platinum: 'Platinum trophies', reviews: 'Reviews' };
+
+function el(tag, val, cls) {
+  const n = document.createElement(tag);
+  if (val !== undefined) n.textContent = val;
+  if (cls) n.className = cls;
+  return n;
+}
+function cover(g, extra) {
+  const a = el('div', undefined, 'art' + (extra ? ' ' + extra : ''));
+  a.append(el('span', g.title, 'placeholder'));
+  if (isCover(g.cover_url)) {
+    const i = el('img');
+    i.src = g.cover_url; i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer';
+    i.onerror = () => i.remove();
+    a.append(i);
+  }
+  if (g.platinum === 1) {
+    const b = el('span', undefined, 'platbadge');
+    b.title = 'Platinum trophy earned';
+    const im = el('img'); im.src = PLAT_PNG; im.alt = ''; im.onerror = () => { im.remove(); b.classList.add('fallback'); b.textContent = 'Platinum'; };
+    b.append(im);
+    a.append(b);
+  }
+  if (g.rating != null) a.append(el('span', g.rating + '/10', 'score'));
+  return a;
+}
+function starsEl(rating) {
+  const value = Math.max(0, Math.min(5, Number(rating) / 2));
+  const rounded = Math.round(value * 2) / 2;
+  const wrap = el('span', undefined, 'stars');
+  wrap.setAttribute('role', 'img');
+  wrap.setAttribute('aria-label', 'Your rating: ' + rating + ' out of 10, ' + rounded + ' out of 5 stars');
+  for (let i = 1; i <= 5; i++) {
+    const star = el('span', undefined, 'star' + (i <= Math.floor(rounded) ? ' on' : ''));
+    star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"></use></svg>';
+    if (rounded - Math.floor(rounded) === 0.5 && i === Math.ceil(rounded)) {
+      const half = el('span', undefined, 'starfill');
+      half.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"></use></svg>';
+      star.append(half);
+    }
+    wrap.append(star);
+  }
+  return wrap;
+}
+function detail(g, opener) {
+  lastOpener = opener || document.activeElement;
+  const platinum = g.platinum === 1;
+  $('detailTitle').replaceChildren(titleWithPlat(g.title, platinum));
+  // Poster + trophy overlay (same cover art as the card).
+  $('detailPoster').replaceChildren(cover({ ...g, rating: null }, 'detailcover'));
+  // Status pill, genre, developer, release year, review date, platinum pill.
+  const meta = $('detailMeta'); meta.replaceChildren();
+  if (g.status) meta.append(el('span', g.status, 'metapill ' + String(g.status).toLowerCase()));
+  if (platinum) {
+    const pp = el('span', undefined, 'metapill platinum');
+    const pi = el('img'); pi.src = PLAT_PNG; pi.alt = ''; pi.onerror = () => pi.remove();
+    pp.append(pi, document.createTextNode('Platinum earned'));
+    meta.append(pp);
+  }
+  const metaParts = [g.genre, g.developer, g.release_year, g.review_date ? 'Reviewed ' + g.review_date : null].filter(Boolean);
+  if (metaParts.length) meta.append(el('span', metaParts.join(' · '), 'metatext'));
+  // Stars + numeric rating + critic score.
+  const ratingBox = $('detailRating'); ratingBox.replaceChildren();
+  if (g.rating != null) {
+    ratingBox.append(starsEl(g.rating));
+    ratingBox.append(el('span', g.rating + '/10', 'ratingnum'));
+    ratingBox.append(el('span', 'your rating', 'ratinglabel'));
+  } else ratingBox.append(el('span', 'Unrated', 'ratinglabel'));
+  // Critic scores: Metacritic (metascore /100 and user score /10). No IGN rating is shown.
+  const mcs = el('div', undefined, 'mcscores');
+  if (g.metacritic_score != null) {
+    const ms = Number(g.metacritic_score);
+    const tone = ms >= 75 ? 'good' : ms >= 50 ? 'mixed' : 'bad';
+    const source = typeof g.metacritic_url === 'string' && /^https:\/\/www\.metacritic\.com\/game\/[a-z0-9-]+\/(?:\?platform=[a-z0-9-]+)?$/.test(g.metacritic_url);
+    const m = el(source ? 'a' : 'span', undefined, 'mcscore ' + tone);
+    m.title = 'Metacritic metascore (critic reviews)' + (g.metacritic_platform ? ' · ' + g.metacritic_platform : '');
+    m.append(el('b', ms + '/100'), el('small', 'Metacritic'));
+    if (source) { m.href = g.metacritic_url; m.target = '_blank'; m.rel = 'noopener noreferrer'; }
+    mcs.append(m);
+  }
+  if (g.metacritic_user_score != null) {
+    const mu = el('span', undefined, 'mcuser');
+    mu.title = 'Metacritic user score (community)';
+    mu.append(el('b', Number(g.metacritic_user_score).toFixed(1) + '/10'), el('small', 'MC users'));
+    mcs.append(mu);
+  }
+  if (mcs.children.length) ratingBox.append(mcs);
+  // Written review (with the spoiler gate kept intact).
+  const d = $('detailReview');
+  const reviewLabel = el('div', g.review_text ? 'Review' : 'No review', 'reviewlabel');
+  const reviewBody = [];
+  if (g.review_text) {
+    const body = el('p', g.review_text, 'reviewtext');
+    if (g.spoiler === 1) {
+      reviewLabel.textContent = 'Spoiler-marked review';
+      const b = el('button', 'Reveal spoiler-marked review', 'revealbtn');
+      b.onclick = () => { b.remove(); d.append(body); };
+      reviewBody.push(b);
+    } else reviewBody.push(body);
+  } else reviewBody.push(el('p', 'No written review published for this entry.', 'reviewplaceholder'));
+  d.replaceChildren(reviewLabel, ...reviewBody);
+  $('detail').showModal();
+  $('detail').scrollTop = 0;
+  $('close').focus();
+}
+function bar(target, rows, max) {
+  target.replaceChildren();
+  for (const [label, v] of rows) {
+    const line = el('div', undefined, 'bar'), track = el('div', undefined, 'track'), fill = el('div', undefined, 'fill');
+    fill.style.width = (max ? v / max * 100 : 0) + '%';
+    track.append(fill);
+    line.append(el('span', label), track, el('span', String(v)));
+    target.append(line);
+  }
+}
+function mustRowEl(m, by) {
+  // In the public API every must-play game is joined to a public catalogue game.
+  // In the private preview a must-play title can also point at a game whose
+  // reviews are not in the preview yet; its catalogue metadata still comes
+  // from the linked game (never from private review text).
+  const linked = m.game_id ? (by.get(m.game_id) || (m.game_title ? {
+    id: m.game_id, title: m.game_title, cover_url: m.cover_url, cover_source: m.cover_source,
+    genre: m.genre, developer: m.developer, release_year: m.release_year,
+    metacritic_score: m.metacritic_score, metacritic_user_score: m.metacritic_user_score,
+    metacritic_url: m.metacritic_url, metacritic_platform: m.metacritic_platform
+  } : null)) : null;
+  const g = linked ? { ...linked, platinum: linked.platinum === 1 || (data.platinum || []).some(p => p.game_id === linked.id) ? 1 : 0 } : null;
+  const row = el(g ? 'button' : 'div', undefined, 'mustrow');
+  if (g) row.type = 'button';
+  row.append(el('span', String(m.position), 'rank'));
+  if (g) row.append(cover({ ...g, rating: null, status: null, review_text: null }, 'mcover'));
+  const mid = el('div', undefined, 'mid');
+  const mt = el('div', undefined, 'mt'); mt.append(titleWithPlat(m.title, g && g.platinum === 1)); mid.append(mt);
+  mid.append(el('div', g ? ['Catalogue: ' + g.title, g.genre, g.developer].filter(Boolean).join(' · ') : 'Not linked to a catalogue game', 'ms'));
+  if (m.note) mid.append(el('div', m.note, 'ms'));
+  row.append(mid);
+  if (g && g.rating != null) row.append(el('span', g.rating + '/10', 'tag'));
+  if (g && g.status) row.append(el('span', g.status, 'tag'));
+  if (g) row.onclick = () => detail(g, row);
+  return row;
+}
+function gameCard(g) {
+  const b = el('button', undefined, 'card'); b.type = 'button';
+  const h3 = el('h3'); h3.append(titleWithPlat(g.title, g.platinum === 1));
+  b.append(cover(g), h3, el('small', [g.status, g.genre, g.release_year].filter(Boolean).join(' · ') || 'Game'));
+  b.onclick = () => detail(g, b);
+  return b;
+}
+function reviewCard(g) {
+  const b = el('button', undefined, 'reviewcard'); b.type = 'button';
+  const strong = el('strong'); strong.append(titleWithPlat(g.title, g.platinum === 1));
+  b.append(strong, el('span', (g.rating == null ? 'Unrated' : g.rating + '/10')), el('p', g.spoiler === 1 ? 'Spoiler-marked review' : (g.review_text || '').slice(0, 175) + '…'), el('small', g.review_date || 'Date unknown'));
+  b.onclick = () => detail(g, b);
+  return b;
+}
+function chevronLink(label, onClick) {
+  const lb = el('button', undefined, 'homelink'); lb.type = 'button';
+  lb.append(document.createTextNode(label));
+  lb.insertAdjacentHTML('beforeend', '<svg class="ic" aria-hidden="true"><use href="#ic-nav-arrow-right"></use></svg>');
+  lb.onclick = onClick;
+  return lb;
+}
+function renderHome(games, enrichedReviews, gameById) {
+  const rankedCovers = (data.must_play || []).map(m => gameById.get(m.game_id)?.cover_url || m.cover_url);
+  const covers = [...new Set([...rankedCovers, ...games.map(g => g.cover_url)].filter(isCover))].slice(0, 3);
+  $('heroFilm').replaceChildren(...covers.map(url => {
+    const img = el('img');
+    img.alt = '';
+    img.src = url;
+    img.referrerPolicy = 'no-referrer';
+    img.onerror = () => img.remove();
+    return img;
+  }));
+  const body = $('homeBody'); body.replaceChildren();
+  const addBlock = (title, linkLabel, linkTab) => {
+    const sec = el('section', undefined, 'homeblock');
+    const head = el('div', undefined, 'homehead');
+    head.append(el('h2', title));
+    if (linkLabel) head.append(chevronLink(linkLabel, () => setTab(linkTab)));
+    sec.append(head); body.append(sec); return sec;
+  };
+  // Must play: ranked top picks in the owner's order.
+  const mp = data.must_play || [];
+  if (mp.length) {
+    const sec = addBlock('Must play', 'See all ' + mp.length + ' ranked', 'mustplay');
+    const list = el('div', undefined, 'mustlist');
+    mp.slice(0, 8).forEach(m => list.append(mustRowEl(m, gameById)));
+    sec.append(list);
+  }
+  // Highest rated: personal scores 9-10 first.
+  const rated = games.filter(g => g.rating != null).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(b.title));
+  if (rated.length) {
+    const sec = addBlock('Highest rated', 'Open the library', 'library');
+    const grid = el('div', undefined, 'grid');
+    rated.slice(0, 10).forEach(g => grid.append(gameCard(g)));
+    sec.append(grid);
+  }
+  // Platinum trophies.
+  const plats = games.filter(g => g.platinum === 1).sort((a, b) => a.title.localeCompare(b.title));
+  if (plats.length) {
+    const sec = addBlock('Platinum trophies', 'All ' + plats.length + ' platinum games', 'platinum');
+    const grid = el('div', undefined, 'grid');
+    plats.forEach(g => grid.append(gameCard(g)));
+    sec.append(grid);
+  }
+  // Stats: rating distribution, play status, top genres.
+  const statsSec = addBlock('Stats', null, null);
+  statsSec.append(el('p', 'Read from the published library and reviews only.', 'muted'));
+  const sp = el('div', undefined, 'statspanel'); sp.style.marginTop = '10px';
+  const c1 = el('div', undefined, 'statscol'); c1.append(el('h2', 'Rating distribution'));
+  const ch = el('div'); c1.append(ch);
+  const dist = Array.from({ length: 11 }, (_, i) => [String(i), enrichedReviews.filter(r => r.rating != null && Math.floor(r.rating) === i).length]);
+  bar(ch, dist, Math.max(0, ...dist.map(x => x[1])));
+  const c2 = el('div', undefined, 'statscol'); c2.append(el('h2', 'Play status'));
+  const sc = el('div'); c2.append(sc);
+  const st = ['Beat', 'Quit', 'Playing', 'Paused', 'Backlog'].map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
+  bar(sc, st, Math.max(0, ...st.map(x => x[1])));
+  const c3 = el('div', undefined, 'statscol'); c3.append(el('h2', 'Top genres'));
+  const gc = el('div'); c3.append(gc);
+  const genreCount = new Map();
+  for (const g of games) { const ge = (g.genre || '').trim(); if (ge) genreCount.set(ge, (genreCount.get(ge) || 0) + 1); }
+  const gRows = [...genreCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+  if (gRows.length) bar(gc, gRows, Math.max(1, ...gRows.map(x => x[1])));
+  else gc.append(el('p', 'No genre data published.', 'muted'));
+  sp.append(c1, c2, c3); statsSec.append(sp);
+  // Recent reviews.
+  const revs = enrichedReviews.filter(r => r.review_text).sort((a, b) => String(b.review_date || '').localeCompare(String(a.review_date || '')) || String(a.title).localeCompare(String(b.title)));
+  if (revs.length) {
+    const sec = addBlock('Recent reviews', 'All ' + revs.length + ' reviews', 'reviews');
+    const grid = el('div', undefined, 'reviewlist');
+    revs.slice(0, 6).forEach(r => grid.append(reviewCard(r)));
+    sec.append(grid);
+  }
+  // Library call-to-action.
+  const ctaSec = el('section', undefined, 'homeblock');
+  const cta = el('div', undefined, 'librarycta');
+  const txt = el('div', undefined, 'lcta-text');
+  txt.append(el('h2', 'The full library'), el('p', games.length + ' games · ' + enrichedReviews.filter(r => r.rating != null).length + ' rated · ' + enrichedReviews.filter(r => r.review_text).length + ' written reviews. Open the library to search, filter by status and sort by rating or date.'));
+  const acts = el('div', undefined, 'lcta-actions');
+  const b1 = el('button', undefined, 'primary'); b1.type = 'button'; b1.textContent = 'Open library'; b1.onclick = () => setTab('library');
+  const b2 = el('button'); b2.type = 'button'; b2.textContent = 'Read reviews'; b2.onclick = () => setTab('reviews');
+  acts.append(b1, b2); cta.append(txt, acts); ctaSec.append(cta); body.append(ctaSec);
+}
+function renderMustPlay(games) {
+  const toolbar = document.querySelector('#collection .toolbar');
+  const items = data.must_play || [];
+  toolbar.hidden = true;
+  $('heading').textContent = TAB_HEADING.mustplay;
+  $('count').textContent = items.length + (items.length === 1 ? ' game' : ' games') + ', in order';
+  $('items').className = 'mustlist';
+  $('items').replaceChildren();
+  const by = new Map(games.map(g => [g.id, g]));
+  for (const m of items) $('items').append(mustRowEl(m, by));
+  $('notice').textContent = items.length ? '' : 'No must-play games available.';
+  $('prev').disabled = true; $('next').disabled = true;
+}
+function render() {
+  const reviews = data.reviews, by = new Map();
+  for (const r of reviews) {
+    const old = by.get(r.game_id);
+    if (!old || String(r.review_date || '') > String(old.review_date || '')) by.set(r.game_id, r);
+  }
+  // Merge the selected review into each game without letting the review's own
+  // id or game_id clobber the game identity used for platinum/must-play links.
+  const games = data.games.map(g => {
+    const r = by.get(g.id);
+    if (!r) return { ...g };
+    const { id: _rid, game_id: _rgid, ...rv } = r;
+    return { ...g, ...rv, id: g.id, game_id: g.id };
+  });
+  const have = new Set(games.map(g => g.id));
+  const platIds = new Set((data.platinum || []).map(p => p.game_id));
+  for (const p of data.platinum || []) if (!have.has(p.game_id)) {
+    games.push({ id: p.game_id, title: p.title, genre: p.genre, developer: p.developer, release_year: p.release_year, cover_url: p.cover_url, cover_source: p.cover_source, platinum: 1, platforms: p.platforms });
+    have.add(p.game_id);
+  }
+  for (const g of games) if (platIds.has(g.id) || g.platinum === 1) g.platinum = 1;
+  const gameById = new Map(games.map(g => [g.id, g]));
+  // Enrich every review row with its game's art/metadata so dialogs opened from
+  // the reviews list or home shelves show the same poster, stars and platinum.
+  const enrichedReviews = reviews.map(r => {
+    const g = gameById.get(r.game_id) || {};
+    return { ...g, ...r, id: r.game_id || g.id, game_id: r.game_id || g.id, cover_url: g.cover_url || r.cover_url, platinum: g.platinum === 1 || r.platinum === 1 ? 1 : 0 };
+  });
+  $('summary').replaceChildren(...[['Games', games.length], ['Platinums', games.filter(g => g.platinum === 1).length], ['Rated', reviews.filter(r => r.rating != null).length], ['Written reviews', reviews.filter(r => r.review_text).length]].map(([label, v]) => {
+    const d = el('div', undefined, 'stat');
+    d.append(el('strong', String(v)), el('small', label));
+    return d;
+  }));
+  const toolbar = document.querySelector('#collection .toolbar');
+  const pager = document.querySelector('.pager');
+  const isHome = tab === 'home';
+  $('hero').hidden = !isHome;
+  $('home').hidden = !isHome;
+  $('collection').hidden = isHome;
+  if (isHome) { renderHome(games, enrichedReviews, gameById); $('notice').textContent = ''; return; }
+  pager.hidden = false;
+  $('notice').textContent = '';
+  if (tab === 'mustplay') { renderMustPlay(games); return; }
+  toolbar.hidden = false;
+  let a = tab === 'reviews' ? enrichedReviews.filter(g => g.review_text) : tab === 'platinum' ? games.filter(g => g.platinum === 1) : games;
+  const q = $('query').value.toLowerCase();
+  a = a.filter(g => (g.title + ' ' + (g.developer || '')).toLowerCase().includes(q) && (!$('status').value || g.status === $('status').value));
+  a.sort((x, y) => $('sort').value === 'rating' ? (y.rating ?? -1) - (x.rating ?? -1) : $('sort').value === 'recent' ? String(y.review_date || '').localeCompare(String(x.review_date || '')) : x.title.localeCompare(y.title));
+  page = a.length ? Math.max(0, Math.min(page, Math.ceil(a.length / 48) - 1)) : 0;
+  $('heading').textContent = TAB_HEADING[tab] || 'Library';
+  $('count').textContent = a.length + ' results';
+  $('items').className = tab === 'reviews' ? 'reviewlist' : 'grid';
+  $('items').replaceChildren();
+  for (const g of a.slice(page * 48, page * 48 + 48)) $('items').append(tab === 'reviews' ? reviewCard(g) : gameCard(g));
+  $('notice').textContent = a.length ? '' : 'No published games match this view.';
+  $('prev').disabled = page === 0;
+  $('next').disabled = (page + 1) * 48 >= a.length;
+}
+function setTab(name) {
+  tab = (name === 'home' || TAB_HEADING[name]) ? name : 'home';
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-current', String(x.dataset.tab === tab)));
+  window.scrollTo(0, 0);
+  page = 0; render();
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
+for (const id of ['query', 'status', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => { page = 0; render(); });
+$('prev').onclick = () => { page--; render(); };
+$('next').onclick = () => { page++; render(); };
+$('close').onclick = () => $('detail').close();
+$('detail').addEventListener('close', () => { if (lastOpener && lastOpener.isConnected) lastOpener.focus(); });
+$('retry').onclick = () => start();
+async function start() {
+  $('retry').hidden = true;
+  try {
+    if (embedded) { data = embedded; $('preview').hidden = false; }
+    else {
+      const r = await fetch(STATIC_SITE ? SITE_BASE + 'data.json' : '/api/public/library', { cache: STATIC_SITE ? 'no-cache' : 'no-store' });
+      if (!r.ok) throw Error();
+      data = await r.json();
+      $('preview').hidden = true;
+    }
+    render();
+    const coverSources = new Set([...data.games, ...(data.platinum || []), ...(data.must_play || [])].map(g => g.cover_source).filter(Boolean));
+    let attribution = '';
+    if (coverSources.has('IGDB')) attribution = ' · Game data and artwork via IGDB';
+    else {
+      const names = ['Steam', 'Wikipedia', 'HowLongToBeat'].filter(s => coverSources.has(s)).map(s => s === 'Wikipedia' ? 'Wikipedia (fair-use covers' + (STATIC_SITE ? '' : ', kept private') + ')' : s);
+      if (names.length) attribution = ' · Cover art via ' + names.join(' and ');
+    }
+    if ([...data.games, ...(data.platinum || []), ...(data.must_play || [])].some(g => g.metacritic_score != null || g.metacritic_user_score != null)) attribution += ' · Metacritic scores via Metacritic';
+    $('attribution').textContent = attribution;
+  } catch {
+    $('notice').textContent = 'Library unavailable. Try again in a moment.';
+    $('retry').hidden = false;
+  }
+}
+start();
+</script>
+</body>
+</html>
