@@ -12,8 +12,12 @@
   :root {
     color-scheme: dark;
     --bg: #11100e; --panel: #1c1915; --text: #f6efe3; --muted: #b9afa0; --accent: #efbc70; --border: #3d3429;
+    --band-low: #f29b8e; --band-mid: #f0c45c; --band-high: #93d68f;
     --serif: Georgia, serif;
   }
+  .band-low { --score-color: var(--band-low); }
+  .band-mid { --score-color: var(--band-mid); }
+  .band-high { --score-color: var(--band-high); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
   button, input, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; min-height: 44px; }
@@ -34,7 +38,7 @@
   .name-plat .ic { width: 1em; height: 1em; opacity: .96; filter: drop-shadow(0 0 5px #ffffff2e); }
   #detailTitle .name-plat .ic { width: 19px; height: 19px; }
   .brand .ic { color: var(--accent); width: 22px; height: 22px; vertical-align: -0.28em; margin-right: 4px; }
-  nav button, .pager button, #close, #retry { display: inline-flex; align-items: center; gap: 6px; }
+  nav button, #close, #retry { display: inline-flex; align-items: center; gap: 6px; }
   .searchwrap { position: relative; display: flex; flex: 1; min-width: 200px; }
   .searchwrap .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
   .searchwrap input { padding-left: 38px; min-width: 0; }
@@ -67,7 +71,7 @@
   .art { position: relative; aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; background: linear-gradient(145deg, #323946, #15171b); display: grid; place-content: center; padding: 14px; text-align: center; border: 1px solid #40444c; }
   .art img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
   .art .placeholder { font-size: 18px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
-  .score { position: absolute; right: 7px; bottom: 7px; background: var(--accent); color: #171513; padding: 5px 8px; border-radius: 6px; font-weight: 850; z-index: 2; }
+  .score { position: absolute; right: 7px; bottom: 7px; background: var(--score-color, var(--accent)); color: #17120d; padding: 5px 8px; border-radius: 6px; font-weight: 850; z-index: 2; }
   .platbadge { position: absolute; left: 7px; top: 7px; z-index: 2; width: 28px; height: 34px; display: inline-flex; align-items: center; justify-content: center; pointer-events: none; }
   .platbadge img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 5px #000c); }
   .platbadge.fallback { width: auto; height: auto; padding: 3px 7px; border-radius: 6px; background: #10141c; border: 1px solid #bfe9ff; color: #c9ecff; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
@@ -84,6 +88,7 @@
   .mustrow .mt { font-weight: 750; font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; }
   .mustrow .ms { color: var(--muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
   .mustrow .tag { color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; flex: none; }
+  .mustrow .tag.rscore { color: var(--score-color, var(--accent)); }
   .card h3 { font-size: 14px; line-height: 1.3; margin: 9px 0 2px; overflow-wrap: anywhere; }
   .card:hover .art, .card:focus-visible .art { border-color: var(--accent); }
   .sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -92,7 +97,8 @@
   .reviewcard { display: flex; flex-direction: column; align-items: start; text-align: left; gap: 10px; padding: 20px; background: var(--panel); }
   .reviewcard strong { font-size: 20px; }
   .reviewcard p { margin: 0; color: #d0d1d5; }
-  .reviewcard span { color: var(--accent); }
+  .reviewcard .rscore { color: var(--score-color, var(--accent)); font-weight: 800; }
+  .card .platline, .mustrow .platline { display: block; font-size: 12px; color: #a9bed2; margin-top: 3px; overflow-wrap: anywhere; }
   dialog { position: relative; max-width: min(880px, 94vw); width: 100%; max-height: 90vh; overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(180deg, #1d2027 0%, var(--panel) 240px); color: inherit; padding: 26px 28px 28px; }
   dialog::backdrop { background: #000c; backdrop-filter: blur(2px); }
   #detail { padding-top: 24px; }
@@ -114,16 +120,19 @@
   .detailmeta .metapill.quit { color: #f1a391; border-color: #6e3a2e; background: #f0937f10; }
   .detailmeta .metapill.playing { color: #a9cbf2; border-color: #33527a; background: #9fc3f010; }
   .detailmeta .metapill.platinum { color: #c9ecff; border-color: #35577a; background: #9fc3f012; }
+  .detailmeta .metapill.platform { color: #cfe3f5; border-color: #3a4f66; background: #9fc3f010; }
+  .detailmeta .platwrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .detailmeta .platlabel { color: var(--muted); font-weight: 650; }
   .detailmeta .metapill img { width: 11px; height: 14px; object-fit: contain; }
   .detailmeta .metatext { overflow-wrap: anywhere; }
   .detailrating { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 13px 0 15px; border-top: 1px solid var(--border); margin-bottom: 2px; }
-  .stars { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); }
+  .stars { display: inline-flex; align-items: center; gap: 2px; color: var(--score-color, var(--accent)); }
   .star { position: relative; width: 23px; height: 23px; display: inline-block; flex: none; }
   .star > svg { width: 23px; height: 23px; display: block; opacity: .6; fill: none; stroke: #8f95a1; color: #8f95a1; }
-  .star.on > svg { opacity: 1; fill: var(--accent); stroke: var(--accent); color: var(--accent); }
+  .star.on > svg { opacity: 1; fill: var(--score-color, var(--accent)); stroke: var(--score-color, var(--accent)); color: var(--score-color, var(--accent)); }
   .starfill { position: absolute; left: 0; top: 0; width: 50%; height: 100%; overflow: hidden; pointer-events: none; }
-  .starfill svg { width: 23px; height: 23px; display: block; fill: var(--accent); stroke: var(--accent); }
-  .ratingnum { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1; color: var(--text); }
+  .starfill svg { width: 23px; height: 23px; display: block; fill: var(--score-color, var(--accent)); stroke: var(--score-color, var(--accent)); }
+  .ratingnum { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1; color: var(--score-color, var(--text)); }
   .ratinglabel { color: var(--muted); font-size: 12.5px; }
   .mcscores { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
   .mcscore { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 4px; border-radius: 9px; border: 1px solid var(--border); background: #12151b; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
@@ -141,7 +150,7 @@
   .alert { background: #30291e; border: 1px solid #614d2b; padding: 12px; border-radius: 8px; margin: 16px 0; }
   .bar { display: grid; grid-template-columns: 86px 1fr 30px; gap: 10px; align-items: center; margin: 11px 0; }
   .track { height: 12px; background: #0f1115; border: 1px solid #2a2e36; border-radius: 8px; overflow: hidden; }
-  .fill { height: 100%; background: var(--accent); }
+  .fill { height: 100%; background: var(--score-color, var(--accent)); }
   .statspanel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .statscol { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
   .statscol h2 { font-size: 21px; margin: 0 0 16px; }
@@ -153,7 +162,6 @@
   .homehead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; flex-wrap: wrap; }
   .homehead { border-top: 1px solid var(--border); padding-top: 14px; }
   .homehead h2, #heading { font: 500 clamp(28px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.045em; margin: 0; }
-  #homeBody .mustlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card .art img { transition: transform .22s ease; }
   @media (hover: hover) { .card:hover .art > img { transform: scale(1.045); } }
   .reviewcard { border-left: 2px solid #81603a; }
@@ -163,6 +171,11 @@
   .homelink:hover { color: #f2d08f; }
   .homelink .ic { width: 15px; height: 15px; }
   .homeblock .grid { margin-bottom: 0; }
+  .rankbadge { position: absolute; left: 7px; top: 7px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; padding: 3px 7px; border-radius: 999px; background: #17120de8; color: var(--accent); border: 1px solid #efbc7099; font-size: 12px; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .mustcard .art .platbadge { left: auto; right: 7px; }
+  .mustcard .mustnote { font-size: 12px; color: var(--muted); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .shelfrail.mustrail { grid-template-rows: repeat(2, auto); align-content: start; }
+  .shelfrail.mustrail .card { align-self: start; }
   .shelfrail { display: grid; grid-auto-flow: column; grid-auto-columns: 208px; gap: 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #6d583d transparent; }
   .shelfrail .card, .shelfrail .reviewcard { scroll-snap-align: start; }
   .shelfrail.reviewrail { grid-auto-columns: 320px; }
@@ -179,7 +192,9 @@
   .librarycta button.primary { background: var(--accent); border-color: var(--accent); color: #171513; }
   .homeblock .statspanel { margin-top: 0; padding-top: 0; border-top: 0; }
   footer { border-top: 1px solid var(--border); padding: 20px 24px; color: var(--muted); text-align: center; }
-  .pager { display: flex; justify-content: center; gap: 8px; margin: 28px 0; }
+  .loadmore { display: flex; flex-direction: column; align-items: center; gap: 7px; margin: 28px 0 8px; }
+  .loadmore button { cursor: pointer; font-weight: 700; }
+  .loadmore .muted { font-size: 13px; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   @media (max-width: 680px) {
@@ -188,9 +203,9 @@
     main { padding: 25px 16px 40px; }
     .hero { gap: 22px; }
     .hero-film { inset-inline-start: 16%; opacity: .55; }
-    #homeBody .mustlist { grid-template-columns: 1fr; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
     .shelfrail { grid-auto-columns: 138px; gap: 12px; }
+    .shelfrail.mustrail { grid-auto-columns: 138px; }
     .shelfrail.reviewrail { grid-auto-columns: min(78vw, 300px); }
     .toolbar input { min-width: 0; flex-basis: 100%; }
     .toolbar select { flex: 1; max-width: 100%; }
@@ -263,7 +278,10 @@
       </select>
     </div>
     <div id="items" class="grid"></div>
-    <div class="pager"><button id="prev"><svg class="ic sm" aria-hidden="true"><use href="#ic-nav-arrow-left"></use></svg>Previous</button><button id="next">Next<svg class="ic sm" aria-hidden="true"><use href="#ic-nav-arrow-right"></use></svg></button></div>
+    <div id="loadmorewrap" class="loadmore" hidden>
+      <button id="loadmore" type="button">Load more</button>
+      <span id="loadstatus" class="muted" role="status" aria-live="polite"></span>
+    </div>
   </section>
   <p class="muted" id="notice" role="status"></p>
   <button id="retry" hidden>Retry loading</button>
@@ -285,7 +303,9 @@
 const embedded=null; // SAFE_PREVIEW_DATA
 let STATIC_SITE=true; let SITE_BASE='./'; // BUILD_CONFIG
 const $ = id => document.getElementById(id);
-let data = { games: [], reviews: [], must_play: [], platinum: [] }, tab = 'home', page = 0, lastOpener = null;
+let data = { games: [], reviews: [], must_play: [], platinum: [] }, tab = 'home', lastOpener = null;
+let currentItems = [], loadTab = '', loadRaf = 0;
+const PAGE_SIZE = 48;
 const IGDB_COVER = /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/[a-z0-9_]+\/[a-z0-9]+\.(jpg|png|webp)$/i;
 const COVER_URL = /^(?:\/artwork\/|artwork\/|artwork-cache\/)[a-z0-9][a-z0-9._-]{0,120}\.(jpg|jpeg|png|webp)$/i;
 const isCover = v => typeof v === 'string' && (IGDB_COVER.test(v) || COVER_URL.test(v));
@@ -315,6 +335,16 @@ function el(tag, val, cls) {
   if (cls) n.className = cls;
   return n;
 }
+function platformsOf(g) {
+  if (!g || !Array.isArray(g.platforms)) return [];
+  return g.platforms.filter(p => typeof p === 'string' && p);
+}
+function scoreBand(r) {
+  if (r == null) return '';
+  const n = Number(r);
+  if (!Number.isFinite(n)) return '';
+  return n < 5 ? 'band-low' : n < 8 ? 'band-mid' : 'band-high';
+}
 function cover(g, extra) {
   const a = el('div', undefined, 'art' + (extra ? ' ' + extra : ''));
   a.append(el('span', g.title, 'placeholder'));
@@ -331,7 +361,7 @@ function cover(g, extra) {
     b.append(im);
     a.append(b);
   }
-  if (g.rating != null) { const s = el('span', String(g.rating), 'score'); s.title = 'Your rating: ' + g.rating + ' out of 10'; a.append(s); }
+  if (g.rating != null) { const s = el('span', String(g.rating), 'score ' + scoreBand(g.rating)); s.title = 'Your rating: ' + g.rating + ' out of 10'; a.append(s); }
   return a;
 }
 function starsEl(rating) {
@@ -369,8 +399,18 @@ function detail(g, opener) {
   }
   const metaParts = [g.genre, g.developer, g.release_year, g.review_date ? 'Reviewed ' + g.review_date : null].filter(Boolean);
   if (metaParts.length) meta.append(el('span', metaParts.join(' · '), 'metatext'));
+  const plats = platformsOf(g);
+  const pw = el('span', undefined, 'platwrap');
+  pw.setAttribute('role', 'group');
+  pw.setAttribute('aria-label', plats.length ? 'Played on: ' + plats.join(', ') : 'Platform not recorded');
+  const plabel = el('span', 'Played on', 'platlabel'); plabel.setAttribute('aria-hidden', 'true');
+  pw.append(plabel);
+  if (plats.length) for (const p of plats) { const pill = el('span', p, 'metapill platform'); pill.setAttribute('aria-hidden', 'true'); pw.append(pill); }
+  else { const missing = el('span', 'Platform not recorded', 'platlabel'); missing.setAttribute('aria-hidden', 'true'); pw.append(missing); }
+  meta.append(pw);
   // Stars + numeric rating + critic score.
   const ratingBox = $('detailRating'); ratingBox.replaceChildren();
+  ratingBox.className = 'detailrating' + (g.rating != null ? ' ' + scoreBand(g.rating) : '');
   if (g.rating != null) {
     ratingBox.append(starsEl(g.rating));
     ratingBox.append(el('span', g.rating + '/10', 'ratingnum'));
@@ -413,17 +453,17 @@ function detail(g, opener) {
   $('detail').scrollTop = 0;
   $('close').focus();
 }
-function bar(target, rows, max) {
+function bar(target, rows, max, bandFn) {
   target.replaceChildren();
   for (const [label, v] of rows) {
-    const line = el('div', undefined, 'bar'), track = el('div', undefined, 'track'), fill = el('div', undefined, 'fill');
+    const line = el('div', undefined, 'bar'), track = el('div', undefined, 'track'), fill = el('div', undefined, 'fill' + (bandFn ? ' ' + bandFn(label) : ''));
     fill.style.width = (max ? v / max * 100 : 0) + '%';
     track.append(fill);
     line.append(el('span', label), track, el('span', String(v)));
     target.append(line);
   }
 }
-function mustRowEl(m, by) {
+function mustPlayGame(m, by) {
   // In the public API every must-play game is joined to a public catalogue game.
   // In the private preview a must-play title can also point at a game whose
   // reviews are not in the preview yet; its catalogue metadata still comes
@@ -432,9 +472,15 @@ function mustRowEl(m, by) {
     id: m.game_id, title: m.game_title, cover_url: m.cover_url, cover_source: m.cover_source,
     genre: m.genre, developer: m.developer, release_year: m.release_year,
     metacritic_score: m.metacritic_score, metacritic_user_score: m.metacritic_user_score,
-    metacritic_url: m.metacritic_url, metacritic_platform: m.metacritic_platform
+    metacritic_url: m.metacritic_url, metacritic_platform: m.metacritic_platform,
+    platforms: m.platforms
   } : null)) : null;
-  const g = linked ? { ...linked, platinum: linked.platinum === 1 || (data.platinum || []).some(p => p.game_id === linked.id) ? 1 : 0 } : null;
+  if (!linked) return null;
+  const plats = platformsOf(linked).length ? platformsOf(linked) : platformsOf(m);
+  return { ...linked, platforms: plats, platinum: linked.platinum === 1 || (data.platinum || []).some(p => p.game_id === linked.id) ? 1 : 0 };
+}
+function mustRowEl(m, by) {
+  const g = mustPlayGame(m, by);
   const row = el(g ? 'button' : 'div', undefined, 'mustrow');
   if (g) row.type = 'button';
   row.append(el('span', String(m.position), 'rank'));
@@ -443,23 +489,43 @@ function mustRowEl(m, by) {
   const mt = el('div', undefined, 'mt'); mt.append(titleWithPlat(m.title, g && g.platinum === 1)); mid.append(mt);
   mid.append(el('div', g ? ['Catalogue: ' + g.title, g.genre, g.developer].filter(Boolean).join(' · ') : 'Not linked to a catalogue game', 'ms'));
   if (m.note) mid.append(el('div', m.note, 'ms'));
+  const pl = platformsOf(g || m);
+  if (pl.length) mid.append(el('div', 'Played on ' + pl.join(' · '), 'ms platline'));
   row.append(mid);
-  if (g && g.rating != null) row.append(el('span', g.rating + '/10', 'tag'));
+  if (g && g.rating != null) row.append(el('span', g.rating + '/10', 'tag rscore ' + scoreBand(g.rating)));
   if (g && g.status) row.append(el('span', g.status, 'tag'));
   if (g) row.onclick = () => detail(g, row);
   return row;
+}
+function mustCardEl(m, by) {
+  const g = mustPlayGame(m, by);
+  const b = el(g ? 'button' : 'div', undefined, 'card mustcard');
+  if (g) { b.type = 'button'; b.onclick = () => detail(g, b); }
+  const info = g || { title: m.title, cover_url: m.cover_url, platforms: m.platforms };
+  const art = cover(g || { title: m.title, cover_url: m.cover_url });
+  art.prepend(el('span', '#' + m.position, 'rankbadge'));
+  b.append(art);
+  const h3 = el('h3'); h3.append(titleWithPlat(m.title, g && g.platinum === 1)); b.append(h3);
+  const meta = g ? [g.status, g.genre, g.developer].filter(Boolean).join(' · ') : '';
+  b.append(el('small', meta || (g ? 'Catalogue: ' + g.title : 'Not linked to a catalogue game')));
+  if (m.note) b.append(el('div', m.note, 'mustnote'));
+  const pl = platformsOf(info);
+  if (pl.length) b.append(el('small', 'Played on ' + pl.join(' · '), 'platline'));
+  return b;
 }
 function gameCard(g) {
   const b = el('button', undefined, 'card'); b.type = 'button';
   const h3 = el('h3'); h3.append(titleWithPlat(g.title, g.platinum === 1));
   b.append(cover(g), h3, el('small', [g.status, g.genre, g.release_year].filter(Boolean).join(' · ') || 'Game'));
+  const pl = platformsOf(g);
+  if (pl.length) b.append(el('small', 'Played on ' + pl.join(' · '), 'platline'));
   b.onclick = () => detail(g, b);
   return b;
 }
 function reviewCard(g) {
   const b = el('button', undefined, 'reviewcard'); b.type = 'button';
   const strong = el('strong'); strong.append(titleWithPlat(g.title, g.platinum === 1));
-  b.append(strong, el('span', (g.rating == null ? 'Unrated' : g.rating + '/10')), el('p', g.spoiler === 1 ? 'Spoiler-marked review' : (g.review_text || '').slice(0, 175) + '…'), el('small', g.review_date || 'Date unknown'));
+  b.append(strong, el('span', (g.rating == null ? 'Unrated' : g.rating + '/10'), 'rscore' + (g.rating == null ? '' : ' ' + scoreBand(g.rating))), el('p', g.spoiler === 1 ? 'Spoiler-marked review' : (g.review_text || '').slice(0, 175) + '…'), el('small', g.review_date || 'Date unknown'));
   b.onclick = () => detail(g, b);
   return b;
 }
@@ -489,13 +555,14 @@ function renderHome(games, enrichedReviews, gameById) {
     if (linkLabel) head.append(chevronLink(linkLabel, () => setTab(linkTab)));
     sec.append(head); body.append(sec); return sec;
   };
-  // Must play: ranked top picks in the owner's order.
+  // Must play: ranked top picks in the owner's order, two-row horizontal shelf.
   const mp = data.must_play || [];
   if (mp.length) {
     const sec = addBlock('Must play', 'See all ' + mp.length + ' ranked', 'mustplay');
-    const list = el('div', undefined, 'mustlist');
-    mp.slice(0, 8).forEach(m => list.append(mustRowEl(m, gameById)));
-    sec.append(list);
+    const rail = el('div', undefined, 'shelfrail mustrail');
+    rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', 'Must-play ranking, scroll horizontally');
+    mp.slice(0, 12).forEach(m => rail.append(mustCardEl(m, gameById)));
+    sec.append(rail);
   }
   // Highest rated: personal scores 9-10 first.
   const rated = games.filter(g => g.rating != null).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(b.title));
@@ -520,19 +587,26 @@ function renderHome(games, enrichedReviews, gameById) {
   const c1 = el('div', undefined, 'statscol'); c1.append(el('h2', 'Rating distribution'));
   const ch = el('div'); c1.append(ch);
   const dist = Array.from({ length: 11 }, (_, i) => [String(i), enrichedReviews.filter(r => r.rating != null && Math.floor(r.rating) === i).length]);
-  bar(ch, dist, Math.max(0, ...dist.map(x => x[1])));
+  bar(ch, dist, Math.max(0, ...dist.map(x => x[1])), label => scoreBand(Number(label)));
   const c2 = el('div', undefined, 'statscol'); c2.append(el('h2', 'Play status'));
   const sc = el('div'); c2.append(sc);
   const st = ['Beat', 'Quit', 'Playing', 'Paused', 'Backlog'].map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
   bar(sc, st, Math.max(0, ...st.map(x => x[1])));
-  const c3 = el('div', undefined, 'statscol'); c3.append(el('h2', 'Top genres'));
-  const gc = el('div'); c3.append(gc);
+  const c3 = el('div', undefined, 'statscol'); c3.append(el('h2', 'Consoles played'));
+  const pc = el('div'); c3.append(pc);
+  const platCount = new Map();
+  for (const g of games) for (const p of platformsOf(g)) platCount.set(p, (platCount.get(p) || 0) + 1);
+  const pRows = [...platCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (pRows.length) bar(pc, pRows, Math.max(1, ...pRows.map(x => x[1])));
+  else pc.append(el('p', 'No platform data published.', 'muted'));
+  const c4 = el('div', undefined, 'statscol'); c4.append(el('h2', 'Top genres'));
+  const gc = el('div'); c4.append(gc);
   const genreCount = new Map();
   for (const g of games) { const ge = (g.genre || '').trim(); if (ge) genreCount.set(ge, (genreCount.get(ge) || 0) + 1); }
   const gRows = [...genreCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
   if (gRows.length) bar(gc, gRows, Math.max(1, ...gRows.map(x => x[1])));
   else gc.append(el('p', 'No genre data published.', 'muted'));
-  sp.append(c1, c2, c3); statsSec.append(sp);
+  sp.append(c1, c2, c3, c4); statsSec.append(sp);
   // Recent reviews.
   const revs = enrichedReviews.filter(r => r.review_text).sort((a, b) => String(b.review_date || '').localeCompare(String(a.review_date || '')) || String(a.title).localeCompare(String(b.title)));
   if (revs.length) {
@@ -562,7 +636,40 @@ function renderMustPlay(games) {
   const by = new Map(games.map(g => [g.id, g]));
   for (const m of items) $('items').append(mustRowEl(m, by));
   $('notice').textContent = items.length ? '' : 'No must-play games available.';
-  $('prev').disabled = true; $('next').disabled = true;
+  currentItems = []; loadTab = ''; updateLoadMore();
+}
+function appendNextPage() {
+  const start = $('items').children.length;
+  if (start >= currentItems.length) return;
+  const frag = document.createDocumentFragment();
+  for (const g of currentItems.slice(start, start + PAGE_SIZE)) frag.append(loadTab === 'reviews' ? reviewCard(g) : gameCard(g));
+  $('items').append(frag);
+  updateLoadMore();
+}
+function updateLoadMore() {
+  const wrap = $('loadmorewrap'), btn = $('loadmore'), status = $('loadstatus');
+  const active = tab !== 'home' && tab !== 'mustplay';
+  if (!active || !currentItems.length) { wrap.hidden = true; return; }
+  const total = currentItems.length, showing = $('items').children.length;
+  wrap.hidden = false;
+  btn.hidden = showing >= total;
+  btn.textContent = tab === 'reviews' ? 'Load more reviews' : 'Load more games';
+  status.textContent = showing >= total ? 'Showing all ' + total + (total === 1 ? ' result' : ' results') : 'Showing ' + showing + ' of ' + total;
+}
+function loadMore() {
+  if (tab === 'home' || tab === 'mustplay' || !currentItems.length) return;
+  if ($('items').children.length >= currentItems.length) return;
+  appendNextPage();
+  scheduleLoadMore();
+}
+function maybeLoadMore() {
+  const wrap = $('loadmorewrap'), btn = $('loadmore');
+  if (tab === 'home' || tab === 'mustplay' || wrap.hidden || btn.hidden) return;
+  if (wrap.getBoundingClientRect().top <= window.innerHeight + 600) loadMore();
+}
+function scheduleLoadMore() {
+  if (loadRaf) return;
+  loadRaf = requestAnimationFrame(() => { loadRaf = 0; maybeLoadMore(); });
 }
 function render() {
   const reviews = data.reviews, by = new Map();
@@ -581,7 +688,7 @@ function render() {
   const have = new Set(games.map(g => g.id));
   const platIds = new Set((data.platinum || []).map(p => p.game_id));
   for (const p of data.platinum || []) if (!have.has(p.game_id)) {
-    games.push({ id: p.game_id, title: p.title, genre: p.genre, developer: p.developer, release_year: p.release_year, cover_url: p.cover_url, cover_source: p.cover_source, platinum: 1, platforms: p.platforms });
+    games.push({ id: p.game_id, title: p.title, genre: p.genre, developer: p.developer, release_year: p.release_year, cover_url: p.cover_url, cover_source: p.cover_source, platforms: p.platforms || [], platinum: 1 });
     have.add(p.game_id);
   }
   for (const g of games) if (platIds.has(g.id) || g.platinum === 1) g.platinum = 1;
@@ -598,13 +705,16 @@ function render() {
     return d;
   }));
   const toolbar = document.querySelector('#collection .toolbar');
-  const pager = document.querySelector('.pager');
   const isHome = tab === 'home';
   $('hero').hidden = !isHome;
   $('home').hidden = !isHome;
   $('collection').hidden = isHome;
-  if (isHome) { renderHome(games, enrichedReviews, gameById); $('notice').textContent = ''; return; }
-  pager.hidden = false;
+  if (isHome) {
+    currentItems = []; loadTab = '';
+    renderHome(games, enrichedReviews, gameById); $('notice').textContent = '';
+    updateLoadMore();
+    return;
+  }
   $('notice').textContent = '';
   if (tab === 'mustplay') { renderMustPlay(games); return; }
   toolbar.hidden = false;
@@ -612,27 +722,33 @@ function render() {
   const q = $('query').value.toLowerCase();
   a = a.filter(g => (g.title + ' ' + (g.developer || '')).toLowerCase().includes(q) && (!$('status').value || g.status === $('status').value));
   a.sort((x, y) => $('sort').value === 'rating' ? (y.rating ?? -1) - (x.rating ?? -1) : $('sort').value === 'recent' ? String(y.review_date || '').localeCompare(String(x.review_date || '')) : x.title.localeCompare(y.title));
-  page = a.length ? Math.max(0, Math.min(page, Math.ceil(a.length / 48) - 1)) : 0;
   $('heading').textContent = TAB_HEADING[tab] || 'Library';
-  $('count').textContent = a.length + ' results';
+  $('count').textContent = a.length + (a.length === 1 ? ' result' : ' results');
   $('items').className = tab === 'reviews' ? 'reviewlist' : 'grid';
   $('items').replaceChildren();
-  for (const g of a.slice(page * 48, page * 48 + 48)) $('items').append(tab === 'reviews' ? reviewCard(g) : gameCard(g));
+  currentItems = a; loadTab = tab;
+  appendNextPage();
   $('notice').textContent = a.length ? '' : 'No published games match this view.';
-  $('prev').disabled = page === 0;
-  $('next').disabled = (page + 1) * 48 >= a.length;
+  scheduleLoadMore();
 }
 function setTab(name) {
   tab = (name === 'home' || TAB_HEADING[name]) ? name : 'home';
   document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-current', String(x.dataset.tab === tab)));
   window.scrollTo(0, 0);
-  page = 0; render();
+  render();
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
-for (const id of ['query', 'status', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => { page = 0; render(); });
-$('prev').onclick = () => { page--; render(); };
-$('next').onclick = () => { page++; render(); };
+for (const id of ['query', 'status', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => render());
+$('loadmore').onclick = loadMore;
+window.addEventListener('scroll', scheduleLoadMore, { passive: true });
+window.addEventListener('resize', scheduleLoadMore, { passive: true });
+if ('IntersectionObserver' in window) {
+  const loadObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) scheduleLoadMore();
+  }, { rootMargin: '600px 0px' });
+  loadObserver.observe($('loadmorewrap'));
+}
 $('close').onclick = () => $('detail').close();
 $('detail').addEventListener('close', () => { if (lastOpener && lastOpener.isConnected) lastOpener.focus(); });
 $('retry').onclick = () => start();
