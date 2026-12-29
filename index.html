@@ -145,7 +145,9 @@
   .reviewcard p { margin: 0; color: #d0d1d5; }
   .reviewcard .rscore { color: var(--score-color, var(--accent)); font-weight: 800; }
   .card .platline, .mustrow .platline { display: flex; margin-top: 5px; }
-  dialog { position: relative; max-width: min(880px, 94vw); width: 100%; max-height: 90vh; overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(180deg, #1d2027 0%, var(--panel) 240px); color: inherit; padding: 26px 28px 28px; }
+  html.modal-open, html.modal-open body { overflow: hidden; }
+  html.modal-open body { position: fixed; left: 0; right: 0; width: 100%; padding-right: var(--scroll-gap, 0px); }
+  dialog { position: fixed; inset: 0; margin: auto; height: fit-content; max-width: min(880px, 94vw); width: 100%; max-height: 90vh; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(180deg, #1d2027 0%, var(--panel) 240px); color: inherit; padding: 26px 28px 28px; }
   dialog::backdrop { background: #000c; backdrop-filter: blur(2px); }
   #detail { padding-top: 24px; }
   .dialogclose { position: absolute; top: 16px; right: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; background: #2a2a2a; border: 1px solid var(--border); border-radius: 9px; color: var(--muted); font-size: 13px; font-weight: 650; }
@@ -886,9 +888,30 @@ function detail(g, opener) {
   } else reviewBody.push(el('p', 'No written review published for this entry.', 'reviewplaceholder'));
   d.replaceChildren(reviewLabel, ...reviewBody);
   renderMoreLike(g);
-  if (!$('detail').open) $('detail').showModal();
+  if (!$('detail').open) {
+    lockPageScroll();
+    $('detail').showModal();
+  }
   $('detail').scrollTop = 0;
   $('close').focus();
+}
+let modalScrollY = null;
+function lockPageScroll() {
+  if (modalScrollY !== null) return;
+  modalScrollY = window.scrollY;
+  const gap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+  document.documentElement.style.setProperty('--scroll-gap', gap + 'px');
+  document.body.style.top = -modalScrollY + 'px';
+  document.documentElement.classList.add('modal-open');
+}
+function unlockPageScroll() {
+  if (modalScrollY === null) return;
+  const y = modalScrollY;
+  modalScrollY = null;
+  document.body.style.top = '';
+  document.documentElement.classList.remove('modal-open');
+  document.documentElement.style.removeProperty('--scroll-gap');
+  window.scrollTo(0, y);
 }
 // "More like this": same franchise first, then same genre, then same developer.
 // Reuses existing posters only.
@@ -1779,7 +1802,10 @@ if ('IntersectionObserver' in window) {
   loadObserver.observe($('loadmorewrap'));
 }
 $('close').onclick = () => $('detail').close();
-$('detail').addEventListener('close', () => { if (lastOpener && lastOpener.isConnected) lastOpener.focus(); });
+$('detail').addEventListener('close', () => {
+  unlockPageScroll();
+  if (lastOpener && lastOpener.isConnected) lastOpener.focus({ preventScroll: true });
+});
 $('retry').onclick = () => start();
 async function start() {
   $('retry').hidden = true;
