@@ -119,9 +119,10 @@
   .mustrow .art.mcover .platbadge { width: 17px; height: 21px; right: 2px; left: auto; top: 2px; }
   .mustrow .art.mcover .platbadge.fallback { width: auto; height: auto; padding: 1px 4px; }
   .mustlist { display: grid; gap: 10px; }
-  .mustgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 18px; align-items: start; }
-  .mustgrid .top10item { align-items: flex-end; }
-  @media (max-width: 420px) { .mustgrid { grid-template-columns: 1fr; } }
+  .mustgrid { display: flex; gap: 24px 18px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding: 2px 2px 14px; scrollbar-width: thin; scrollbar-color: #5a5a5a transparent; align-items: start; }
+  .mustgrid .top10item { align-items: flex-end; flex: 0 0 auto; width: 210px; }
+  .mustgrid > .top10item > .card, .mustgrid > .top10item > .mustcard { width: 100%; }
+  @media (max-width: 420px) { .mustgrid > .top10item { width: 140px; } }
   .mustrow { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 0; padding: 12px 16px; text-align: left; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
   .mustrow:hover:not(:disabled), .mustrow:focus-visible { border-color: var(--accent); }
   .mustrow:disabled { opacity: 1; cursor: default; }
@@ -293,7 +294,6 @@
   .nfarrow.prev { right: 70px; } .nfarrow.next { right: 18px; }
   .nfdots { position: absolute; right: 18px; bottom: 16px; z-index: 3; display: flex; gap: 7px; }
   .nfdot { width: 26px; height: 5px; border-radius: 99px; border: 0; padding: 0; background: #ffffff45; cursor: pointer; }
-  .nfdot.active { background: var(--accent); }
   @media (max-width: 680px) { .nftop { height: 400px; } .nfarrow { width: 38px; height: 38px; top: 12px; } .nfarrow.prev { right: 60px; } .nfarrow.next { right: 12px; } .nfslide-copy h3 { font-size: 32px; } }
   .homeblock { margin-top: 48px; }
   .homehead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; flex-wrap: wrap; }
@@ -483,9 +483,23 @@
   .nfarrow { top: 16px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #14141499; }
   .nfarrow:hover { background: #141414e6; border: 0; }
   .nfdots { right: 22px; bottom: 18px; }
-  .nfdot { height: 4px; min-height: 0; padding: 0; background: #ffffff40; }
-  .nfdot.active { background: #fff; }
-  @media (max-width: 680px) { .nfdots { top: 20px; left: 18px; right: auto; bottom: auto; } .nfdot { width: 18px; height: 4px; } }
+  .nfdot { width: 26px; height: 28px; min-height: 0; padding: 0; background: transparent; }
+  .nfdot::before { content: ""; display: block; height: 4px; border-radius: 99px; background: #ffffff70; }
+  .nfdot.active::before { background: #fff; }
+  .nfrotation { margin: 0; min-height: 28px; padding: 0 8px; background: #181818; color: #fff; }
+  @media (max-width: 680px) {
+    .nfdots { top: 16px; left: 18px; right: auto; bottom: auto; gap: 4px; }
+    .nfdot { width: 24px; }
+    .nfslide::after { background: linear-gradient(0deg, #141414 0%, #141414e6 47%, #14141420 100%); }
+    .nfhero-note { color: #dedede; }
+  }
+  @media (max-width: 380px) {
+    .nfdots { left: 8px; gap: 0; }
+    .nfdot::before { margin-inline: 2px; }
+    .nfarrow { width: 32px; height: 32px; min-height: 32px; }
+    .nfarrow.prev { right: 44px; }
+    .nfarrow.next { right: 8px; }
+  }
   .stats { gap: 10px; }
   .statsrow { margin: 8px 0 4px; }
   .stat { border: 1px solid #2a2a2a; background: #181818; border-radius: 6px; padding: 14px 16px; }
@@ -1351,13 +1365,19 @@ function renderSearchPreview(list) {
   acts.append(b);
   box.append(art, body, acts);
 }
-let nfTimer = null, nfIndex = 0, nfStopCarousel = null;
+let nfStopCarousel = null;
+let nfRotationPreference;
 function buildNfCarousel(mp, gameById) {
   const top = mp.slice(0, 5);
   const host = $('nfTop');
   host.replaceChildren();
-  if (nfTimer) { clearInterval(nfTimer); nfTimer = null; }
+  nfStopCarousel?.();
+  nfStopCarousel = null;
   if (!top.length) return;
+  let timer;
+  let index = 0;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let rotating = nfRotationPreference ?? !motion.matches;
   const slides = top.map(m => {
     const fg = mustPlayGame(m, gameById);
     const slide = el('div', undefined, 'nfslide');
@@ -1374,7 +1394,7 @@ function buildNfCarousel(mp, gameById) {
     const hh = el('h3'); hh.append(titleWithPlat(m.title, fg && fg.platinum === 1)); hh.title = m.title; copy.append(hh);
     const metaBits = [fg && fg.status, m.genre || (fg && fg.genre), m.developer || (fg && fg.developer), m.release_year || (fg && fg.release_year), fg && fg.rating != null ? fg.rating + '/10' : null].filter(Boolean);
     if (metaBits.length) copy.append(el('div', metaBits.join(' \u00b7 '), 'nfhero-meta'));
-    const noteText = m.note || (fg && fg.review_text) || '';
+    const noteText = m.note || (fg?.spoiler !== 1 && fg?.review_text) || '';
     if (noteText) copy.append(el('p', noteText, 'nfhero-note'));
     const btns = el('div', undefined, 'nfhero-btns');
     if (fg) {
@@ -1408,19 +1428,43 @@ function buildNfCarousel(mp, gameById) {
     d.onclick = () => { show(i); restart(); };
     dots.append(d); return d;
   });
+  const rotation = el('button', undefined, 'nfrotation'); rotation.type = 'button';
+  dots.append(rotation);
   host.append(prev, next, dots);
   function show(i) {
-    nfIndex = (i + top.length) % top.length;
-    slides.forEach((s, j) => { s.classList.toggle('active', j === nfIndex); s.setAttribute('aria-hidden', String(j !== nfIndex)); });
-    dotEls.forEach((d, j) => d.classList.toggle('active', j === nfIndex));
+    index = (i + top.length) % top.length;
+    slides.forEach((s, j) => {
+      s.inert = j !== index;
+      s.classList.toggle('active', j === index);
+      s.setAttribute('aria-hidden', String(j !== index));
+    });
+    dotEls.forEach((d, j) => {
+      d.classList.toggle('active', j === index);
+      d.setAttribute('aria-current', j === index ? 'true' : 'false');
+    });
   }
-  function stop() { if (nfTimer) { clearInterval(nfTimer); nfTimer = null; } }
-  function restart() { stop(); if (top.length > 1 && !host.hidden) nfTimer = setInterval(() => show(nfIndex + 1), 6000); }
-  nfStopCarousel = stop;
-  prev.onclick = () => { show(nfIndex - 1); restart(); };
-  next.onclick = () => { show(nfIndex + 1); restart(); };
-  dots.addEventListener('mouseenter', stop);
-  dots.addEventListener('mouseleave', restart);
+  function stop() { clearInterval(timer); }
+  function restart() {
+    stop();
+    rotation.textContent = rotating ? 'Pause' : 'Play';
+    rotation.setAttribute('aria-label', rotating ? 'Pause featured games' : 'Play featured games');
+    if (rotating && top.length > 1 && !host.hidden && !document.hidden && !host.matches(':hover, :focus-within') && !$('detail').open) {
+      timer = setInterval(() => show(index + 1), 6000);
+    }
+  }
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  nfStopCarousel = () => { stop(); listeners.abort(); };
+  rotation.onclick = () => { rotating = !rotating; nfRotationPreference = rotating; restart(); };
+  prev.onclick = () => { show(index - 1); restart(); };
+  next.onclick = () => { show(index + 1); restart(); };
+  host.addEventListener('mouseenter', stop, options);
+  host.addEventListener('mouseleave', restart, options);
+  host.addEventListener('focusin', stop, options);
+  host.addEventListener('focusout', e => { if (!host.contains(e.relatedTarget)) queueMicrotask(() => { if (!listeners.signal.aborted) restart(); }); }, options);
+  document.addEventListener('visibilitychange', restart, options);
+  $('detail').addEventListener('close', restart, options);
+  motion.addEventListener('change', () => { rotating = nfRotationPreference ?? !motion.matches; restart(); }, options);
   if (top.length === 1) { prev.style.display = 'none'; next.style.display = 'none'; dots.style.display = 'none'; }
   show(0); restart();
 }
