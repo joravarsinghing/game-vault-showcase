@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Game Vault — Personal gaming archive by JV</title>
-<meta name="description" content="A personal archive of games, ratings and reviews by JV.">
+<title>Jvy GameVault — Personal gaming archive by JV</title>
+<meta name="description" content="Jvy GameVault — a personal archive of games, ratings and reviews by JV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -309,13 +309,10 @@
     background: linear-gradient(90deg, #0b0b0bd9 0%, #0b0b0b80 45%, transparent 80%), linear-gradient(0deg, #0b0b0bd9, transparent 55%); }
   .nfslide-copy { position: absolute; left: 0; bottom: 0; z-index: 2; padding: clamp(20px, 4vw, 48px); max-width: 640px; }
   .nfslide-copy h3 { font: 500 clamp(34px, 5.5vw, 68px)/.98 var(--serif); letter-spacing: -.05em; margin: 10px 0 12px; }
-  .nfarrow { position: absolute; top: 16px; z-index: 3; width: 42px; height: 42px; border-radius: 999px;
-    border: 1px solid #ffffff30; background: #00000073; color: var(--text); cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(4px); }
-  .nfarrow:hover { background: #000000a6; border-color: var(--accent); }
-  .nfarrow.prev { right: 70px; } .nfarrow.next { right: 18px; }
-  .nfdots { position: absolute; right: 18px; bottom: 16px; z-index: 3; display: flex; gap: 7px; }
-  .nfdot { width: 26px; height: 5px; border-radius: 99px; border: 0; padding: 0; background: #ffffff45; cursor: pointer; }
-  @media (max-width: 680px) { .nftop { height: 400px; } .nfarrow { width: 38px; height: 38px; top: 12px; } .nfarrow.prev { right: 60px; } .nfarrow.next { right: 12px; } .nfslide-copy h3 { font-size: 32px; } }
+  .nfdots { position: absolute; right: 18px; bottom: 16px; z-index: 3; display: flex; gap: 7px; align-items: center; }
+  .nfdot { width: 26px; height: 5px; border-radius: 2px; border: 0; padding: 0; background: #ffffff45; cursor: pointer; }
+  .nfdot.active { background: #fff; }
+  @media (max-width: 680px) { .nftop { height: 400px; touch-action: pan-y; } .nfslide-copy h3 { font-size: 32px; } }
   .homeblock { margin-top: 48px; }
   .homehead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; flex-wrap: wrap; }
   .homehead { border-top: 1px solid var(--border); padding-top: 14px; }
@@ -462,7 +459,8 @@
   .brand { letter-spacing: -.04em; }
   nav button { border-radius: 0; min-height: 44px; color: #b3b3b3; font-weight: 500; }
   nav button:hover { color: #fff; }
-  nav button[aria-current="true"] { color: #fff; border-bottom: 2px solid var(--accent); font-weight: 700; }
+  nav button[aria-current="true"] { color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 700; }
+  nav button[aria-current="true"] .ic { color: var(--accent); }
   nav button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   main { max-width: 1400px; padding: 26px 24px 64px; }
   .homeblock { margin-top: 38px; }
@@ -503,25 +501,17 @@
   .nfbtn:hover { background: #ffffff40; border: 0; }
   .nfbtn.primary { background: #fff; color: #111; }
   .nfbtn.primary:hover { background: #e6e6e6; }
-  .nfarrow { top: 16px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #14141499; }
-  .nfarrow:hover { background: #141414e6; border: 0; }
   .nfdots { right: 22px; bottom: 18px; }
-  .nfdot { width: 26px; height: 28px; min-height: 0; padding: 0; background: transparent; }
-  .nfdot::before { content: ""; display: block; height: 4px; border-radius: 99px; background: #ffffff70; }
-  .nfdot.active::before { background: #fff; }
-  .nfrotation { margin: 0; min-height: 28px; padding: 0 8px; background: #181818; color: #fff; }
+  .nfdot { width: 26px; height: 28px; min-height: 0; padding: 0; border-radius: 4px; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
+  .nfdot::before { content: ""; display: block; width: 26px; height: 4px; border-radius: 2px; background: #ffffff70; transition: background .15s, height .15s; }
+  .nfdot:hover::before { background: #ffffffb3; }
+  .nfdot:hover { outline: none; border-color: transparent; }
+  .nfdot.active::before { background: #fff; height: 6px; }
+  .nfdot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
   @media (max-width: 680px) {
-    .nfdots { top: 16px; left: 18px; right: auto; bottom: auto; gap: 4px; }
-    .nfdot { width: 24px; }
+    .nfdots { display: none; }
     .nfslide::after { background: linear-gradient(0deg, #141414 0%, #141414e6 47%, #14141420 100%); }
     .nfhero-note { color: #dedede; }
-  }
-  @media (max-width: 380px) {
-    .nfdots { left: 8px; gap: 0; }
-    .nfdot::before { margin-inline: 2px; }
-    .nfarrow { width: 32px; height: 32px; min-height: 32px; }
-    .nfarrow.prev { right: 44px; }
-    .nfarrow.next { right: 8px; }
   }
   .stats { gap: 10px; }
   .statsrow { margin: 8px 0 4px; }
@@ -549,7 +539,7 @@
   .reviewcard { background: #1c1c1c; border: 1px solid #2a2a2a; border-left: 3px solid #e50914; border-radius: 6px; }
   /* Detail dialog */
   dialog { background: #181818; border: 1px solid #2a2a2a; border-radius: 8px; box-shadow: 0 24px 80px #000c; }
-  #close.dialogclose { background: #2a2a2a; border: 0; border-radius: 50%; width: 40px; height: 40px; min-height: 40px; padding: 0;
+  #close.dialogclose { background: #2a2a2a; border: 0; border-radius: 8px; width: 40px; height: 40px; min-height: 40px; padding: 0;
     display: grid; place-items: center; justify-content: center; color: #fff; top: 14px; right: 14px; }
   #close.dialogclose:hover { background: #3a3a3a; border: 0; color: #fff; }
   #close.dialogclose:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -568,12 +558,12 @@
   footer a { color: #9b9b9b; }
   .skip { color: #fff; background: #e50914; }
   /* Spoiler tag (reviews stay visible; the tag warns readers) */
-  .spoiler-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; margin-left: 8px; border-radius: 999px; border: 1px solid #7a5a1f; background: #2a210f; color: #f0c45c; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; white-space: nowrap; flex: none; }
+  .spoiler-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; margin-left: 8px; border-radius: 5px; border: 1px solid #7a5a1f; background: #2a210f; color: #f0c45c; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; white-space: nowrap; flex: none; }
   .reviewcard strong .spoiler-tag { margin-left: 8px; }
   .reviewbar .spoiler-tag { margin-left: 0; }
   .pktags .pk-spoiler { color: #f0c45c; border-color: #7a5a1f; background: #2a210f; }
   .spoiler-tag .ic { width: 12px; height: 12px; margin: 0; stroke-width: 2; }
-  .cardpeek .pktags span.pk-spoiler { display: inline-flex; align-items: center; gap: 3px; color: #f0c45c; border-color: #7a5a1f; background: #2a210f; }
+  .cardpeek .pktags span.pk-spoiler { display: inline-flex; align-items: center; gap: 3px; border-radius: 4px; color: #f0c45c; border-color: #7a5a1f; background: #2a210f; }
   .cardpeek .pktags span.pk-spoiler .ic { width: 11px; height: 11px; margin: 0; stroke-width: 2; }
   .navlink.portfoliologo { padding: 2px 6px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }
   .navlink.portfoliologo img { width: 38px; height: 38px; display: block; object-fit: contain; }
@@ -585,11 +575,11 @@
   .reviewopen { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; height: 100%; padding: 20px 58px 20px 20px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: inherit; font: inherit; }
   .reviewopen:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .reviewcard .sharebtn { position: absolute; top: 12px; right: 12px; }
-  .sharebtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; border: 0; background: #2a2a2a; color: #cfcfcf; flex: none; cursor: pointer; }
+  .sharebtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 8px; border: 0; background: #2a2a2a; color: #cfcfcf; flex: none; cursor: pointer; }
   .sharebtn:hover { background: #3a3a3a; color: #fff; }
   .sharebtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .sharebtn .ic { width: 17px; height: 17px; margin: 0; stroke-width: 2; }
-  .sharebtn.labeled { width: auto; height: 36px; padding: 0 13px 0 10px; border-radius: 999px; background: #242424; color: #e9e9e9; font-size: 12.5px; font-weight: 700; letter-spacing: .01em; }
+  .sharebtn.labeled { width: auto; height: 36px; padding: 0 13px 0 10px; border-radius: 8px; background: #242424; color: #e9e9e9; font-size: 12.5px; font-weight: 700; letter-spacing: .01em; }
   .sharebtn.labeled:hover { background: #303030; color: #fff; }
   .reviewbar { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; flex-wrap: wrap; }
   .reviewbar .reviewlabel { margin: 0; }
@@ -597,7 +587,10 @@
   #shareDlg { width: min(560px, 94vw); padding: 0; overflow-x: hidden; overflow-y: auto; background: #181818; }
   .sharehead { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #2a2a2a; }
   .sharehead h2 { font-size: 17px; margin: 0; letter-spacing: -.02em; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sharehead .dialogclose { position: static; top: auto; right: auto; flex: none; }
+  .sharehead .dialogclose { position: static; top: auto; right: auto; flex: none; width: 38px; height: 38px; min-height: 38px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; background: #2a2a2a; color: #fff; }
+  .sharehead .dialogclose:hover { background: #3a3a3a; color: #fff; }
+  .sharehead .dialogclose .closetext { display: none; }
+  .sharehead .dialogclose .ic { width: 18px; height: 18px; stroke-width: 2.2; margin: 0; }
   .sharebody { padding: 16px 18px 4px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .sharestage { width: 100%; max-width: 352px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #101010; border: 1px solid #2a2a2a; display: grid; place-items: center; }
   .sharestage img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -634,13 +627,13 @@
 <a class="skip" href="#collection">Skip to collection</a>
 <header>
   <nav aria-label="Main">
-    <div class="brand"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>GAME<span>VAULT</span></div>
+    <div class="brand"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>JVY GAME<span>VAULT</span></div>
     <button data-tab="home" aria-current="true"><svg class="ic" aria-hidden="true"><use href="#ic-view-grid"></use></svg>Home</button>
     <button data-tab="library"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>Library</button>
     <button data-tab="mustplay"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>Must-play</button>
     <button data-tab="platinum"><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg>Platinum</button>
     <button data-tab="reviews"><svg class="ic" aria-hidden="true"><use href="#ic-message-text"></use></svg>Reviews</button>
-    <a class="navlink portfoliologo" href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer" title="JV's portfolio (opens in a new tab)" aria-label="JV's portfolio (opens in a new tab)"><img src="icons/jv-logo.webp" alt="" width="38" height="38"></a>
+    <a class="navlink portfoliologo" href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer" title="JV's portfolio (opens in a new tab)" aria-label="JV's portfolio (opens in a new tab)"><img src="icons/jv-portfolio.svg" alt="" width="38" height="38"></a>
   </nav>
 </header>
 <main>
@@ -699,7 +692,7 @@
 <dialog id="shareDlg" aria-labelledby="shareTitle">
   <div class="sharehead">
     <h2 id="shareTitle">Share review</h2>
-    <button id="shareCloseBtn" class="dialogclose" type="button" aria-label="Close share card"><svg class="ic sm" aria-hidden="true"><use href="#ic-xmark"></use></svg><span class="closetext">Close</span></button>
+    <button id="shareCloseBtn" class="dialogclose" type="button" aria-label="Close share card"><svg class="ic sm" aria-hidden="true"><use href="#ic-xmark"></use></svg></button>
   </div>
   <div class="sharebody">
     <div id="shareStage" class="sharestage"><div class="sharespin" aria-hidden="true"></div></div>
@@ -710,7 +703,7 @@
     <button id="shareNative" type="button" hidden>Share?</button>
   </div>
 </dialog>
-<footer>Game Vault · A personal gaming archive by <strong>JV</strong> <span id="attribution"></span> · <a href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio ↗</a> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> (CC0) · PS2 glyph via <a href="https://www.svgrepo.com/svg/306573/playstation2" target="_blank" rel="noopener noreferrer">SVG Repo</a> (Logo license) · PS3 glyph by <a href="https://www.svgrepo.com/svg/443333/brand-playstation3" target="_blank" rel="noopener noreferrer">Diemen Design / SVG Repo</a> (MIT) · PS4 glyph via <a href="https://thesvg.org/icon/playstation-4" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0) · PSP glyph via <a href="https://thesvg.org/icon/playstation-portable" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0)</footer>
+<footer>Jvy GameVault · A personal gaming archive by <strong>JV</strong> <span id="attribution"></span> · <a href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio ↗</a> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> (CC0) · PS2 glyph via <a href="https://www.svgrepo.com/svg/306573/playstation2" target="_blank" rel="noopener noreferrer">SVG Repo</a> (Logo license) · PS3 glyph by <a href="https://www.svgrepo.com/svg/443333/brand-playstation3" target="_blank" rel="noopener noreferrer">Diemen Design / SVG Repo</a> (MIT) · PS4 glyph via <a href="https://thesvg.org/icon/playstation-4" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0) · PSP glyph via <a href="https://thesvg.org/icon/playstation-portable" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0)</footer>
 <script>
 const embedded=null; // SAFE_PREVIEW_DATA
 let STATIC_SITE=true; let SITE_BASE='./'; // BUILD_CONFIG
@@ -1544,20 +1537,14 @@ function buildNfCarousel(mp, gameById) {
     host.append(slide);
     return slide;
   });
-  const prev = el('button', undefined, 'nfarrow prev'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous featured game');
-  prev.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-nav-arrow-left"></use></svg>';
-  const next = el('button', undefined, 'nfarrow next'); next.type = 'button'; next.setAttribute('aria-label', 'Next featured game');
-  next.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-nav-arrow-right"></use></svg>';
   const dots = el('div', undefined, 'nfdots');
   const dotEls = top.map((m, i) => {
     const d = el('button', undefined, 'nfdot'); d.type = 'button';
     d.setAttribute('aria-label', 'Go to featured game ' + (i + 1) + ': ' + m.title);
-    d.onclick = () => { show(i); restart(); };
+    d.onclick = ev => { show(i); restart(); if (ev && ev.detail > 0) d.blur(); };
     dots.append(d); return d;
   });
-  const rotation = el('button', undefined, 'nfrotation'); rotation.type = 'button';
-  dots.append(rotation);
-  host.append(prev, next, dots);
+  host.append(dots);
   function show(i) {
     index = (i + top.length) % top.length;
     slides.forEach((s, j) => {
@@ -1573,8 +1560,6 @@ function buildNfCarousel(mp, gameById) {
   function stop() { clearInterval(timer); }
   function restart() {
     stop();
-    rotation.textContent = rotating ? 'Pause' : 'Play';
-    rotation.setAttribute('aria-label', rotating ? 'Pause featured games' : 'Play featured games');
     if (rotating && top.length > 1 && !host.hidden && !document.hidden && !host.matches(':hover, :focus-within') && !$('detail').open) {
       timer = setInterval(() => show(index + 1), 6000);
     }
@@ -1582,9 +1567,18 @@ function buildNfCarousel(mp, gameById) {
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   nfStopCarousel = () => { stop(); listeners.abort(); };
-  rotation.onclick = () => { rotating = !rotating; nfRotationPreference = rotating; restart(); };
-  prev.onclick = () => { show(index - 1); restart(); };
-  next.onclick = () => { show(index + 1); restart(); };
+  // Mobile: swipe left/right between featured games (no dots on small screens).
+  let touchX = null, touchY = 0, touchT = 0;
+  host.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { touchX = null; return; }
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; touchT = Date.now();
+  }, { passive: true, signal: listeners.signal });
+  host.addEventListener('touchend', e => {
+    if (touchX === null || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && Date.now() - touchT < 900) { show(index + (dx < 0 ? 1 : -1)); restart(); }
+  }, { passive: true, signal: listeners.signal });
   host.addEventListener('mouseenter', stop, options);
   host.addEventListener('mouseleave', restart, options);
   host.addEventListener('focusin', stop, options);
@@ -1592,7 +1586,7 @@ function buildNfCarousel(mp, gameById) {
   document.addEventListener('visibilitychange', restart, options);
   $('detail').addEventListener('close', restart, options);
   motion.addEventListener('change', () => { rotating = nfRotationPreference ?? !motion.matches; restart(); }, options);
-  if (top.length === 1) { prev.style.display = 'none'; next.style.display = 'none'; dots.style.display = 'none'; }
+  if (top.length === 1) dots.style.display = 'none';
   show(0); restart();
 }
 function buildSummary(games, reviews) {
@@ -2233,7 +2227,8 @@ async function buildShareCard(g) {
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   let bx = 64 + 24 * 1.5 + 16;
   ctx.font = '900 34px ' + serif;
-  ctx.fillStyle = '#f5f5f5'; ctx.fillText('GAME', bx, 77); bx += ctx.measureText('GAME').width;
+  ctx.fillStyle = '#f5f5f5'; ctx.fillText('JVY ', bx, 77); bx += ctx.measureText('JVY ').width;
+  ctx.fillText('GAME', bx, 77); bx += ctx.measureText('GAME').width;
   ctx.fillStyle = '#e50914'; ctx.fillText('VAULT', bx, 77);
   ctx.textAlign = 'right'; ctx.font = '600 21px ' + serif; ctx.fillStyle = 'rgba(255,255,255,.46)';
   ctx.fillText('A personal gaming archive', W - 64, 77); ctx.textAlign = 'left';
@@ -2390,7 +2385,7 @@ async function buildShareCard(g) {
   ctx.textBaseline = 'top'; ctx.fillStyle = '#f5f5f5'; ctx.font = '800 38px ' + serif;
   ctx.fillText('Scan to open this review', tx, qy + 26);
   ctx.fillStyle = '#a8a8a8'; ctx.font = '600 25px ' + serif;
-  ctx.fillText('Game Vault · personal gaming archive', tx, qy + 84);
+  ctx.fillText('Jvy GameVault · personal gaming archive', tx, qy + 84);
   ctx.fillStyle = '#7e7e7e'; ctx.font = '500 21px ' + mono;
   wrapCanvasText(ctx, url.replace(/^https?:\/\//, ''), W - 64 - tx, 2)
     .forEach((ln, i) => ctx.fillText(ln, tx, qy + 128 + i * 28));
@@ -2434,7 +2429,7 @@ async function openShare(g, opener) {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       shareCardState.native = file;
       native.hidden = false;
-      native.onclick = () => { navigator.share({ files: [file], title: 'Game Vault review · ' + g.title, text: 'My review of ' + g.title + ' on Game Vault' }).catch(() => {}); };
+      native.onclick = () => { navigator.share({ files: [file], title: 'Jvy GameVault review · ' + g.title, text: 'My review of ' + g.title + ' on Jvy GameVault' }).catch(() => {}); };
     }
   } catch (err) {
     if (shareCardState.token !== token) return;
