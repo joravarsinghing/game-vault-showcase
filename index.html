@@ -501,9 +501,10 @@
   .nfbtn:hover { background: #ffffff40; border: 0; }
   .nfbtn.primary { background: #fff; color: #111; }
   .nfbtn.primary:hover { background: #e6e6e6; }
-  .nfdots { right: 22px; bottom: 18px; }
-  .nfdot { width: 26px; height: 28px; min-height: 0; padding: 0; border-radius: 4px; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
-  .nfdot::before { content: ""; display: block; width: 26px; height: 4px; border-radius: 2px; background: #ffffff70; transition: background .15s, height .15s; }
+  .nfdots { right: 22px; bottom: 18px; gap: 6px; }
+  .nfdot { width: 30px; height: 28px; min-height: 0; padding: 0; border-radius: 4px; background: transparent; display: inline-flex; align-items: center; justify-content: center; }
+  .nfdot.active { background: transparent; }
+  .nfdot::before { content: ""; display: block; width: 30px; height: 4px; border-radius: 2px; background: #ffffff66; transition: background .15s, height .15s; }
   .nfdot:hover::before { background: #ffffffb3; }
   .nfdot:hover { outline: none; border-color: transparent; }
   .nfdot.active::before { background: #fff; height: 6px; }
