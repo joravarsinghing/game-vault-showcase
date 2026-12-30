@@ -144,6 +144,14 @@
   .reviewcard strong { font-size: 20px; }
   .reviewcard p { margin: 0; color: #d0d1d5; }
   .reviewcard .rscore { color: var(--score-color, var(--accent)); font-weight: 800; }
+  .reviewcard .rmeta { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%; overflow: hidden; }
+  .reviewcard .rstat { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 2px 7px; border-radius: 4px; border: 1px solid #2f3b4a; background: #262626; color: #d2d2d2; white-space: nowrap; flex: none; }
+  .reviewcard .rstat.beat, .reviewcard .rstat.played { color: #b9e3a8; border-color: #3d5a34; background: #9fd68f10; }
+  .reviewcard .rstat.quit { color: #f1a391; border-color: #e50914; background: #e5091410; }
+  .reviewcard .rstat.playing { color: #a9cbf2; border-color: #33527a; background: #9fc3f010; }
+  .reviewcard .rstat.paused { color: #f0c45c; border-color: #7a5a1f; background: #f0c45c10; }
+  .reviewcard .rstat.backlog { color: #a8a8a8; border-color: #444; }
+  .reviewcard .rplat { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 7px; border-radius: 4px; border: 1px solid #2f3b4a; background: #242a31; color: #cfe3f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .card .platline, .mustrow .platline { display: flex; margin-top: 5px; }
   html.modal-open, html.modal-open body { overflow: hidden; }
   html.modal-open body { position: fixed; left: 0; right: 0; width: 100%; padding-right: var(--scroll-gap, 0px); }
@@ -428,7 +436,7 @@
   .detailmore { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 18px; }
   .detailmore[hidden] { display: none; }
   .detailmore h3 { margin: 0 0 12px; font: 600 21px/1.15 var(--serif); letter-spacing: -.012em; }
-  .moregrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 560px; }
+  .moregrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; }
   .morecard { display: flex; flex-direction: column; gap: 4px; border: 0; background: none; padding: 0; text-align: left; color: inherit; cursor: pointer; font: inherit; min-width: 0; }
   .morecard .art { border-radius: 8px; }
   .morecard strong { font-size: 12px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
@@ -1001,22 +1009,63 @@ function unlockPageScroll() {
 }
 // "More like this": same franchise first, then same genre, then same developer.
 // Reuses existing posters only.
+function moreGenreTags(genre) {
+  const s = String(genre || '').toLowerCase();
+  if (!s) return [];
+  const tags = new Set();
+  if (/role.?playing|\brpg\b/.test(s)) tags.add('rpg');
+  if (/shooter|\bfps\b|\btps\b/.test(s)) tags.add('shooter');
+  if (/action/.test(s)) tags.add('action');
+  if (/adventure/.test(s)) tags.add('adventure');
+  if (/platform/.test(s)) tags.add('platformer');
+  if (/rac(?:e|ing)|kart/.test(s)) tags.add('racing');
+  if (/simulat|\bsim\b/.test(s)) tags.add('simulation');
+  if (/puzzle/.test(s)) tags.add('puzzle');
+  if (/horror/.test(s)) tags.add('horror');
+  if (/strateg/.test(s)) tags.add('strategy');
+  if (/fight/.test(s)) tags.add('fighting');
+  if (/roguelike|roguelite/.test(s)) tags.add('roguelike');
+  if (/stealth/.test(s)) tags.add('stealth');
+  if (/looter/.test(s)) tags.add('looter');
+  if (/metroidvania/.test(s)) tags.add('metroidvania');
+  if (/narrative|interactive|story/.test(s)) tags.add('narrative');
+  if (/open.?world|sandbox/.test(s)) tags.add('openworld');
+  if (/mmo/.test(s)) tags.add('mmo');
+  if (/card|deck/.test(s)) tags.add('card');
+  if (/board|party/.test(s)) tags.add('board');
+  if (/\bvr\b/.test(s)) tags.add('vr');
+  return [...tags];
+}
+function devNames(dev) {
+  return String(dev || '').toLowerCase().split(/[;,/&]|\band\b/).map(x => x.trim()).filter(Boolean);
+}
 function renderMoreLike(g) {
   const box = $('detailMore');
-  const seen = new Set([g.id]);
-  const picks = [];
-  const add = (list, max) => {
-    for (const o of list) {
-      if (picks.length >= 4 || max <= 0) break;
-      if (!o || seen.has(o.id) || !isCover(o.cover_url)) continue;
-      seen.add(o.id); picks.push(o); max--;
+  const all = (allGames || []).filter(o => o && o.id !== g.id && isCover(o.cover_url));
+  if (!all.length) { box.hidden = true; return; }
+  const franchise = (g.franchise || '').trim().toLowerCase();
+  const genre = (g.genre || '').trim().toLowerCase();
+  const myTags = moreGenreTags(g.genre);
+  const myDevs = devNames(g.developer);
+  const myPlats = new Set(platformsOf(g));
+  const scored = all.map(o => {
+    let score = 0;
+    const f = (o.franchise || '').trim().toLowerCase();
+    if (franchise && f === franchise) score += 120;
+    const og = (o.genre || '').trim().toLowerCase();
+    if (genre && og === genre) score += 60;
+    else if (myTags.length) {
+      const oTags = moreGenreTags(o.genre);
+      score += myTags.filter(x => oTags.includes(x)).length * 22;
     }
-  };
-  const all = allGames || [];
-  const franchise = (g.franchise || '').trim();
-  if (franchise) add(all.filter(o => (o.franchise || '').trim() === franchise), 4);
-  if (picks.length < 4 && g.genre) add(all.filter(o => (o.genre || '').trim() === g.genre && o.rating != null), 4 - picks.length);
-  if (picks.length < 4 && g.developer) add(all.filter(o => (o.developer || '').trim() === g.developer), 4 - picks.length);
+    const oDevs = devNames(o.developer);
+    if (myDevs.length && oDevs.length && myDevs.some(d => oDevs.includes(d))) score += 55;
+    if (platformsOf(o).some(pl => myPlats.has(pl))) score += 10;
+    if (g.status && o.status && o.status === g.status) score += 3;
+    return { o, score };
+  });
+  scored.sort((a, b) => (b.score - a.score) || ((b.o.rating ?? -1) - (a.o.rating ?? -1)) || String(a.o.title).localeCompare(String(b.o.title)));
+  const picks = scored.slice(0, 4).map(x => x.o);
   box.replaceChildren();
   if (!picks.length) { box.hidden = true; return; }
   box.hidden = false;
@@ -1026,11 +1075,11 @@ function renderMoreLike(g) {
     const b = el('button', undefined, 'morecard'); b.type = 'button';
     b.append(cover({ ...o, platinum: 0 }, ''));
     b.append(el('strong', o.title));
-    b.append(el('small', [o.status, o.genre].filter(Boolean).join(' ? ') || 'Game'));
+    b.append(el('small', [o.status, o.genre].filter(Boolean).join(' \u00b7 ') || 'Game'));
     b.onclick = () => detail(o, b);
     grid.append(b);
   }
-  // Four small thumbnails inside the open dialog: load eagerly so they never
+  // Four thumbnails inside the open dialog: load eagerly so they never
   // appear as oversized title placeholders while the dialog is scrolled.
   grid.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
   box.append(grid);
@@ -1190,7 +1239,13 @@ function reviewCard(g) {
   const b = el('button', undefined, 'reviewopen'); b.type = 'button';
   const strong = el('strong'); strong.append(titleWithPlat(g.title, g.platinum === 1));
   if (g.spoiler === 1) strong.append(spoilerTag());
-  b.append(strong, el('span', (g.rating == null ? 'Unrated' : g.rating + '/10'), 'rscore' + (g.rating == null ? '' : ' ' + scoreBand(g.rating))), el('p', (g.review_text || '').slice(0, 175) + '\u2026'), el('small', g.review_date || 'Date unknown'));
+  // Rating, status and console share one compact meta line.
+  const rmeta = el('span', undefined, 'rmeta');
+  rmeta.append(el('span', (g.rating == null ? 'Unrated' : g.rating + '/10'), 'rscore' + (g.rating == null ? '' : ' ' + scoreBand(g.rating))));
+  if (g.status) rmeta.append(el('span', g.status, 'rstat ' + String(g.status).toLowerCase()));
+  const plats = platformsOf(g);
+  if (plats.length) rmeta.append(el('span', plats.join(' / '), 'rplat'));
+  b.append(strong, rmeta, el('p', (g.review_text || '').slice(0, 175) + '\u2026'), el('small', g.review_date || 'Date unknown'));
   b.onclick = () => detail(g, b);
   wrap.append(b);
   if (g.review_text) wrap.append(shareButton(g, () => wrap.querySelector('.sharebtn')));
