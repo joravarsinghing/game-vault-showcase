@@ -979,7 +979,7 @@ function detail(g, opener) {
   const rbar = el('div', undefined, 'reviewbar');
   rbar.append(reviewLabel);
   if (g.review_text && g.spoiler === 1) rbar.append(spoilerTag());
-  if (g.review_text) {
+  if (g.review_text || g.rating != null) {
     const sb = shareButton(g, () => $('close')); sb.classList.add('labeled');
     sb.append(document.createTextNode('Share'));
     rbar.append(sb);
@@ -1252,7 +1252,7 @@ function reviewCard(g) {
   b.append(strong, rmeta, el('p', (g.review_text || '').slice(0, 175) + '\u2026'), el('small', g.review_date || 'Date unknown'));
   b.onclick = () => detail(g, b);
   wrap.append(b);
-  if (g.review_text) wrap.append(shareButton(g, () => wrap.querySelector('.sharebtn')));
+  if (g.review_text || g.rating != null) wrap.append(shareButton(g, () => wrap.querySelector('.sharebtn')));
   return wrap;
 }
 function chevronLink(label, onClick) {
@@ -2277,7 +2277,9 @@ function sharePlatformSpec(name) {
   return { name, key: def.key, wide: !!def.wide, suffix: def.suffix || '', tint, imgSrc, aspect };
 }
 async function buildShareCard(g) {
-  const W = SHARE_W, H = SHARE_H;
+  const W = SHARE_W;
+  const hasReview = !!g.review_text;
+  const H = hasReview ? SHARE_H : 1024;
   const serif = 'Inter, "Segoe UI", system-ui, Arial, sans-serif';
   const mono = 'ui-monospace, Consolas, "SF Mono", monospace';
   try {
@@ -2447,41 +2449,45 @@ async function buildShareCard(g) {
     wrapCanvasText(ctx, sub, RW, 2).forEach((ln, i) => ctx.fillText(ln, RX, y + i * 30));
   }
 
-  // Brief review (first few lines)
-  ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-  ctx.font = '800 19px ' + serif; ctx.fillStyle = '#e50914';
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
-  ctx.fillText('REVIEW', 64, 726);
-  const reviewWordW = ctx.measureText('REVIEW').width;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-  if (g.spoiler === 1 && g.review_text) {
-    ctx.save();
-    ctx.font = '800 15px ' + serif;
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
-    const sw = ctx.measureText('SPOILER').width + 46;
-    const pillX = 64 + reviewWordW + 16;
-    rrPath(ctx, pillX, 721, sw, 28, 14); ctx.fillStyle = 'rgba(240,196,92,.10)'; ctx.fill();
-    ctx.strokeStyle = '#7a5a1f'; ctx.lineWidth = 1.5; ctx.stroke();
-    // warning triangle (Iconoir warning-triangle shape) + exclamation
-    ctx.save();
-    ctx.translate(pillX + 11, 728); ctx.scale(14 / 24, 14 / 24);
-    ctx.strokeStyle = '#f0c45c'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.stroke(new Path2D('M20.0429 21H3.95705C2.41902 21 1.45658 19.3367 2.22322 17.9971L10.266 3.86509C11.0352 2.52091 12.9648 2.52091 13.734 3.86509L21.7768 17.9971C22.5434 19.3367 21.581 21 20.0429 21Z'));
-    ctx.beginPath(); ctx.moveTo(12, 9); ctx.lineTo(12, 13); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(12, 16); ctx.lineTo(12.01, 15.99); ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = '#f0c45c'; ctx.textBaseline = 'middle'; ctx.fillText('SPOILER', pillX + 31, 736);
-    ctx.restore();
-  }
-  const ry = 762;
-  if (g.review_text) {
-    ctx.font = '500 33px ' + serif; ctx.fillStyle = '#e9e7e2'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-    wrapCanvasText(ctx, g.review_text, W - 128, 5).forEach((ln, i) => ctx.fillText(ln, 64, ry + i * 48));
+  if (hasReview) {
+    // Brief review (first few lines)
+    ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    ctx.font = '800 19px ' + serif; ctx.fillStyle = '#e50914';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.fillText('REVIEW', 64, 726);
+    const reviewWordW = ctx.measureText('REVIEW').width;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    if (g.spoiler === 1 && g.review_text) {
+      ctx.save();
+      ctx.font = '800 15px ' + serif;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+      const sw = ctx.measureText('SPOILER').width + 46;
+      const pillX = 64 + reviewWordW + 16;
+      rrPath(ctx, pillX, 721, sw, 28, 14); ctx.fillStyle = 'rgba(240,196,92,.10)'; ctx.fill();
+      ctx.strokeStyle = '#7a5a1f'; ctx.lineWidth = 1.5; ctx.stroke();
+      // warning triangle (Iconoir warning-triangle shape) + exclamation
+      ctx.save();
+      ctx.translate(pillX + 11, 728); ctx.scale(14 / 24, 14 / 24);
+      ctx.strokeStyle = '#f0c45c'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.stroke(new Path2D('M20.0429 21H3.95705C2.41902 21 1.45658 19.3367 2.22322 17.9971L10.266 3.86509C11.0352 2.52091 12.9648 2.52091 13.734 3.86509L21.7768 17.9971C22.5434 19.3367 21.581 21 20.0429 21Z'));
+      ctx.beginPath(); ctx.moveTo(12, 9); ctx.lineTo(12, 13); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, 16); ctx.lineTo(12.01, 15.99); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#f0c45c'; ctx.textBaseline = 'middle'; ctx.fillText('SPOILER', pillX + 31, 736);
+      ctx.restore();
+    }
+    const ry = 762;
+    if (g.review_text) {
+      ctx.font = '500 33px ' + serif; ctx.fillStyle = '#e9e7e2'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+      wrapCanvasText(ctx, g.review_text, W - 128, 5).forEach((ln, i) => ctx.fillText(ln, 64, ry + i * 48));
+    }
   }
 
   // Divider + QR + link text
-  ctx.fillStyle = '#2a2a2a'; ctx.fillRect(64, 1042, W - 128, 2);
-  const qx = 64, qy = 1068, qs = 240;
+  const divY = hasReview ? 1042 : 716;
+  ctx.fillStyle = '#2a2a2a'; ctx.fillRect(64, divY, W - 128, 2);
+  const qx = 64, qy = divY + 26, qs = 240;
+
   rrPath(ctx, qx, qy, qs, qs, 16); ctx.fillStyle = '#ffffff'; ctx.fill();
   const url = shareUrlFor(g);
   let matrix = null;
