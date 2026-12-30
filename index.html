@@ -219,38 +219,57 @@
   .bar { display: grid; grid-template-columns: 86px 1fr 30px; gap: 10px; align-items: center; margin: 11px 0; }
   .track { height: 12px; background: #101010; border: 1px solid #2a2a2a; border-radius: 8px; overflow: hidden; }
   .fill { height: 100%; background: var(--score-color, var(--accent)); }
-  .statspanel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
-  .statscol { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
-  .statscol h2 { font-size: 21px; margin: 0 0 12px; }
-  /* Stats: four distinct visualizations (column chart, donut, heat tiles, treemap). */
-  .chartkey { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; font-size: 10.5px; color: var(--muted); }
+  /* Stats: four polished dashboard cards */
+  .statspanel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  @media (max-width: 1080px) { .statspanel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .statspanel { grid-template-columns: 1fr; gap: 12px; } }
+  .statscol { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 18px; border-radius: 14px; border: 1px solid #2c2c2c; overflow: hidden;
+    background: radial-gradient(130% 100% at 100% 0%, #262121 0%, #1b1b1b 45%, #171717 100%); }
+  .statscol::before { content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 2px; border-radius: 0 0 2px 2px; background: linear-gradient(90deg, var(--accent), #e5091400 78%); }
+  .stathd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .stathd h2 { font-size: 16px; font-weight: 750; letter-spacing: -.01em; margin: 0; }
+  .statpill { flex: none; padding: 3px 9px; border-radius: 999px; border: 1px solid #ffffff17; background: #ffffff0d; color: #cfcfcf; font-size: 11px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .statpill b { color: #fff; font-weight: 750; }
+  /* Stats: four distinct visualizations (column chart, donut, heat tiles, ranked genres). */
+  .chartkey { display: flex; flex-wrap: wrap; gap: 12px; font-size: 10.5px; color: var(--muted); }
   .chartkey span { display: inline-flex; align-items: center; gap: 5px; }
   .chartkey i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
-  .vchart { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end; margin-top: auto; padding-top: 4px; }
+  .vchart { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; align-items: end; margin-top: auto; padding-top: 12px; }
   .vcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
   .vcount { font-size: 10px; line-height: 12px; height: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .vtrack { width: 100%; max-width: 18px; height: 132px; display: flex; align-items: flex-end; border-radius: 5px; background: #101010; border: 1px solid #2a2a2a; overflow: hidden; }
-  .vfill { width: 100%; border-radius: 3px 3px 0 0; background: var(--score-color, var(--accent)); transform-origin: bottom; animation: gv-growbar .55s cubic-bezier(.2,.8,.2,1) both; }
+  .vtrack { width: 100%; max-width: 22px; height: 126px; display: flex; align-items: flex-end; border-radius: 5px; background: #ffffff08; overflow: hidden; }
+  .vfill { width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #ffffff2e, #00000014), var(--score-color, var(--accent)); transform-origin: bottom; animation: gv-growbar .55s cubic-bezier(.2,.8,.2,1) both; }
   .vfill.zero { background: transparent; animation: none; }
-  .vaxis { font-size: 10px; line-height: 12px; color: var(--muted); }
-  .vcol.zero .vcount { color: #6f675d; }
+  .vaxis { font-size: 10.5px; line-height: 12px; color: #8f8f8f; }
+  .vcol.zero .vcount { color: #5f5f5f; }
   @keyframes gv-growbar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  .statusviz { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: auto; }
-  .donutring { width: 132px; height: 132px; flex: none; display: block; }
+  .statusviz { display: flex; align-items: center; gap: 16px; margin-top: auto; }
+  .donutring { width: 124px; height: 124px; flex: none; display: block; }
   .donutring text { font-family: var(--serif); }
-  .statuslegend { display: grid; gap: 6px; flex: 1 1 112px; min-width: 104px; }
+  .statuslegend { display: grid; gap: 6px; flex: 1; min-width: 0; }
   .statuslegend .srow { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
   .statuslegend .srow i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-  .statuslegend .srow span { flex: 1; min-width: 0; white-space: nowrap; }
-  .statuslegend .srow b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11.5px; }
+  .statuslegend .srow span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .statuslegend .srow b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11.5px; min-width: 20px; text-align: right; }
+  .statuslegend .srow em { font-style: normal; color: #8f8f8f; font-size: 10.5px; font-variant-numeric: tabular-nums; width: 34px; text-align: right; flex: none; }
   .ctiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
-  .ctile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 5px 8px; border-radius: 10px; border: 1px solid #332e27; background: #141311; min-width: 0; }
-  .ctile .platicon { pointer-events: none; }
-  .ctilenum { font: 600 21px/1 var(--serif); color: var(--text); font-variant-numeric: tabular-nums; }
-  .ctilebar { width: 100%; max-width: 54px; height: 3px; border-radius: 999px; background: #262626; overflow: hidden; }
+  .ctiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ctile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 5px 9px; border-radius: 10px; border: 1px solid #332e27; background: #141311; min-width: 0; }
+  .ctile .platicon { pointer-events: none; height: 19px; min-width: 22px; background: #ffffff0a; border-color: #ffffff14; }
+  .ctile .plat-logo { width: 13px; height: 13px; }
+  .ctile .plat-logo.wide { width: 30px; height: 6px; }
+  .ctilenum { font: 700 20px/1 var(--serif); color: var(--text); font-variant-numeric: tabular-nums; }
+  .ctilebar { width: 100%; max-width: 56px; height: 3px; border-radius: 999px; background: #ffffff12; overflow: hidden; }
   .ctilebar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
-  .tmap { width: 100%; height: auto; display: block; margin-top: auto; border-radius: 8px; }
-  .tmap text { font-family: system-ui, sans-serif; }
+  .genrelist { display: grid; gap: 9px; margin-top: auto; }
+  .genrelist .grow { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 3px 7px; min-width: 0; }
+  .genrelist .grank { color: #7d7d7d; font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .genrelist .gname { color: #e9e9e9; font-weight: 650; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .genrelist .gnum { color: #cfcfcf; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+  .genrelist .gnum small { color: #8a8a8a; font-weight: 600; font-size: 10.5px; margin-left: 3px; }
+  .genrelist .gtrack { grid-column: 2 / -1; height: 6px; border-radius: 999px; background: #ffffff0d; overflow: hidden; }
+  .genrelist .gtrack i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e50914, #ff5a45); }
+  .genrelist .grow.other .gtrack i { background: #6a6a6a; }
   .herocta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
   .herocta button { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
   .herocta button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
@@ -507,7 +526,6 @@
   .stats { gap: 10px; }
   .statsrow { margin: 8px 0 4px; }
   .stat { border: 1px solid #2a2a2a; background: #181818; border-radius: 6px; padding: 14px 16px; }
-  .ctile { border-color: #2a2a2a; background: #181818; border-radius: 6px; }
   .stat strong { font-weight: 800; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; }
   .stat small { color: #9b9b9b; font-weight: 500; font-size: 12.5px; }
   @media (max-width: 680px) { .stat { padding: 10px 12px; } }
@@ -1195,11 +1213,26 @@ function treemapRects(items, W, H) {
 function renderStats(sec, games, enrichedReviews) {
   sec.append(el('p', 'Read from the published library and reviews only.', 'muted'));
   const sp = el('div', undefined, 'statspanel'); sp.style.marginTop = '10px';
+  const statCard = (title, strong, rest) => {
+    const card = el('div', undefined, 'statscol');
+    const hd = el('div', undefined, 'stathd');
+    hd.append(el('h2', title));
+    if (strong != null) {
+      const pill = el('span', undefined, 'statpill');
+      pill.append(el('b', String(strong)));
+      if (rest) pill.append(document.createTextNode(' ' + rest));
+      hd.append(pill);
+    }
+    card.append(hd);
+    return card;
+  };
 
-  // 1) Rating distribution: vertical column chart coloured by score band.
-  const c1 = el('div', undefined, 'statscol'); c1.append(el('h2', 'Rating distribution'));
+  // 1) Rating distribution: column chart coloured by score band, with average in the header.
+  const rated = enrichedReviews.filter(r => r.rating != null);
+  const avg = rated.length ? rated.reduce((s, r) => s + Math.min(10, Math.max(1, r.rating)), 0) / rated.length : 0;
+  const c1 = statCard('Rating distribution', rated.length ? avg.toFixed(1) : '?', rated.length ? 'avg' : '');
   const key = el('div', undefined, 'chartkey');
-  [['1–4', 'var(--band-low)'], ['5–7', 'var(--band-mid)'], ['8–10', 'var(--band-high)']].forEach(([t, c]) => {
+  [['1?4', 'var(--band-low)'], ['5?7', 'var(--band-mid)'], ['8?10', 'var(--band-high)']].forEach(([t, c]) => {
     const s = el('span'), i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); key.append(s);
   });
   c1.append(key);
@@ -1219,18 +1252,20 @@ function renderStats(sec, games, enrichedReviews) {
   c1.append(vchart);
 
   // 2) Play status: SVG donut ring with percentage legend.
-  const c2 = el('div', undefined, 'statscol'); c2.append(el('h2', 'Play status'));
   const statuses = ['Beat', 'Played', 'Quit', 'Playing', 'Paused', 'Backlog'];
   const colors = { Beat: '#93d68f', Played: '#93d68f', Quit: '#f29b8e', Playing: '#8fbdf0', Paused: '#f0c45c', Backlog: '#7d8794' };
   const st = statuses.map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
   const totalSt = st.reduce((a, x) => a + x[1], 0);
+  const beatCount = st.find(x => x[0] === 'Beat')[1];
+  const beatPct = totalSt ? Math.round(beatCount / totalSt * 100) : 0;
+  const c2 = statCard('Play status', totalSt ? beatPct + '%' : '?', totalSt ? 'beat' : '');
   const viz = el('div', undefined, 'statusviz');
   const R = 50, C = 2 * Math.PI * R;
   const donut = svgEl('svg', {
     viewBox: '0 0 140 140', class: 'donutring', role: 'img',
     'aria-label': 'Play status: ' + st.map(([s, v]) => s + ' ' + v + (totalSt ? ' (' + Math.round(v / totalSt * 100) + '%)' : '')).join(', ')
   });
-  donut.append(svgEl('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#24211d', 'stroke-width': 14 }));
+  donut.append(svgEl('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#2a2622', 'stroke-width': 14 }));
   let off = 0;
   for (const [s, v] of st) {
     if (!v || !totalSt) continue;
@@ -1241,28 +1276,26 @@ function renderStats(sec, games, enrichedReviews) {
     }));
     off += seg;
   }
-  const beatCount = st.find(x => x[0] === 'Beat')[1];
-  const beatPct = totalSt ? Math.round(beatCount / totalSt * 100) : 0;
-  donut.append(svgEl('text', { x: 70, y: 67, 'text-anchor': 'middle', fill: '#f6efe3', 'font-size': '27' }, beatPct + '%'));
+  donut.append(svgEl('text', { x: 70, y: 67, 'text-anchor': 'middle', fill: '#f6efe3', 'font-size': '27', 'font-weight': 700 }, beatPct + '%'));
   donut.append(svgEl('text', { x: 70, y: 84, 'text-anchor': 'middle', fill: '#b9afa0', 'font-size': '10', 'letter-spacing': '1.2' }, 'BEAT'));
   viz.append(donut);
   const legend = el('div', undefined, 'statuslegend');
   for (const [s, v] of st) {
     const row = el('div', undefined, 'srow');
     const dot = el('i'); dot.style.background = colors[s];
-    row.append(dot, el('span', s), el('b', String(v) + (totalSt ? ' · ' + Math.round(v / totalSt * 100) + '%' : '')));
+    row.append(dot, el('span', s), el('b', String(v)), el('em', totalSt ? Math.round(v / totalSt * 100) + '%' : '?'));
     legend.append(row);
   }
   viz.append(legend); c2.append(viz);
 
-  // 3) Consoles played: 3x3 icon heat tiles, tint + bar scaled by count.
-  const c3 = el('div', undefined, 'statscol'); c3.append(el('h2', 'Consoles played'));
+  // 3) Consoles played: icon heat tiles (4 across when they fill evenly), tint + bar scaled by count.
   const platCount = new Map();
   for (const g of games) for (const p of platformsOf(g)) platCount.set(p, (platCount.get(p) || 0) + 1);
   const pRows = [...platCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const c3 = statCard('Consoles played', pRows.length || null, pRows.length === 1 ? 'platform' : 'platforms');
   if (pRows.length) {
     const maxP = Math.max(1, ...pRows.map(x => x[1]));
-    const grid = el('div', undefined, 'ctiles');
+    const grid = el('div', undefined, 'ctiles' + (pRows.length > 4 && pRows.length % 4 === 0 ? ' four' : ''));
     grid.setAttribute('role', 'list');
     grid.setAttribute('aria-label', 'Consoles played: ' + pRows.map(([p, v]) => p + ' ' + v).join(', '));
     for (const [p, v] of pRows) {
@@ -1280,42 +1313,34 @@ function renderStats(sec, games, enrichedReviews) {
     c3.append(grid);
   } else c3.append(el('p', 'No platform data published.', 'muted'));
 
-  // 4) Top genres: treemap of top 4 genres + Other, area proportional to game count.
-  const c4 = el('div', undefined, 'statscol'); c4.append(el('h2', 'Top genres'));
+  // 4) Top genres: ranked bars for the top 5 genres plus an "Other genres" row.
   const genreCount = new Map();
   for (const g of games) { const ge = (g.genre || '').trim(); if (ge) genreCount.set(ge, (genreCount.get(ge) || 0) + 1); }
   const allGenres = [...genreCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const c4 = statCard('Top genres', allGenres.length || null, allGenres.length === 1 ? 'genre' : 'genres');
   if (!allGenres.length) c4.append(el('p', 'No genre data published.', 'muted'));
   else {
-    const top = allGenres.slice(0, 4);
-    const rest = allGenres.slice(4);
+    const top = allGenres.slice(0, 5);
+    const rest = allGenres.slice(5);
     const restCount = rest.reduce((s, x) => s + x[1], 0);
-    const items = top.map(([name, value]) => ({ name, value, detail: name + ': ' + value + (value === 1 ? ' game' : ' games') }));
-    if (restCount) items.push({ name: 'Other genres', value: restCount, detail: 'Other genres: ' + restCount + ' games — ' + rest.map(([n, v]) => n + ' ' + v).join(', ') });
-    items.sort((a, b) => b.value - a.value);
-    const W = 300, H = 176;
-    const rects = treemapRects(items, W, H);
-    const tmap = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'tmap', role: 'img', 'aria-label': 'Top genres by games: ' + items.map(i => i.name + ' ' + i.value).join(', ') });
-    const maxVal = Math.max(...items.map(i => i.value));
-    for (const r of rects) {
-      const ix = r.x + 1.5, iy = r.y + 1.5, iw = Math.max(0, r.w - 3), ih = Math.max(0, r.h - 3);
-      const ratio = r.value / maxVal;
-      const g = svgEl('g');
-      g.append(svgEl('title', {}, r.detail));
-      g.append(svgEl('rect', { x: ix, y: iy, width: iw, height: ih, rx: 8, fill: `rgb(${Math.round(40 + 88 * ratio)},${Math.round(36 + 24 * ratio)},${Math.round(36 + 24 * ratio)})`, stroke: '#3a3a3a', 'stroke-width': 1 }));
-      const pad = iw < 58 ? 5 : 10;
-      const fs = Math.max(9, Math.min(16, Math.min(iw, ih) / (iw < 58 ? 5.2 : 4.8)));
-      const maxChars = Math.max(4, Math.floor((iw - pad * 2) / (fs * 0.55)));
-      const lines = wrapTileLabel(r.name, maxChars, 2);
-      const lineH = fs * 1.12;
-      lines.forEach((line, i) => {
-        g.append(svgEl('text', { x: ix + pad, y: iy + pad + fs * 0.82 + i * lineH, fill: '#f6efe3', 'font-size': fs.toFixed(1), 'font-weight': 750 }, line));
-      });
-      const cfs = fs + 2;
-      g.append(svgEl('text', { x: ix + pad, y: iy + ih - pad - 1, fill: '#efbc70', 'font-size': cfs.toFixed(1), 'font-weight': 800 }, String(r.value)));
-      tmap.append(g);
-    }
-    c4.append(tmap);
+    const rows = top.map(([name, value]) => ({ name, value }));
+    if (restCount) rows.push({ name: 'Other genres', value: restCount, other: true, detail: rest.map(([n, v]) => n + ' ' + v).join(', ') });
+    const maxVal = Math.max(...rows.map(r => r.value));
+    const list = el('div', undefined, 'genrelist');
+    list.setAttribute('role', 'img');
+    list.setAttribute('aria-label', 'Top genres by games: ' + rows.map(r => r.name + ' ' + r.value).join(', '));
+    rows.forEach((r, i) => {
+      const row = el('div', undefined, 'grow' + (r.other ? ' other' : ''));
+      row.title = r.name + ': ' + r.value + (r.value === 1 ? ' game' : ' games') + (r.detail ? ' ? ' + r.detail : '');
+      const num = el('span', undefined, 'gnum');
+      num.append(document.createTextNode(String(r.value)), el('small', r.value === 1 ? 'game' : 'games'));
+      row.append(el('span', r.other ? '?' : String(i + 1), 'grank'), el('span', r.name, 'gname'), num);
+      const track = el('span', undefined, 'gtrack'); const fill = el('i');
+      fill.style.width = Math.max(5, r.value / maxVal * 100) + '%';
+      track.append(fill); row.append(track);
+      list.append(row);
+    });
+    c4.append(list);
   }
 
   sp.append(c1, c2, c3, c4); sec.append(sp);
