@@ -581,6 +581,49 @@
   .navlink.portfoliologo:hover, .navlink.portfoliologo:focus-visible { color: inherit; }
   .navlink.portfoliologo:hover img { filter: brightness(1.12); }
   .navlink.portfoliologo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* ---------- expanded library filters (multi-selects + score range slider) ---------- */
+  .msel { position: relative; }
+  .mselctl { position: relative; }
+  .mselbtn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 44px; padding: 0 12px; background: #242424; border: 1px solid #333; border-radius: 6px; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 500; text-align: left; cursor: pointer; }
+  .mselbtn:hover, .mselbtn:focus-visible { border-color: var(--accent); }
+  .mselbtn[aria-expanded="true"] { border-color: var(--accent); }
+  .mselbtn .mselval { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+  .mselbtn.hasvalue .mselval { color: var(--accent); font-weight: 700; }
+  .mselbtn::after { content: ""; flex: none; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+  .mselbtn[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-2px); }
+  .mselpanel { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 235px; max-width: min(340px, 86vw); max-height: 300px; overflow: auto; padding: 8px; background: #1c1c1c; border: 1px solid #3a3a3a; border-radius: 8px; box-shadow: 0 16px 40px #000c; }
+  .mselpanel[hidden] { display: none; }
+  .mselops { display: flex; flex-direction: column; gap: 1px; }
+  .mselopt { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 5px; cursor: pointer; font-size: 13.5px; color: #e6e6e6; line-height: 1.3; min-height: 32px; }
+  .mselopt:hover { background: #2a2a2a; }
+  .toolbar .mselopt input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; flex: none; margin: 0; padding: 0; accent-color: var(--accent); }
+  .mselactions { border-top: 1px solid #2c2c2c; margin-top: 4px; padding-top: 6px; display: flex; justify-content: flex-end; }
+  .msellink { background: none; border: 0; padding: 4px 6px; min-height: 0; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .msellink:hover { color: var(--accent); }
+  .scorefld { grid-column: span 2; }
+  .scorefld > span { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .scoreval { color: var(--accent); font-weight: 800; letter-spacing: .02em; text-transform: none; font-size: 11.5px; }
+  .scorebox { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 12px; background: #242424; border: 1px solid #333; border-radius: 6px; min-width: 0; }
+  .scorebox:focus-within { border-color: var(--accent); }
+  .rangeslider { position: relative; flex: 1; height: 28px; min-width: 70px; }
+  .rstrack { position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); border-radius: 2px; background: #4a4a4a; }
+  .rsfill { position: absolute; top: 0; height: 100%; border-radius: 2px; background: var(--accent); }
+  .toolbar .rangeslider input[type="range"] { position: absolute; inset: 0; width: 100%; height: 28px; margin: 0; padding: 0; min-height: 0; flex: none; background: none; border: 0; box-shadow: none; -webkit-appearance: none; appearance: none; pointer-events: none; }
+  .rangeslider input[type="range"]:focus-visible { outline: none; }
+  .rangeslider input[type="range"]::-webkit-slider-runnable-track { background: none; height: 28px; }
+  .rangeslider input[type="range"]::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: 6px; border-radius: 4px; background: #fff; border: 2px solid var(--accent); cursor: grab; box-shadow: 0 1px 4px #0009; }
+  .rangeslider input[type="range"]::-moz-range-track { background: none; }
+  .rangeslider input[type="range"]::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 3px; background: #fff; border: 2px solid var(--accent); cursor: grab; }
+  .rangeslider input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 2px; }
+  .rangeslider.disabled { opacity: .4; }
+  .rangeslider.disabled input[type="range"]::-webkit-slider-thumb { cursor: default; }
+  .scoreunrated { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); cursor: pointer; white-space: nowrap; flex: none; }
+  .toolbar .scoreunrated input[type="checkbox"] { width: 15px; height: 15px; min-height: 0; flex: none; margin: 0; padding: 0; accent-color: var(--accent); }
+  .toolbar .clearfilters { justify-self: start; }
+  @media (max-width: 680px) {
+    .mselpanel { position: fixed; left: 8px; right: 8px; top: auto; bottom: 10px; max-width: none; max-height: 52vh; z-index: 60; box-shadow: 0 -12px 40px #000d; }
+    .scorefld { grid-column: 1 / -1; }
+  }
   /* ---------- review share card ---------- */
   .reviewcard { padding: 0; position: relative; }
   .reviewopen { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; height: 100%; padding: 20px 58px 20px 20px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: inherit; font: inherit; }
@@ -655,23 +698,32 @@
     <div class="sectionhead"><h2 id="heading">Library</h2><small id="count" role="status" aria-live="polite"></small></div>
     <div class="toolbar" id="libraryToolbar">
       <label class="searchwrap"><svg class="ic sm" aria-hidden="true"><use href="#ic-search"></use></svg><input id="query" type="search" placeholder="Search titles, developers, genres, series…" aria-label="Search games"></label>
-      <label class="fld"><span>Genre</span><select id="genre" aria-label="Genre"><option value="">All genres</option></select></label>
-      <label class="fld"><span>Series</span><select id="series" aria-label="Series"><option value="">All series</option></select></label>
-      <label class="fld"><span>Platform</span><select id="platform" aria-label="Platform"><option value="">All platforms</option></select></label>
-      <label class="fld"><span>Status</span><select id="status" aria-label="Status">
-        <option value="">All statuses</option><option>Beat</option><option>Played</option><option>Quit</option><option>Playing</option><option>Paused</option><option>Backlog</option>
-      </select></label>
-      <label class="fld"><span>Score</span><select id="score" aria-label="Score band">
-        <option value="">Any score</option><option value="high">8–10</option><option value="mid">5–7</option><option value="low">1–4</option><option value="none">Unrated</option>
-      </select></label>
+      <div class="fld msel" id="ms_genre"></div>
+      <div class="fld msel" id="ms_series"></div>
+      <div class="fld msel" id="ms_platform"></div>
+      <div class="fld msel" id="ms_status"></div>
+      <div class="fld scorefld">
+        <span>Score <b class="scoreval" id="scoreVal">Any</b></span>
+        <div class="scorebox">
+          <div class="rangeslider" id="scoreRange" role="group" aria-label="Score range: Any">
+            <div class="rstrack"><div class="rsfill" id="scoreFill"></div></div>
+            <input type="range" id="scoreMin" min="0" max="10" step="0.5" value="0" aria-label="Minimum score">
+            <input type="range" id="scoreMax" min="0" max="10" step="0.5" value="10" aria-label="Maximum score">
+          </div>
+          <label class="scoreunrated" title="Show only unrated games"><input type="checkbox" id="scoreUnrated"> Unrated</label>
+        </div>
+      </div>
       <label class="fld" id="fldPlatinum"><span>Platinum</span><select id="platinum" aria-label="Platinum">
         <option value="">All games</option><option value="1">Platinum</option><option value="0">No platinum</option>
+      </select></label>
+      <label class="fld"><span>Review</span><select id="review" aria-label="Review">
+        <option value="">Any review</option><option value="has">Has review</option><option value="none">No review</option><option value="spoiler">Spoiler-marked</option>
       </select></label>
       <label class="fld"><span>Sort</span><select id="sort" aria-label="Sort">
         <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
       </select></label>
-      <button id="clearfilters" class="clearfilters" type="button" hidden>Clear filters</button>
       <span class="fld libsegwrap" id="fldView"><span class="libseg" role="group" aria-label="Library view"><button id="viewListBtn" type="button" aria-pressed="true" title="List view" aria-label="List view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-list"></use></svg></button><button id="viewGridBtn" type="button" aria-pressed="false" title="Grid view" aria-label="Grid view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-grid"></use></svg></button></span></span>
+      <button id="clearfilters" class="clearfilters" type="button" hidden>Clear filters</button>
     </div>
     <div id="seriesbar" class="seriesbar" hidden>
       <span id="seriesSummary"></span>
@@ -814,38 +866,182 @@ function setSelectOptions(sel, pairs) {
   }));
   if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
+const MULTI_DEFS = {
+  genre: { label: 'Genre', all: 'All genres' },
+  series: { label: 'Series', all: 'All series' },
+  platform: { label: 'Platform', all: 'All platforms' },
+  status: { label: 'Status', all: 'All statuses' }
+};
+const STATUS_OPTIONS = ['Beat', 'Played', 'Quit', 'Playing', 'Paused', 'Backlog'];
+
+function closeAllMulti() {
+  for (const id of Object.keys(MULTI_DEFS)) {
+    const pnl = document.getElementById('ms_' + id + '_panel');
+    const btn = document.getElementById('ms_' + id + '_btn');
+    if (pnl && !pnl.hidden) { pnl.hidden = true; if (btn) btn.setAttribute('aria-expanded', 'false'); }
+  }
+}
+function initMulti(id) {
+  const def = MULTI_DEFS[id];
+  const wrap = document.getElementById('ms_' + id);
+  if (!wrap) return;
+  wrap.replaceChildren();
+  const lab = el('span', def.label); lab.id = 'ms_' + id + '_lbl';
+  const ctl = el('div', undefined, 'mselctl');
+  const btn = el('button', undefined, 'mselbtn'); btn.type = 'button'; btn.id = 'ms_' + id + '_btn';
+  btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-labelledby', 'ms_' + id + '_lbl ms_' + id + '_val');
+  const val = el('span', def.all, 'mselval'); val.id = 'ms_' + id + '_val';
+  btn.append(val);
+  const panel = el('div', undefined, 'mselpanel'); panel.id = 'ms_' + id + '_panel'; panel.hidden = true;
+  const ops = el('div', undefined, 'mselops'); ops.id = 'ms_' + id + '_ops';
+  const acts = el('div', undefined, 'mselactions');
+  const clr = el('button', 'Clear', 'msellink'); clr.type = 'button';
+  clr.onclick = () => { setMulti(id, []); render(); };
+  acts.append(clr); panel.append(ops, acts); ctl.append(btn, panel); wrap.append(lab, ctl);
+  btn.onclick = ev => {
+    ev.stopPropagation();
+    const wasOpen = !panel.hidden;
+    closeAllMulti();
+    if (wasOpen) return;
+    panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
+  };
+  panel.addEventListener('click', ev => ev.stopPropagation());
+  wrap.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+  updateMultiLabel(id);
+}
+function getMulti(id) {
+  return [...document.querySelectorAll('#ms_' + id + ' .mselops input[type="checkbox"]:checked')].map(x => x.value);
+}
+function setMulti(id, values) {
+  const want = new Set(Array.isArray(values) ? values : (values == null || values === '' ? [] : [values]));
+  document.querySelectorAll('#ms_' + id + ' .mselops input[type="checkbox"]').forEach(cb => { cb.checked = want.has(cb.value); });
+  updateMultiLabel(id);
+}
+function updateMultiLabel(id) {
+  const def = MULTI_DEFS[id]; if (!def) return;
+  const vals = getMulti(id);
+  const lbl = v => v === SERIES_NONE ? 'No series' : v;
+  let text = def.all;
+  if (vals.length === 1) text = lbl(vals[0]);
+  else if (vals.length > 1) text = vals.length + ' selected';
+  const v = document.getElementById('ms_' + id + '_val');
+  const b = document.getElementById('ms_' + id + '_btn');
+  if (v) v.textContent = text;
+  if (b) { b.classList.toggle('hasvalue', vals.length > 0); b.title = vals.length ? vals.map(lbl).join(', ') : def.all; }
+}
+function buildMultiOptions(id, values) {
+  const ops = document.getElementById('ms_' + id + '_ops'); if (!ops) return;
+  const prev = new Set(getMulti(id));
+  ops.replaceChildren();
+  for (const v of values) {
+    const lbl = el('label', undefined, 'mselopt');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = v; cb.checked = prev.has(v);
+    cb.addEventListener('change', () => { updateMultiLabel(id); render(); });
+    lbl.append(cb, document.createTextNode(v === SERIES_NONE ? 'No series' : v));
+    ops.append(lbl);
+  }
+  updateMultiLabel(id);
+}
 function fillFilterOptions(games) {
   const genres = [...new Set(games.map(g => (g.genre || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  setSelectOptions($('genre'), [['', 'All genres'], ...genres.map(v => [v, v])]);
+  buildMultiOptions('genre', genres);
   const series = [...new Set(games.map(g => (g.franchise || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  setSelectOptions($('series'), [['', 'All series'], ...series.map(v => [v, v]), [SERIES_NONE, 'No series']]);
+  buildMultiOptions('series', [...series, SERIES_NONE]);
   const plats = [...new Set(games.flatMap(g => platformsOf(g)))];
   plats.sort((a, b) => {
     const ia = PLAT_ORDER.indexOf(a), ib = PLAT_ORDER.indexOf(b);
     if (ia < 0 || ib < 0) return ia < 0 ? (ib < 0 ? a.localeCompare(b) : 1) : -1;
     return ia - ib;
   });
-  setSelectOptions($('platform'), [['', 'All platforms'], ...plats.map(v => [v, v])]);
+  buildMultiOptions('platform', plats);
+  buildMultiOptions('status', STATUS_OPTIONS);
+}
+function fmtScore(n) { return String(Number(n)); }
+function scoreRangeState() {
+  const a = Number($('scoreMin').value), b = Number($('scoreMax').value);
+  return { lo: Math.min(a, b), hi: Math.max(a, b), unrated: $('scoreUnrated').checked };
+}
+function updateScoreUI() {
+  const st = scoreRangeState();
+  const { lo, hi, unrated } = st;
+  const pct = v => (Math.max(0, Math.min(10, v)) / 10) * 100;
+  const fill = $('scoreFill');
+  if (fill) { fill.style.left = pct(lo) + '%'; fill.style.width = Math.max(0, pct(hi) - pct(lo)) + '%'; }
+  $('scoreMin').disabled = unrated; $('scoreMax').disabled = unrated;
+  $('scoreRange').classList.toggle('disabled', unrated);
+  let txt;
+  if (unrated) txt = 'Unrated only';
+  else if (lo <= 0 && hi >= 10) txt = 'Any';
+  else if (lo === hi) txt = fmtScore(lo);
+  else if (lo === 0) txt = '\u2264 ' + fmtScore(hi);
+  else if (hi >= 10) txt = fmtScore(lo) + '+';
+  else txt = fmtScore(lo) + '\u2013' + fmtScore(hi);
+  if ($('scoreVal')) $('scoreVal').textContent = txt;
+  $('scoreRange').setAttribute('aria-label', 'Score range: ' + txt);
+}
+function setScoreFilter(value) {
+  const a = $('scoreMin'), b = $('scoreMax'), u = $('scoreUnrated');
+  u.checked = false;
+  const set = (lo, hi) => { a.value = String(lo); b.value = String(hi); };
+  if (value == null || value === '') set(0, 10);
+  else if (value === 'none') { u.checked = true; set(0, 10); }
+  else if (value === 'high') set(8, 10);
+  else if (value === 'mid') set(5, 7);
+  else if (value === 'low') set(0, 4);
+  else if (isFinite(Number(value))) { const n = Math.max(0, Math.min(10, Number(value))); set(n, n); }
+  else set(0, 10);
+  updateScoreUI();
+}
+function scoreFilterActive() {
+  const { lo, hi, unrated } = scoreRangeState();
+  return unrated || lo > 0 || hi < 10;
+}
+function applyFilterSetting(id, v) {
+  if (Object.hasOwn(MULTI_DEFS, id)) { setMulti(id, v); return; }
+  if (id === 'score') { setScoreFilter(v); return; }
+  const s = $(id);
+  if (s && s.options && [...s.options].some(o => o.value === v)) s.value = v;
 }
 function filtersActive(includePlatinum) {
-  return ['query', 'genre', 'series', 'platform', 'status', 'score'].some(id => $(id).value.trim() !== '')
+  return $('query').value.trim() !== '' || Object.keys(MULTI_DEFS).some(id => getMulti(id).length > 0)
+    || scoreFilterActive() || $('review').value !== ''
     || (includePlatinum && $('platinum').value !== '');
+}
+function resetFilters() {
+  $('query').value = '';
+  for (const id of Object.keys(MULTI_DEFS)) setMulti(id, []);
+  setScoreFilter('');
+  $('review').value = '';
+  $('platinum').value = '';
+  closeAllMulti();
 }
 function applyFilters(list, includePlatinum) {
   const q = normSearch($('query').value.trim());
-  const genre = $('genre').value, series = $('series').value, platform = $('platform').value;
-  const status = $('status').value, score = $('score').value;
+  const genres = getMulti('genre'), seriesSel = getMulti('series'), selPlatforms = getMulti('platform'), selStatuses = getMulti('status');
   const platinum = includePlatinum ? $('platinum').value : '';
+  const review = $('review').value;
+  const { lo, hi, unrated } = scoreRangeState();
+  const hasRange = lo > 0 || hi < 10;
   return list.filter(g => {
-    if (genre && (g.genre || '').trim() !== genre) return false;
-    if (series === SERIES_NONE) { if ((g.franchise || '').trim()) return false; }
-    else if (series && (g.franchise || '').trim() !== series) return false;
-    if (platform && !platformsOf(g).includes(platform)) return false;
-    if (status && g.status !== status) return false;
-    if (score) {
-      const band = g.rating == null ? 'none' : scoreBand(g.rating).replace(/^band-/, '');
-      if (band !== score) return false;
+    if (genres.length && !genres.includes((g.genre || '').trim())) return false;
+    if (seriesSel.length) {
+      const f = (g.franchise || '').trim();
+      if (!seriesSel.some(s => s === SERIES_NONE ? !f : f === s)) return false;
     }
+    if (selPlatforms.length) { const gp = platformsOf(g); if (!selPlatforms.some(pl => gp.includes(pl))) return false; }
+    if (selStatuses.length && !selStatuses.includes(g.status)) return false;
+    if (unrated) { if (g.rating != null) return false; }
+    else if (hasRange) {
+      if (g.rating == null) return false;
+      const r = Number(g.rating);
+      if (!Number.isFinite(r) || r < lo || r > hi) return false;
+    }
+    if (review === 'has' && !g.review_text) return false;
+    else if (review === 'none' && g.review_text) return false;
+    else if (review === 'spoiler' && g.spoiler !== 1) return false;
     if (platinum !== '' && (g.platinum === 1 ? '1' : '0') !== platinum) return false;
     if (q) {
       const hay = normSearch([g.title, g.developer, g.genre, g.franchise, ...platformsOf(g)].join(' '));
@@ -1688,7 +1884,7 @@ function renderHome(games, enrichedReviews, gameById) {
   const rest = ratedAll.filter(g => Number(g.rating) !== 10).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(String(b.title)));
   const rated = tens.concat(rest);
   if (rated.length) {
-    const sec = addBlock('Perfect 10s', 'Open the library', 'library');
+    const sec = addBlock('Perfect 10s', tens.length ? 'See all ' + tens.length + ' rated 10' : 'Open the library', () => gotoLib('score', '10'));
     sec.append(shelfRail('', 'Games rated 10 out of 10', rated.slice(0, 10), g => gameCard(g)));
   }
   // Platinum trophies.
@@ -1904,7 +2100,7 @@ function render() {
   toolbar.hidden = false;
   if (!filtersFilled) { fillFilterOptions(games); filtersFilled = true; }
   if (pendingLibFilter) {
-    for (const [id, v] of Object.entries(pendingLibFilter)) { const s = $(id); if (s && [...s.options].some(o => o.value === v)) s.value = v; }
+    for (const [id, v] of Object.entries(pendingLibFilter)) applyFilterSetting(id, v);
     pendingLibFilter = null;
   }
   const isPlatinumTab = tab === 'platinum';
@@ -1945,14 +2141,25 @@ function setTab(name) {
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
-for (const id of ['query', 'genre', 'series', 'platform', 'status', 'score', 'platinum', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => render());
+for (const id of ['query', 'platinum', 'review', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => render());
+$('scoreMin').addEventListener('input', () => {
+  if (Number($('scoreMin').value) > Number($('scoreMax').value)) $('scoreMax').value = $('scoreMin').value;
+  if ($('scoreUnrated').checked) $('scoreUnrated').checked = false;
+  updateScoreUI(); render();
+});
+$('scoreMax').addEventListener('input', () => {
+  if (Number($('scoreMax').value) < Number($('scoreMin').value)) $('scoreMin').value = $('scoreMax').value;
+  if ($('scoreUnrated').checked) $('scoreUnrated').checked = false;
+  updateScoreUI(); render();
+});
+$('scoreUnrated').addEventListener('change', () => { updateScoreUI(); render(); });
+document.addEventListener('click', () => closeAllMulti());
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeAllMulti(); });
+for (const id of Object.keys(MULTI_DEFS)) initMulti(id);
+updateScoreUI();
 $('viewListBtn').onclick = () => { if (libView !== 'list') { libView = 'list'; render(); } };
 $('viewGridBtn').onclick = () => { if (libView !== 'grid') { libView = 'grid'; render(); } };
-$('clearfilters').onclick = () => {
-  for (const id of ['query', 'genre', 'series', 'platform', 'status', 'score', 'platinum']) $(id).value = '';
-  render();
-  $('query').focus();
-};
+$('clearfilters').onclick = () => { resetFilters(); render(); $('query').focus(); };
 $('seriesToggleAll').onclick = () => {
   const groups = [...$('items').querySelectorAll('.seriesgroup')];
   const anyCollapsed = groups.some(g => g.classList.contains('collapsed'));
@@ -2524,7 +2731,7 @@ async function buildShareCard(g) {
 
   const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
   if (!blob) throw new Error('Canvas export failed.');
-  return { blob, dataUrl: canvas.toDataURL('image/png') };
+  return { blob, dataUrl: canvas.toDataURL('image/png'), width: W, height: H };
 }
 
 function shareButton(g, opener) {
@@ -2543,15 +2750,18 @@ async function openShare(g, opener) {
   const safeId = String(g.id || 'review').replace(/[^a-z0-9_-]+/gi, '');
   shareCardState = { g, opener: opener || null, token, blob: null, dataUrl: '', objectUrl: '', filename: 'game-vault-' + safeId + '.png', native: null };
   $('shareTitle').textContent = 'Share review · ' + g.title;
+  $('shareStage').style.removeProperty('aspect-ratio');
   $('shareStage').replaceChildren(el('div', undefined, 'sharespin'));
   $('shareMsg').textContent = 'Generating your share card…';
   const dl = $('shareDownload'); dl.setAttribute('aria-disabled', 'true'); dl.removeAttribute('href'); dl.download = shareCardState.filename;
   const native = $('shareNative'); native.hidden = true; native.onclick = null;
   if (!dlg.open) dlg.showModal();
   try {
-    const { blob, dataUrl } = await buildShareCard(g);
+    const { blob, dataUrl, width, height } = await buildShareCard(g);
     if (shareCardState.token !== token) return;
     const img = el('img'); img.src = dataUrl; img.alt = 'Share card for ' + g.title;
+    // Match the preview frame to the generated card: 4:5 for review cards, shorter for rating-only cards.
+    $('shareStage').style.aspectRatio = width + ' / ' + height;
     $('shareStage').replaceChildren(img);
     const objUrl = URL.createObjectURL(blob);
     shareCardState.blob = blob; shareCardState.dataUrl = dataUrl; shareCardState.objectUrl = objUrl;
@@ -2573,6 +2783,7 @@ $('shareCloseBtn').onclick = () => $('shareDlg').close();
 $('shareDlg').addEventListener('close', () => {
   if (shareCardState.objectUrl) { try { URL.revokeObjectURL(shareCardState.objectUrl); } catch { /* ignore */ } }
   shareCardState = { g: null, blob: null, dataUrl: '', filename: '', objectUrl: '', native: null, token: {} };
+  $('shareStage').style.removeProperty('aspect-ratio');
   $('shareStage').replaceChildren();
 });
 function openSharedLink() {
