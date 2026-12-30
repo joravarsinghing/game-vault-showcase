@@ -174,8 +174,9 @@
     .toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .toolbar .searchwrap { grid-column: 1 / -1; }
   }
-  .detailmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; color: var(--muted); margin: 0 0 14px; min-height: 0; }
-  .detailmeta .metapill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: #2a2a2a; font-weight: 750; font-size: 12px; color: var(--text); letter-spacing: .01em; }
+  .detailmeta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--muted); margin: 0 0 14px; min-height: 0; }
+  .detailmeta .metachips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
+  .detailmeta .metapill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border); background: #2a2a2a; font-weight: 750; font-size: 12px; color: var(--text); letter-spacing: .01em; white-space: nowrap; }
   .detailmeta .metapill.beat, .detailmeta .metapill.played { color: #b9e3a8; border-color: #3d5a34; background: #9fd68f12; }
   .detailmeta .metapill.quit { color: #f1a391; border-color: #e50914; background: #e5091410; }
   .detailmeta .metapill.playing { color: #a9cbf2; border-color: #33527a; background: #9fc3f010; }
@@ -663,7 +664,7 @@
         <option value="">Any score</option><option value="high">8–10</option><option value="mid">5–7</option><option value="low">1–4</option><option value="none">Unrated</option>
       </select></label>
       <label class="fld" id="fldPlatinum"><span>Platinum</span><select id="platinum" aria-label="Platinum">
-        <option value="">All games</option><option value="1">Platinum earned</option><option value="0">No platinum</option>
+        <option value="">All games</option><option value="1">Platinum</option><option value="0">No platinum</option>
       </select></label>
       <label class="fld"><span>Sort</span><select id="sort" aria-label="Sort">
         <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
@@ -735,8 +736,8 @@ function platImg(cls) {
 function titleWithPlat(text, platinum) {
   const n = document.createDocumentFragment(); n.append(document.createTextNode(text));
   if (platinum) {
-    const w = el('span', undefined, 'name-plat'); w.title = 'Platinum earned';
-    w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'Platinum earned');
+    const w = el('span', undefined, 'name-plat'); w.title = 'Platinum';
+    w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'Platinum');
     w.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-badge-check"></use></svg>';
     n.append(w);
   }
@@ -886,7 +887,7 @@ function cover(g, extra) {
   }
   if (g.platinum === 1) {
     const b = el('span', undefined, 'platbadge');
-    b.title = 'Platinum trophy earned';
+    b.title = 'Platinum';
     const im = el('img'); im.src = PLAT_PNG; im.alt = ''; im.onerror = () => { im.remove(); b.classList.add('fallback'); b.textContent = 'Platinum'; };
     b.append(im);
     a.append(b);
@@ -918,17 +919,10 @@ function detail(g, opener) {
   $('detailTitle').replaceChildren(titleWithPlat(g.title, platinum));
   // Poster + trophy overlay (same cover art as the card).
   $('detailPoster').replaceChildren(cover({ ...g, rating: null }, 'detailcover'));
-  // Status pill, genre, developer, release year, review date, platinum pill.
+  // One chips line: status, platform(s), platinum; genre / series / developer / year / review date below.
   const meta = $('detailMeta'); meta.replaceChildren();
-  if (g.status) meta.append(el('span', g.status, 'metapill ' + String(g.status).toLowerCase()));
-  if (platinum) {
-    const pp = el('span', undefined, 'metapill platinum');
-    const pi = el('img'); pi.src = PLAT_PNG; pi.alt = ''; pi.onerror = () => pi.remove();
-    pp.append(pi, document.createTextNode('Platinum earned'));
-    meta.append(pp);
-  }
-  const metaParts = [g.genre, g.franchise ? 'Series: ' + g.franchise : null, g.developer, g.release_year, g.review_date ? 'Reviewed ' + g.review_date : null].filter(Boolean);
-  if (metaParts.length) meta.append(el('span', metaParts.join(' · '), 'metatext'));
+  const chips = el('div', undefined, 'metachips');
+  if (g.status) chips.append(el('span', g.status, 'metapill ' + String(g.status).toLowerCase()));
   const plats = platformsOf(g);
   const pw = el('span', undefined, 'platwrap');
   if (plats.length) {
@@ -938,7 +932,16 @@ function detail(g, opener) {
   } else {
     pw.append(el('span', 'Platform not recorded', 'platlabel'));
   }
-  meta.append(pw);
+  chips.append(pw);
+  if (platinum) {
+    const pp = el('span', undefined, 'metapill platinum');
+    const pi = el('img'); pi.src = PLAT_PNG; pi.alt = ''; pi.onerror = () => pi.remove();
+    pp.append(pi, document.createTextNode('Platinum'));
+    chips.append(pp);
+  }
+  meta.append(chips);
+  const metaParts = [g.genre, g.franchise ? 'Series: ' + g.franchise : null, g.developer, g.release_year, g.review_date ? 'Reviewed ' + g.review_date : null].filter(Boolean);
+  if (metaParts.length) meta.append(el('div', metaParts.join(' \u00b7 '), 'metatext'));
   // Stars + numeric rating + critic score.
   const ratingBox = $('detailRating'); ratingBox.replaceChildren();
   ratingBox.className = 'detailrating' + (g.rating != null ? ' ' + scoreBand(g.rating) : '');
