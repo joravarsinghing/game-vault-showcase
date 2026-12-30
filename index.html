@@ -1676,11 +1676,20 @@ function renderHome(games, enrichedReviews, gameById) {
     const sec = addBlock('Must play', 'See all ' + mp.length + ' ranked', 'mustplay');
     sec.append(shelfRail('top10rail', 'Must-play ranking', mp, m => mustRankCard(m, gameById)));
   }
-  // Top 10 rated: big outlined rank numerals beside each poster.
-  const rated = games.filter(g => g.rating != null).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(b.title));
+  // Perfect 10s: games whose rating is 10/10, shuffled fresh on every visit so the
+  // ten shown (and their order) vary. If fewer than ten 10s exist, the rest of the
+  // rail falls back to the next highest ratings (newest review first, then title).
+  const ratedAll = games.filter(g => g.rating != null);
+  const tens = ratedAll.filter(g => Number(g.rating) === 10);
+  for (let i = tens.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = tens[i]; tens[i] = tens[j]; tens[j] = tmp;
+  }
+  const rest = ratedAll.filter(g => Number(g.rating) !== 10).sort((a, b) => (b.rating - a.rating) || String(b.review_date || '').localeCompare(String(a.review_date || '')) || a.title.localeCompare(String(b.title)));
+  const rated = tens.concat(rest);
   if (rated.length) {
-    const sec = addBlock('Top 10 rated', 'Open the library', 'library');
-    sec.append(shelfRail('', 'Top 10 rated games', rated.slice(0, 10), g => gameCard(g)));
+    const sec = addBlock('Perfect 10s', 'Open the library', 'library');
+    sec.append(shelfRail('', 'Games rated 10 out of 10', rated.slice(0, 10), g => gameCard(g)));
   }
   // Platinum trophies.
   const plats = games.filter(g => g.platinum === 1).sort((a, b) => a.title.localeCompare(b.title));
