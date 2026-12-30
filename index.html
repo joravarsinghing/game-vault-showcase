@@ -72,10 +72,11 @@
   .toolbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 14px; align-items: end; margin: 20px 0 24px;
     background: linear-gradient(180deg, #1e1e1e, #181818); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
     box-shadow: 0 12px 32px -18px #000c, inset 0 1px 0 #ffffff08; }
-  .toolbar .libsegwrap { grid-column: span 2; }
-  .toolbar .libseg { display: flex; gap: 3px; height: 44px; padding: 3px; background: #101010; border: 1px solid var(--border); border-radius: 10px; }
-  .toolbar .libseg button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 7px;
+  .toolbar .libsegwrap { grid-column: auto; align-self: end; justify-self: start; }
+  .toolbar .libseg { display: inline-flex; gap: 2px; height: 44px; padding: 3px; background: #101010; border: 1px solid var(--border); border-radius: 10px; }
+  .toolbar .libseg button { flex: none; width: 42px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 7px;
     background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+  .toolbar .libseg button .ic { width: 18px; height: 18px; margin: 0; }
   .toolbar .libseg button:hover { color: var(--text); }
   .toolbar .libseg button[aria-pressed="true"] { background: #e5091426; color: var(--accent); }
   .toolbar .clearfilters { color: #e50914; border-color: #e50914; }
@@ -594,7 +595,7 @@
   .reviewbar { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; flex-wrap: wrap; }
   .reviewbar .reviewlabel { margin: 0; }
   .reviewbar .sharebtn { margin-left: auto; }
-  #shareDlg { width: min(560px, 94vw); padding: 0; overflow-x: hidden; overflow-y: auto; background: #181818; }
+  #shareDlg { width: min(680px, 94vw); padding: 0; overflow-x: hidden; overflow-y: auto; background: #181818; }
   .sharehead { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #2a2a2a; }
   .sharehead h2 { font-size: 17px; margin: 0; letter-spacing: -.02em; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sharehead .dialogclose { position: static; top: auto; right: auto; flex: none; width: 38px; height: 38px; min-height: 38px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; background: #2a2a2a; color: #fff; }
@@ -602,7 +603,7 @@
   .sharehead .dialogclose .closetext { display: none; }
   .sharehead .dialogclose .ic { width: 18px; height: 18px; stroke-width: 2.2; margin: 0; }
   .sharebody { padding: 16px 18px 4px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .sharestage { width: 100%; max-width: 352px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #101010; border: 1px solid #2a2a2a; display: grid; place-items: center; }
+  .sharestage { width: 100%; max-width: 520px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #101010; border: 1px solid #2a2a2a; display: grid; place-items: center; }
   .sharestage img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .sharemsg { margin: 0; color: #a8a8a8; font-size: 13px; text-align: center; min-height: 18px; line-height: 1.45; }
   .sharespin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #333; border-top-color: #e50914; animation: share-spin .8s linear infinite; }
@@ -614,7 +615,7 @@
   .shareacts button:hover { background: #303030; border-color: #444; }
   .shareacts .btnlink[hidden], .shareacts button[hidden] { display: none; }
   .shareacts .btnlink[aria-disabled="true"] { opacity: .45; pointer-events: none; }
-  @media (max-width: 680px) { .sharestage { max-width: min(300px, 76vw); } .reviewopen { padding: 16px 52px 16px 16px; } }
+  @media (max-width: 680px) { .sharestage { max-width: 100%; } .reviewopen { padding: 16px 52px 16px 16px; } }
   @media (prefers-reduced-motion: reduce) { .sharespin { animation: none; } }
 </style>
 </head>
@@ -670,7 +671,7 @@
         <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
       </select></label>
       <button id="clearfilters" class="clearfilters" type="button" hidden>Clear filters</button>
-      <label class="fld libsegwrap" id="fldView"><span>View</span><span class="libseg" role="group" aria-label="Library view"><button id="viewListBtn" type="button" aria-pressed="true" title="List view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-list"></use></svg><span>List</span></button><button id="viewGridBtn" type="button" aria-pressed="false" title="Grid view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-grid"></use></svg><span>Grid</span></button></span></label>
+      <span class="fld libsegwrap" id="fldView"><span class="libseg" role="group" aria-label="Library view"><button id="viewListBtn" type="button" aria-pressed="true" title="List view" aria-label="List view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-list"></use></svg></button><button id="viewGridBtn" type="button" aria-pressed="false" title="Grid view" aria-label="Grid view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-grid"></use></svg></button></span></span>
     </div>
     <div id="seriesbar" class="seriesbar" hidden>
       <span id="seriesSummary"></span>
@@ -2250,6 +2251,31 @@ function shareStatusColors(status) {
   if (s === 'playing') return { bg: 'rgba(159,195,240,.09)', border: '#33527a', text: '#a9cbf2' };
   return { bg: 'rgba(255,255,255,.06)', border: '#444', text: '#d2d2d2' };
 }
+function sharePlatTint(key) {
+  if (key === 'pc') return '#b5d2f3';
+  if (String(key).indexOf('ps') === 0) return '#a6c7ff';
+  if (String(key).indexOf('xbox') === 0) return '#a6dfac';
+  if (key === 'quest') return '#c7b6ff';
+  if (key === 'android') return '#b4e2a6';
+  if (key === 'ios') return '#eceef2';
+  return '#cfe3f5';
+}
+function sharePlatformSpec(name) {
+  const def = PLATFORM_ICONS[name] || { key: 'other', logo: 'ic-gamepad' };
+  const sym = document.getElementById(def.logo);
+  const tint = sharePlatTint(def.key);
+  let imgSrc = '', aspect = 1;
+  if (sym) {
+    const vb = def.viewBox || sym.getAttribute('viewBox') || '0 0 24 24';
+    const parts = vb.split(/\s+/).map(Number);
+    const vw = parts[2] || 24, vh = parts[3] || 24;
+    aspect = vw / vh;
+    const inner = sym.innerHTML.replace(/currentColor/g, tint);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + vw + '" height="' + vh + '" fill="none">' + inner + '</svg>';
+    imgSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  return { name, key: def.key, wide: !!def.wide, suffix: def.suffix || '', tint, imgSrc, aspect };
+}
 async function buildShareCard(g) {
   const W = SHARE_W, H = SHARE_H;
   const serif = 'Inter, "Segoe UI", system-ui, Arial, sans-serif';
@@ -2264,6 +2290,10 @@ async function buildShareCard(g) {
   } catch { /* system font fallback */ }
   const coverSrc = typeof g.cover_url === 'string' && /^(?:\/artwork\/|artwork\/)/.test(g.cover_url) ? g.cover_url : null;
   const coverIm = await loadShareImage(coverSrc);
+  const platList = platformsOf(g).slice(0, 4);
+  const platSpecs = platList.map(pl => sharePlatformSpec(pl));
+  const platImgs = await Promise.all(platSpecs.map(sp => sp.imgSrc ? loadShareImage(sp.imgSrc) : Promise.resolve(null)));
+  const platIm = g.platinum === 1 ? await loadShareImage(PLAT_PNG) : null;
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
 
@@ -2316,74 +2346,102 @@ async function buildShareCard(g) {
   }
   ctx.restore();
   rrPath(ctx, PX, PY, PW, PH, 20); ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; ctx.stroke();
-  if (g.platinum === 1) {
-    ctx.font = '800 18px ' + serif; ctx.textBaseline = 'middle';
-    const label = 'PLATINUM'; const w = ctx.measureText(label).width + 24;
-    rrPath(ctx, PX + 14, PY + 14, w, 32, 16); ctx.fillStyle = 'rgba(12,18,26,.86)'; ctx.fill();
-    ctx.strokeStyle = '#35577a'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#c9ecff'; ctx.fillText(label, PX + 26, PY + 31);
-  }
-
-  // Right column: status, title, stars, platforms, genre/developer
+  // Right column: one chips line (status, console icons, platinum trophy), then date, title, stars, meta.
   const RX = PX + PW + 40, RW = W - RX - 64;
-  let y = 176;
-  let curX = RX;
+  let y = 170;
+  const chipH = 40;
+  ctx.textAlign = 'left';
+  ctx.font = '700 22px ' + serif;
+  const statusW = g.status ? ctx.measureText(String(g.status)).width + 28 : 0;
+  ctx.font = '800 20px ' + serif;
+  const platLabel = 'Platinum';
+  const platChipW = g.platinum === 1 ? (12 + 24 + 6 + ctx.measureText(platLabel).width + 14) : 0;
+  const platChipWidths = platSpecs.map(sp => {
+    const iconW = sp.wide ? 46 : 26;
+    ctx.font = '800 20px ' + serif;
+    const sfxW = sp.suffix ? ctx.measureText(sp.suffix).width + 4 : 0;
+    return 14 + iconW + sfxW + 14;
+  });
+  const drawChipBox = (x, w) => {
+    rrPath(ctx, x, y, w, chipH, 8); ctx.fillStyle = 'rgba(159,195,240,.08)'; ctx.fill();
+    ctx.strokeStyle = '#3a4f66'; ctx.lineWidth = 1.5; ctx.stroke();
+  };
+  let cx = RX;
   if (g.status) {
-    const st = String(g.status); const cols = shareStatusColors(st);
-    ctx.font = '700 22px ' + serif; ctx.textBaseline = 'middle';
-    const pw = ctx.measureText(st).width + 26, phh = 38;
-    rrPath(ctx, curX, y, pw, phh, 19); ctx.fillStyle = cols.bg; ctx.fill();
+    const st = String(g.status), cols = shareStatusColors(st);
+    rrPath(ctx, cx, y, statusW, chipH, 8); ctx.fillStyle = cols.bg; ctx.fill();
     ctx.strokeStyle = cols.border; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = cols.text; ctx.fillText(st, curX + 13, y + phh / 2 + 1);
-    curX += pw + 12;
+    ctx.font = '700 22px ' + serif; ctx.fillStyle = cols.text; ctx.textBaseline = 'middle';
+    ctx.fillText(st, cx + 14, y + chipH / 2 + 1);
+    cx += statusW + 8;
   }
+  // Reserve the platinum chip at the right end so all chips stay on a single line.
+  const platChipX = RX + RW - platChipW;
+  const rowLimit = platChipW ? platChipX - 8 : RX + RW;
+  platSpecs.forEach((sp, idx) => {
+    const cw = platChipWidths[idx];
+    if (cx + cw > rowLimit) return;
+    drawChipBox(cx, cw);
+    const iconW = sp.wide ? 46 : 26, img = platImgs[idx];
+    if (img) {
+      const dw = iconW, dh = Math.min(30, iconW / (sp.aspect || 1));
+      ctx.drawImage(img, cx + 14 + (iconW - dw) / 2, y + (chipH - dh) / 2, dw, dh);
+    } else {
+      ctx.font = '700 19px ' + serif; ctx.fillStyle = sp.tint; ctx.textBaseline = 'middle';
+      ctx.fillText(platList[idx], cx + 14, y + chipH / 2 + 1);
+    }
+    if (sp.suffix) {
+      ctx.font = '800 20px ' + serif; ctx.fillStyle = sp.tint; ctx.textBaseline = 'middle';
+      ctx.fillText(sp.suffix, cx + 14 + iconW + 3, y + chipH / 2 + 1);
+    }
+    cx += cw + 8;
+  });
+  if (g.platinum === 1) {
+    drawChipBox(platChipX, platChipW);
+    if (platIm) {
+      const th = 28;
+      const ratio = platIm.naturalWidth && platIm.naturalHeight ? platIm.naturalWidth / platIm.naturalHeight : 0.8;
+      const tw = Math.min(26, th * ratio);
+      ctx.drawImage(platIm, platChipX + 12, y + (chipH - th) / 2, tw, th);
+    }
+    ctx.font = '800 20px ' + serif; ctx.fillStyle = '#c9ecff'; ctx.textBaseline = 'middle';
+    ctx.fillText(platLabel, platChipX + 12 + 24 + 6, y + chipH / 2 + 1);
+  }
+  y += chipH + 14;
   if (g.review_date) {
-    ctx.font = '500 21px ' + serif; ctx.textBaseline = 'middle'; ctx.fillStyle = '#9a9a9a';
-    ctx.fillText('Reviewed ' + g.review_date, curX, y + 20);
+    ctx.font = '500 21px ' + serif; ctx.fillStyle = '#9a9a9a'; ctx.textBaseline = 'top';
+    ctx.fillText('Reviewed ' + g.review_date, RX, y);
+    y += 30;
   }
-  y += 38 + 24;
-  let titleSize = 58, titleLines = [];
-  for (; titleSize >= 36; titleSize -= 3) {
+  y += 8;
+  let titleSize = 56, titleLines = [];
+  for (; titleSize >= 34; titleSize -= 3) {
     ctx.font = '900 ' + titleSize + 'px ' + serif;
     titleLines = wrapCanvasText(ctx, g.title, RW, 3);
-    if (titleLines.length && !titleLines[titleLines.length - 1].endsWith('…')) break;
+    if (titleLines.length && !titleLines[titleLines.length - 1].endsWith('\u2026')) break;
   }
   ctx.textBaseline = 'top'; ctx.fillStyle = '#f5f5f5';
   const titleLH = titleSize * 1.08;
   titleLines.forEach((ln, i) => ctx.fillText(ln, RX, y + i * titleLH));
-  y += titleLines.length * titleLH + 18;
+  y += titleLines.length * titleLH + 16;
 
   const rating = g.rating != null && Number.isFinite(Number(g.rating)) ? Number(g.rating) : null;
   if (rating != null) {
     const band = rating < 5 ? '#f29b8e' : rating < 8 ? '#f0c45c' : '#93d68f';
-    const starSize = 46, gap = 6, frac = Math.max(0, Math.min(5, rating / 2));
+    const starSize = 44, gap = 6, frac = Math.max(0, Math.min(5, rating / 2));
     for (let i = 0; i < 5; i++) drawShareStar(ctx, RX + i * (starSize + gap), y, starSize, Math.max(0, Math.min(1, frac - i)), band);
-    ctx.font = '800 46px ' + serif; ctx.fillStyle = band; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(rating + '/10', RX + 5 * (starSize + gap) + 16, y + 41);
+    ctx.font = '800 44px ' + serif; ctx.fillStyle = band; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(rating + '/10', RX + 5 * (starSize + gap) + 16, y + 39);
     ctx.textBaseline = 'top';
-    y += starSize + 10;
+    y += starSize + 8;
     ctx.font = '600 20px ' + serif; ctx.fillStyle = '#9a9a9a';
     ctx.fillText((Math.round(frac * 2) / 2) + ' out of 5 stars', RX, y);
-    y += 20 + 22;
+    y += 20 + 18;
   } else {
     ctx.font = '700 26px ' + serif; ctx.fillStyle = '#9a9a9a'; ctx.textBaseline = 'top';
-    ctx.fillText('Unrated', RX, y); y += 26 + 22;
+    ctx.fillText('Unrated', RX, y); y += 26 + 18;
   }
-  const plats = platformsOf(g).slice(0, 4);
-  if (plats.length) {
-    let px = RX;
-    ctx.font = '700 21px ' + serif; ctx.textBaseline = 'middle';
-    for (const pl of plats) {
-      const tw = ctx.measureText(pl).width + 24;
-      if (px + tw > W - 64) break;
-      rrPath(ctx, px, y, tw, 34, 8); ctx.fillStyle = 'rgba(159,195,240,.08)'; ctx.fill();
-      ctx.strokeStyle = '#3a4f66'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = '#cfe3f5'; ctx.fillText(pl, px + 12, y + 18);
-      px += tw + 8;
-    }
-    y += 34 + 18;
-  }
-  const sub = [g.genre, g.developer].filter(Boolean).join(' · ');
+  const sub = [g.genre, g.developer].filter(Boolean).join(' \u00b7 ');
   if (sub) {
     ctx.font = '500 22px ' + serif; ctx.fillStyle = '#9a9a9a'; ctx.textBaseline = 'top';
     wrapCanvasText(ctx, sub, RW, 2).forEach((ln, i) => ctx.fillText(ln, RX, y + i * 30));
