@@ -31,7 +31,7 @@
   .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #ffffff; padding: 10px 16px; z-index: 10; }
   .skip:focus { left: 8px; top: 8px; }
   /* Iconoir icons (MIT) + platinum trophy image, with text fallback on load error */
-  .ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -0.2em; pointer-events: none; }
+  .ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -0.2em; pointer-events: none; fill: none; }
   .ic.sm { width: 15px; height: 15px; }
   .plat-ico { width: 18px; height: 22px; object-fit: contain; flex: none; vertical-align: -0.28em; filter: drop-shadow(0 1px 2px #0009); margin-left: 5px; }
   .plat-ico.lg { width: 22px; height: 27px; vertical-align: -0.32em; }
@@ -48,7 +48,7 @@
   .reviewcard strong .plat-ico { margin-left: 5px; }
   header { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #141414f2; z-index: 3; }
   nav { max-width: 1320px; margin: auto; display: flex; align-items: center; gap: 22px; padding: 14px 24px; flex-wrap: wrap; }
-  .brand { font-weight: 900; font-size: 20px; letter-spacing: -1px; margin-right: auto; }
+  .brand { display: inline-flex; align-items: center; font-weight: 900; font-size: 20px; letter-spacing: -1px; margin-right: auto; color: var(--text); text-decoration: none; }
   .brand span { color: var(--accent); }
   nav button { border: 0; background: none; color: var(--muted); padding: 8px 4px; }
   nav button[aria-current="true"] { color: var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0; }
@@ -660,6 +660,86 @@
   .shareacts .btnlink[aria-disabled="true"] { opacity: .45; pointer-events: none; }
   @media (max-width: 680px) { .sharestage { max-width: 100%; } .reviewopen { padding: 16px 52px 16px 16px; } }
   @media (prefers-reduced-motion: reduce) { .sharespin { animation: none; } }
+  /* ---------- late overrides (2026-12-31): collapsible filters, square toggles, mobile nav, footer ---------- */
+  .toolbar { display: block; }
+  .toolbar .libseg { height: 44px; }
+  .toolbar .libseg button { min-height: 0; }
+  .toolbarTop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .toolbarTop .searchwrap { flex: 1 1 280px; min-width: 200px; }
+  .toolbarTop .searchwrap input { width: 100%; height: 44px; }
+  .toolbarTop .libsegwrap { margin-left: auto; }
+  .toolbarTop .clearfilters { height: 44px; min-height: 44px; margin: 0; padding: 0 14px; border-radius: 6px; white-space: nowrap; }
+  .filtertoggle { display: inline-flex; align-items: center; gap: 7px; height: 44px; min-height: 44px; padding: 0 13px; background: #242424; border: 1px solid #333; border-radius: 6px; color: #e6e6e6; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .filtertoggle:hover { border-color: var(--accent); color: #fff; }
+  .filtertoggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+  .filtertoggle .ic { width: 17px; height: 17px; margin: 0; }
+  .filtertoggle.hasfilters { border-color: #5a3033; }
+  .filtercount { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
+  .filtercount[hidden] { display: none; }
+  .filterfields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 14px; align-items: end; margin-top: 12px; padding-top: 12px; border-top: 1px solid #2c2c2c; }
+  .filterfields[hidden] { display: none; }
+  @media (max-width: 1020px) { .filterfields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 680px) {
+    .filterfields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .toolbarTop .searchwrap { flex: 1 1 100%; }
+    .toolbarTop .libsegwrap { margin-left: 0; }
+  }
+  /* share dialog: icon-only native share button */
+  .shareacts #shareNative { width: 42px; padding: 0; }
+  .shareacts #shareNative .ic { width: 18px; height: 18px; margin: 0; }
+  /* hover peek: platform icon chips + gentle-fillet tags */
+  .cardpeek .pktags span { border-radius: 4px; }
+  .cardpeek .pkplats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .cardpeek .pkplats .platicon { background: #2a2a2a; border-color: #343a41; height: 22px; }
+  /* play status card: stacked bar + legend grid (replaces donut) */
+  .statusviz2 { display: flex; flex-direction: column; justify-content: center; gap: 15px; flex: 1; margin-top: 2px; }
+  .statusstack { display: flex; gap: 3px; height: 18px; width: 100%; }
+  .statusstack i { display: block; min-width: 5px; border-radius: 3px; }
+  .statuslegend2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+  .statuslegend2 .srow2 { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto auto; align-items: center; gap: 7px; font-size: 12.5px; color: #e3e3e3; min-width: 0; }
+  .statuslegend2 .srow2 i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .statuslegend2 .srow2 .sname2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .statuslegend2 .srow2 b { color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; text-align: right; }
+  .statuslegend2 .srow2 em { font-style: normal; color: #9a9a9a; font-size: 11px; font-variant-numeric: tabular-nums; width: 34px; text-align: right; }
+  .statuslegend2 .srow2.zero { opacity: .5; }
+  .statusnote { margin: 0; color: #8f8f8f; font-size: 11.5px; }
+  @media (max-width: 380px) { .statuslegend2 { grid-template-columns: 1fr; } }
+  /* footer redesign */
+  footer { margin-top: 56px; padding: 28px 24px 22px; border-top: 1px solid #222; color: #8a8a8a; font-size: 12.5px; text-align: left; }
+  .footgrid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr); gap: 22px 40px; align-items: start; }
+  .footbrand .footlogo { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; font-size: 17px; letter-spacing: -.03em; color: #f5f5f5; }
+  .footbrand .footlogo .ic { color: var(--accent); width: 19px; height: 19px; margin: 0; }
+  .footbrand .footlogo span { color: var(--accent); }
+  .footbrand p { margin: 8px 0 12px; line-height: 1.55; max-width: 44ch; color: #9b9b9b; }
+  footer .footlink { display: inline-flex; align-items: center; gap: 5px; color: #e6e6e6; text-decoration: none; border: 1px solid #333; border-radius: 6px; padding: 6px 11px; min-height: 34px; font-weight: 600; background: #1c1c1c; }
+  footer .footlink:hover, footer .footlink:focus-visible { border-color: var(--accent); color: #fff; }
+  .footnav { display: flex; flex-direction: column; gap: 1px; align-items: flex-start; }
+  .footnav button { background: none; border: 0; color: #b3b3b3; padding: 4px 2px; min-height: 28px; font-weight: 500; cursor: pointer; }
+  .footnav button:hover { color: var(--accent); }
+  .footcredits { min-width: 0; }
+  .footcredits summary { cursor: pointer; color: #cfcfcf; font-weight: 600; min-height: 30px; display: flex; align-items: center; gap: 6px; list-style: none; }
+  .footcredits summary::-webkit-details-marker { display: none; }
+  .footcredits summary::before { content: "+"; font-family: var(--mono); color: var(--accent); width: 10px; }
+  .footcredits[open] summary::before { content: "\2013"; }
+  .footcredits-body { margin-top: 8px; display: grid; gap: 9px; line-height: 1.6; color: #9a9a9a; font-size: 12px; }
+  .footcredits-body p { margin: 0; }
+  .footcredits-body strong { display: block; color: #d2d2d2; font-weight: 700; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 2px; }
+  .footcredits-body a { color: #bdbdbd; }
+  .footbottom { max-width: 1400px; margin: 22px auto 0; padding-top: 14px; border-top: 1px solid #1f1f1f; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: #6f6f6f; font-size: 11.5px; }
+  @media (max-width: 760px) {
+    footer { padding: 22px 16px 18px; }
+    .footgrid { grid-template-columns: 1fr; gap: 16px; }
+    .footnav { flex-direction: row; flex-wrap: wrap; gap: 2px 14px; }
+    .footbottom { flex-direction: column; gap: 4px; }
+  }
+  /* mobile header: one row, horizontally scrollable nav beside the logo */
+  @media (max-width: 680px) {
+    header nav { flex-wrap: nowrap; gap: 12px; padding: 8px 14px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    header nav::-webkit-scrollbar { display: none; }
+    header nav .brand { width: auto; margin: 0 2px 0 0; flex: none; font-size: 18px; }
+    header nav button { flex: none; white-space: nowrap; padding: 8px 4px; }
+    header nav .navlink.portfoliologo { flex: none; }
+  }
 </style>
 </head>
 <body>
@@ -681,7 +761,7 @@
 <a class="skip" href="#collection">Skip to collection</a>
 <header>
   <nav aria-label="Main">
-    <div class="brand"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>JVY GAME<span>VAULT</span></div>
+    <a class="brand" id="brandHome" href="./" aria-label="Jvy GameVault — Home"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>JVY GAME<span>VAULT</span></a>
     <button data-tab="home" aria-current="true"><svg class="ic" aria-hidden="true"><use href="#ic-view-grid"></use></svg>Home</button>
     <button data-tab="library"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>Library</button>
     <button data-tab="mustplay"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>Must-play</button>
@@ -697,33 +777,38 @@
   <section id="collection">
     <div class="sectionhead"><h2 id="heading">Library</h2><small id="count" role="status" aria-live="polite"></small></div>
     <div class="toolbar" id="libraryToolbar">
-      <label class="searchwrap"><svg class="ic sm" aria-hidden="true"><use href="#ic-search"></use></svg><input id="query" type="search" placeholder="Search titles, developers, genres, series…" aria-label="Search games"></label>
-      <div class="fld msel" id="ms_genre"></div>
-      <div class="fld msel" id="ms_series"></div>
-      <div class="fld msel" id="ms_platform"></div>
-      <div class="fld msel" id="ms_status"></div>
-      <div class="fld scorefld">
-        <span>Score <b class="scoreval" id="scoreVal">Any</b></span>
-        <div class="scorebox">
-          <div class="rangeslider" id="scoreRange" role="group" aria-label="Score range: Any">
-            <div class="rstrack"><div class="rsfill" id="scoreFill"></div></div>
-            <input type="range" id="scoreMin" min="0" max="10" step="0.5" value="0" aria-label="Minimum score">
-            <input type="range" id="scoreMax" min="0" max="10" step="0.5" value="10" aria-label="Maximum score">
-          </div>
-          <label class="scoreunrated" title="Show only unrated games"><input type="checkbox" id="scoreUnrated"> Unrated</label>
-        </div>
+      <div class="toolbarTop">
+        <label class="searchwrap"><svg class="ic sm" aria-hidden="true"><use href="#ic-search"></use></svg><input id="query" type="search" placeholder="Search titles, developers, genres, series…" aria-label="Search games"></label>
+        <button class="filtertoggle" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filterFields"><svg class="ic sm" aria-hidden="true"><use href="#ic-filter-list"></use></svg><span>Filters</span><span class="filtercount" id="filtersCount" hidden>0</span></button>
+        <button id="clearfilters" class="clearfilters" type="button" hidden>Clear</button>
+        <span class="fld libsegwrap" id="fldView"><span class="libseg" role="group" aria-label="Library view"><button id="viewListBtn" type="button" aria-pressed="true" title="List view" aria-label="List view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-list"></use></svg></button><button id="viewGridBtn" type="button" aria-pressed="false" title="Grid view" aria-label="Grid view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-grid"></use></svg></button></span></span>
       </div>
-      <label class="fld" id="fldPlatinum"><span>Platinum</span><select id="platinum" aria-label="Platinum">
-        <option value="">All games</option><option value="1">Platinum</option><option value="0">No platinum</option>
-      </select></label>
-      <label class="fld"><span>Review</span><select id="review" aria-label="Review">
-        <option value="">Any review</option><option value="has">Has review</option><option value="none">No review</option><option value="spoiler">Spoiler-marked</option>
-      </select></label>
-      <label class="fld"><span>Sort</span><select id="sort" aria-label="Sort">
-        <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
-      </select></label>
-      <span class="fld libsegwrap" id="fldView"><span class="libseg" role="group" aria-label="Library view"><button id="viewListBtn" type="button" aria-pressed="true" title="List view" aria-label="List view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-list"></use></svg></button><button id="viewGridBtn" type="button" aria-pressed="false" title="Grid view" aria-label="Grid view"><svg class="ic sm" aria-hidden="true"><use href="#ic-view-grid"></use></svg></button></span></span>
-      <button id="clearfilters" class="clearfilters" type="button" hidden>Clear filters</button>
+      <div class="filterfields" id="filterFields" hidden>
+        <div class="fld msel" id="ms_genre"></div>
+        <div class="fld msel" id="ms_series"></div>
+        <div class="fld msel" id="ms_platform"></div>
+        <div class="fld msel" id="ms_status"></div>
+        <div class="fld scorefld">
+          <span>Score <b class="scoreval" id="scoreVal">Any</b></span>
+          <div class="scorebox">
+            <div class="rangeslider" id="scoreRange" role="group" aria-label="Score range: Any">
+              <div class="rstrack"><div class="rsfill" id="scoreFill"></div></div>
+              <input type="range" id="scoreMin" min="0" max="10" step="0.5" value="0" aria-label="Minimum score">
+              <input type="range" id="scoreMax" min="0" max="10" step="0.5" value="10" aria-label="Maximum score">
+            </div>
+            <label class="scoreunrated" title="Show only unrated games"><input type="checkbox" id="scoreUnrated"> Unrated</label>
+          </div>
+        </div>
+        <label class="fld" id="fldPlatinum"><span>Platinum</span><select id="platinum" aria-label="Platinum">
+          <option value="">All games</option><option value="1">Platinum</option><option value="0">No platinum</option>
+        </select></label>
+        <label class="fld"><span>Review</span><select id="review" aria-label="Review">
+          <option value="">Any review</option><option value="has">Has review</option><option value="none">No review</option><option value="spoiler">Spoiler-marked</option>
+        </select></label>
+        <label class="fld"><span>Sort</span><select id="sort" aria-label="Sort">
+          <option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="recent">Most recent review</option><option value="series">Series order</option>
+        </select></label>
+      </div>
     </div>
     <div id="seriesbar" class="seriesbar" hidden>
       <span id="seriesSummary"></span>
@@ -759,14 +844,38 @@
   </div>
   <div class="sharebody">
     <div id="shareStage" class="sharestage"><div class="sharespin" aria-hidden="true"></div></div>
-    <p id="shareMsg" class="sharemsg" role="status" aria-live="polite">Generating your share card?</p>
+    <p id="shareMsg" class="sharemsg" role="status" aria-live="polite">Generating your share card…</p>
   </div>
   <div class="shareacts">
     <a id="shareDownload" class="btnlink" aria-disabled="true" download="game-vault-review.png">Download image</a>
-    <button id="shareNative" type="button" hidden>Share?</button>
+    <button id="shareNative" type="button" hidden aria-label="Share" title="Share"><svg class="ic" aria-hidden="true"><use href="#ic-share"></use></svg></button>
   </div>
 </dialog>
-<footer>Jvy GameVault · A personal gaming archive by <strong>JV</strong> <span id="attribution"></span> · <a href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio ↗</a> · Icons by <a href="https://iconoir.com" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" rel="noopener noreferrer">Simple Icons</a> (CC0) · PS2 glyph via <a href="https://www.svgrepo.com/svg/306573/playstation2" target="_blank" rel="noopener noreferrer">SVG Repo</a> (Logo license) · PS3 glyph by <a href="https://www.svgrepo.com/svg/443333/brand-playstation3" target="_blank" rel="noopener noreferrer">Diemen Design / SVG Repo</a> (MIT) · PS4 glyph via <a href="https://thesvg.org/icon/playstation-4" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0) · PSP glyph via <a href="https://thesvg.org/icon/playstation-portable" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0)</footer>
+<footer>
+  <div class="footgrid">
+    <div class="footbrand">
+      <span class="footlogo"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>JVY GAME<span>VAULT</span></span>
+      <p>A personal gaming archive by <strong>JV</strong> — the games I own, the ones I've finished, and the ones I'd recommend.</p>
+      <a class="footlink" href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="footnav" aria-label="Footer">
+      <button type="button" data-tab="home">Home</button>
+      <button type="button" data-tab="library">Library</button>
+      <button type="button" data-tab="mustplay">Must-play</button>
+      <button type="button" data-tab="platinum">Platinum</button>
+      <button type="button" data-tab="reviews">Reviews</button>
+    </nav>
+    <details class="footcredits">
+      <summary>Credits &amp; sources</summary>
+      <div class="footcredits-body">
+        <p><strong>Data &amp; artwork</strong><span id="attribution"></span></p>
+        <p><strong>Icons</strong> <a href="https://iconoir.com" target="_blank" rel="noopener noreferrer">Iconoir</a> (MIT) · Platform icons via <a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons</a> (CC0)</p>
+        <p><strong>Platform glyphs</strong> PS2 via <a href="https://www.svgrepo.com/svg/306573/playstation2" target="_blank" rel="noopener noreferrer">SVG Repo</a> (Logo license) · PS3 by <a href="https://www.svgrepo.com/svg/443333/brand-playstation3" target="_blank" rel="noopener noreferrer">Diemen Design / SVG Repo</a> (MIT) · PS4 and PSP via <a href="https://thesvg.org/icon/playstation-4" target="_blank" rel="noopener noreferrer">theSVG</a> (CC0)</p>
+      </div>
+    </details>
+  </div>
+  <div class="footbottom"><span>© 2026 Jvy GameVault</span><span>Built by JV</span></div>
+</footer>
 <script>
 const embedded=null; // SAFE_PREVIEW_DATA
 let STATIC_SITE=true; let SITE_BASE='./'; // BUILD_CONFIG
@@ -1009,6 +1118,25 @@ function filtersActive(includePlatinum) {
   return $('query').value.trim() !== '' || Object.keys(MULTI_DEFS).some(id => getMulti(id).length > 0)
     || scoreFilterActive() || $('review').value !== ''
     || (includePlatinum && $('platinum').value !== '');
+}
+let filtersOpen = false;
+function activeFilterCount(includePlatinum) {
+  let n = 0;
+  for (const id of Object.keys(MULTI_DEFS)) if (getMulti(id).length) n++;
+  if (scoreFilterActive()) n++;
+  if ($('review').value !== '') n++;
+  if (includePlatinum && $('platinum').value !== '') n++;
+  return n;
+}
+function syncFilterPanel(count) {
+  const fields = $('filterFields'), btn = $('filtersToggle'), badge = $('filtersCount');
+  if (fields) fields.hidden = !filtersOpen;
+  if (btn) {
+    btn.setAttribute('aria-expanded', String(filtersOpen));
+    btn.classList.toggle('hasfilters', count > 0);
+    btn.title = count > 0 ? count + (count === 1 ? ' filter active' : ' filters active') : 'Show library filters';
+  }
+  if (badge) { badge.hidden = !(count > 0); badge.textContent = String(count); }
 }
 function resetFilters() {
   $('query').value = '';
@@ -1372,7 +1500,7 @@ function showPeek(card, g) {
   if (isCover(g.cover_url)) { const im = el('img'); im.src = g.cover_url; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); art.append(im); }
   const body = el('div', undefined, 'pkbody');
   body.append(el('div', g.title, 'pktitle'));
-  const meta = [g.status, g.genre, g.developer, g.release_year].filter(Boolean).join(' ? ');
+  const meta = [g.status, g.genre, g.developer, g.release_year].filter(Boolean).join(' \u00b7 ');
   body.append(el('div', meta || 'Game', 'pkmeta'));
   const text = g.review_text || g.note || '';
   if (text) body.append(el('div', text, 'pktext'));
@@ -1381,8 +1509,9 @@ function showPeek(card, g) {
   if (g.rating != null) tags.append(el('span', g.rating + '/10'));
   if (g.platinum === 1) tags.append(el('span', 'Platinum'));
   if (g.spoiler === 1 && g.review_text) { const st = el('span', undefined, 'pk-spoiler'); st.innerHTML = spoilerTagHTML(); tags.append(st); }
-  const pl = platformsOf(g); if (pl.length) tags.append(el('span', pl.join(' ? ')));
   if (tags.childNodes.length) body.append(tags);
+  const pl = platformsOf(g);
+  if (pl.length) body.append(platformGroup(pl, 'div', 'pkplats'));
   pk.append(art, body);
   pk.hidden = false;
   const r = card.getBoundingClientRect(), w = 324, h = pk.offsetHeight || 150, gap = 10;
@@ -1553,9 +1682,9 @@ function renderStats(sec, games, enrichedReviews) {
   // 1) Rating distribution: column chart coloured by score band, with average in the header.
   const rated = enrichedReviews.filter(r => r.rating != null);
   const avg = rated.length ? rated.reduce((s, r) => s + Math.min(10, Math.max(1, r.rating)), 0) / rated.length : 0;
-  const c1 = statCard('Rating distribution', rated.length ? avg.toFixed(1) : '?', rated.length ? 'avg' : '');
+  const c1 = statCard('Rating distribution', rated.length ? avg.toFixed(1) : '\u2014', rated.length ? 'avg' : '');
   const key = el('div', undefined, 'chartkey');
-  [['1?4', 'var(--band-low)'], ['5?7', 'var(--band-mid)'], ['8?10', 'var(--band-high)']].forEach(([t, c]) => {
+  [['1\u20134', 'var(--band-low)'], ['5\u20137', 'var(--band-mid)'], ['8\u201310', 'var(--band-high)']].forEach(([t, c]) => {
     const s = el('span'), i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); key.append(s);
   });
   c1.append(key);
@@ -1574,42 +1703,41 @@ function renderStats(sec, games, enrichedReviews) {
   }
   c1.append(vchart);
 
-  // 2) Play status: SVG donut ring with percentage legend.
+  // 2) Play status: stacked share bar + legend grid (fills the card, no donut whitespace).
   const statuses = ['Beat', 'Played', 'Quit', 'Playing', 'Paused', 'Backlog'];
   const colors = { Beat: '#93d68f', Played: '#93d68f', Quit: '#f29b8e', Playing: '#8fbdf0', Paused: '#f0c45c', Backlog: '#7d8794' };
   const st = statuses.map(s => [s, enrichedReviews.filter(r => r.status === s).length]);
   const totalSt = st.reduce((a, x) => a + x[1], 0);
   const beatCount = st.find(x => x[0] === 'Beat')[1];
   const beatPct = totalSt ? Math.round(beatCount / totalSt * 100) : 0;
-  const c2 = statCard('Play status', totalSt ? beatPct + '%' : '?', totalSt ? 'beat' : '');
-  const viz = el('div', undefined, 'statusviz');
-  const R = 50, C = 2 * Math.PI * R;
-  const donut = svgEl('svg', {
-    viewBox: '0 0 140 140', class: 'donutring', role: 'img',
-    'aria-label': 'Play status: ' + st.map(([s, v]) => s + ' ' + v + (totalSt ? ' (' + Math.round(v / totalSt * 100) + '%)' : '')).join(', ')
-  });
-  donut.append(svgEl('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#2a2622', 'stroke-width': 14 }));
-  let off = 0;
-  for (const [s, v] of st) {
-    if (!v || !totalSt) continue;
-    const seg = (v / totalSt) * C;
-    donut.append(svgEl('circle', {
-      cx: 70, cy: 70, r: R, fill: 'none', stroke: colors[s], 'stroke-width': 14,
-      'stroke-dasharray': Math.max(0.5, seg - 1.5) + ' ' + C, 'stroke-dashoffset': -off, transform: 'rotate(-90 70 70)'
-    }));
-    off += seg;
+  const c2 = statCard('Play status', totalSt ? beatPct + '%' : '\u2014', totalSt ? 'beat' : '');
+  const viz = el('div', undefined, 'statusviz2');
+  if (totalSt) {
+    const bar = el('div', undefined, 'statusstack');
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', 'Play status: ' + st.map(([s, v]) => s + ' ' + v + ' (' + Math.round(v / totalSt * 100) + '%)').join(', '));
+    for (const [s, v] of st) {
+      if (!v) continue;
+      const seg = el('i');
+      seg.style.flex = v + ' 1 0%';
+      seg.style.background = colors[s];
+      seg.title = s + ': ' + v + ' (' + Math.round(v / totalSt * 100) + '%)';
+      bar.append(seg);
+    }
+    viz.append(bar);
+    const legend = el('div', undefined, 'statuslegend2');
+    for (const [s, v] of st) {
+      const row = el('div', undefined, 'srow2' + (v ? '' : ' zero'));
+      const dot = el('i'); dot.style.background = colors[s];
+      row.append(dot, el('span', s, 'sname2'), el('b', String(v)), el('em', totalSt ? Math.round(v / totalSt * 100) + '%' : '\u2014'));
+      legend.append(row);
+    }
+    viz.append(legend);
+    viz.append(el('p', totalSt + ' published ' + (totalSt === 1 ? 'entry' : 'entries') + ' with a play status', 'statusnote'));
+  } else {
+    viz.append(el('p', 'No play statuses published yet.', 'muted'));
   }
-  donut.append(svgEl('text', { x: 70, y: 67, 'text-anchor': 'middle', fill: '#f6efe3', 'font-size': '27', 'font-weight': 700 }, beatPct + '%'));
-  donut.append(svgEl('text', { x: 70, y: 84, 'text-anchor': 'middle', fill: '#b9afa0', 'font-size': '10', 'letter-spacing': '1.2' }, 'BEAT'));
-  viz.append(donut);
-  const legend = el('div', undefined, 'statuslegend');
-  for (const [s, v] of st) {
-    const row = el('div', undefined, 'srow');
-    const dot = el('i'); dot.style.background = colors[s];
-    row.append(dot, el('span', s), el('b', String(v)), el('em', totalSt ? Math.round(v / totalSt * 100) + '%' : '?'));
-    legend.append(row);
-  }
-  viz.append(legend); c2.append(viz);
+  c2.append(viz);
 
   // 3) Consoles played: icon heat tiles (4 across when they fill evenly), tint + bar scaled by count.
   const platCount = new Map();
@@ -1654,10 +1782,10 @@ function renderStats(sec, games, enrichedReviews) {
     list.setAttribute('aria-label', 'Top genres by games: ' + rows.map(r => r.name + ' ' + r.value).join(', '));
     rows.forEach((r, i) => {
       const row = el('div', undefined, 'grow' + (r.other ? ' other' : ''));
-      row.title = r.name + ': ' + r.value + (r.value === 1 ? ' game' : ' games') + (r.detail ? ' ? ' + r.detail : '');
+      row.title = r.name + ': ' + r.value + (r.value === 1 ? ' game' : ' games') + (r.detail ? ' \u00b7 ' + r.detail : '');
       const num = el('span', undefined, 'gnum');
       num.append(document.createTextNode(String(r.value)), el('small', r.value === 1 ? 'game' : 'games'));
-      row.append(el('span', r.other ? '?' : String(i + 1), 'grank'), el('span', r.name, 'gname'), num);
+      row.append(el('span', r.other ? '\u2013' : String(i + 1), 'grank'), el('span', r.name, 'gname'), num);
       const track = el('span', undefined, 'gtrack'); const fill = el('i');
       fill.style.width = Math.max(5, r.value / maxVal * 100) + '%';
       track.append(fill); row.append(track);
@@ -1938,12 +2066,13 @@ function renderMustPlay(games) {
   const items = data.must_play || [];
   toolbar.hidden = true;
   $('searchPreview').hidden = true;
+  $('seriesbar').hidden = true;
   $('heading').textContent = TAB_HEADING.mustplay;
-  $('count').textContent = items.length + (items.length === 1 ? ' game' : ' games') + ', in order';
-  $('items').className = 'mustgrid';
+  $('count').textContent = items.length ? items.length + (items.length === 1 ? ' game' : ' games') + ', in your order' : '';
+  $('items').className = 'grid';
   $('items').replaceChildren();
   const by = new Map(games.map(g => [g.id, g]));
-  for (const m of items) $('items').append(rankedCard(m.position, mustCardEl(m, by, true)));
+  for (const m of items) $('items').append(mustCardEl(m, by, false));
   $('notice').textContent = items.length ? '' : 'No must-play games available.';
   currentItems = []; loadTab = ''; updateLoadMore();
 }
@@ -2097,23 +2226,40 @@ function render() {
   }
   $('notice').textContent = '';
   if (tab === 'mustplay') { renderMustPlay(games); return; }
+  if (tab === 'platinum') {
+    // Platinum is a small gallery: no filter panel and no filters applied.
+    toolbar.hidden = true;
+    $('searchPreview').hidden = true;
+    $('seriesbar').hidden = true;
+    $('heading').textContent = TAB_HEADING.platinum;
+    const platList = games.filter(g => g.platinum === 1).sort((a, b) => a.title.localeCompare(b.title));
+    $('count').textContent = platList.length + (platList.length === 1 ? ' result' : ' results');
+    $('items').className = 'grid';
+    $('items').replaceChildren();
+    currentItems = platList; loadTab = 'platinum';
+    appendNextPage();
+    $('notice').textContent = platList.length ? '' : 'No platinum games yet.';
+    scheduleLoadMore();
+    return;
+  }
   toolbar.hidden = false;
   if (!filtersFilled) { fillFilterOptions(games); filtersFilled = true; }
   if (pendingLibFilter) {
+    filtersOpen = true;
     for (const [id, v] of Object.entries(pendingLibFilter)) applyFilterSetting(id, v);
     pendingLibFilter = null;
   }
-  const isPlatinumTab = tab === 'platinum';
-  $('fldPlatinum').hidden = isPlatinumTab;
+  $('fldPlatinum').hidden = false;
   $('fldView').hidden = tab !== 'library';
   $('viewListBtn').setAttribute('aria-pressed', String(libView === 'list'));
   $('viewGridBtn').setAttribute('aria-pressed', String(libView === 'grid'));
-  const includePlatinum = !isPlatinumTab;
-  const base = tab === 'reviews' ? enrichedReviews.filter(g => g.review_text) : isPlatinumTab ? games.filter(g => g.platinum === 1) : games;
+  const includePlatinum = true;
+  const base = tab === 'reviews' ? enrichedReviews.filter(g => g.review_text) : games;
   const active = filtersActive(includePlatinum);
   const sortMode = $('sort').value;
   const filtered = sortGames(applyFilters(base, includePlatinum), sortMode);
   $('clearfilters').hidden = !active;
+  syncFilterPanel(activeFilterCount(includePlatinum));
   $('heading').textContent = TAB_HEADING[tab] || 'Library';
   $('count').textContent = active
     ? filtered.length + ' of ' + base.length + (base.length === 1 ? ' result' : ' results')
@@ -2133,12 +2279,28 @@ function render() {
   $('notice').textContent = filtered.length ? '' : (active ? 'No published games match these filters.' : 'No published games match this view.');
   scheduleLoadMore();
 }
+function clearGameParam() {
+  try {
+    const u = new URL(location.href);
+    let changed = false;
+    if (u.searchParams.has('game')) { u.searchParams.delete('game'); changed = true; }
+    if (/^#game=/i.test(u.hash || '')) { u.hash = ''; changed = true; }
+    if (changed) history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch { /* ignore */ }
+}
+function goHome() {
+  if ($('detail').open) $('detail').close();
+  if ($('shareDlg').open) $('shareDlg').close();
+  setTab('home');
+}
 function setTab(name) {
   tab = (name === 'home' || TAB_HEADING[name]) ? name : 'home';
+  clearGameParam();
   document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-current', String(x.dataset.tab === tab)));
   window.scrollTo(0, 0);
   render();
 }
+$('brandHome').addEventListener('click', ev => { ev.preventDefault(); goHome(); });
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => setTab(b.dataset.goto));
 for (const id of ['query', 'platinum', 'review', 'sort']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => render());
@@ -2160,6 +2322,7 @@ updateScoreUI();
 $('viewListBtn').onclick = () => { if (libView !== 'list') { libView = 'list'; render(); } };
 $('viewGridBtn').onclick = () => { if (libView !== 'grid') { libView = 'grid'; render(); } };
 $('clearfilters').onclick = () => { resetFilters(); render(); $('query').focus(); };
+$('filtersToggle').onclick = () => { filtersOpen = !filtersOpen; syncFilterPanel(activeFilterCount(true)); };
 $('seriesToggleAll').onclick = () => {
   const groups = [...$('items').querySelectorAll('.seriesgroup')];
   const anyCollapsed = groups.some(g => g.classList.contains('collapsed'));
@@ -2183,6 +2346,7 @@ if ('IntersectionObserver' in window) {
 $('close').onclick = () => $('detail').close();
 $('detail').addEventListener('close', () => {
   unlockPageScroll();
+  clearGameParam();
   if (lastOpener && lastOpener.isConnected) lastOpener.focus({ preventScroll: true });
 });
 $('retry').onclick = () => start();
@@ -2771,7 +2935,11 @@ async function openShare(g, opener) {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       shareCardState.native = file;
       native.hidden = false;
-      native.onclick = () => { navigator.share({ files: [file], title: 'Jvy GameVault review · ' + g.title, text: 'My review of ' + g.title + ' on Jvy GameVault' }).catch(() => {}); };
+      native.onclick = () => {
+        const rating = g.rating != null && Number.isFinite(Number(g.rating)) ? ' - ' + Number(g.rating) + '/10' : '';
+        const text = g.title + ' review' + rating + '\nLink: ' + shareUrlFor(g);
+        navigator.share({ files: [file], title: g.title + ' review', text }).catch(() => {});
+      };
     }
   } catch (err) {
     if (shareCardState.token !== token) return;
@@ -2814,13 +2982,13 @@ async function start() {
     openSharedLink();
     const coverSources = new Set([...data.games, ...(data.platinum || []), ...(data.must_play || [])].map(g => g.cover_source).filter(Boolean));
     let attribution = '';
-    if (coverSources.has('IGDB')) attribution = ' · Game data and artwork via IGDB';
+    if (coverSources.has('IGDB')) attribution = 'Game data and artwork via IGDB.';
     else {
       const names = ['Steam', 'Wikipedia', 'HowLongToBeat'].filter(s => coverSources.has(s)).map(s => s === 'Wikipedia' ? 'Wikipedia (fair-use covers' + (STATIC_SITE ? '' : ', kept private') + ')' : s);
-      if (names.length) attribution = ' · Cover art via ' + names.join(' and ');
+      if (names.length) attribution = 'Cover art via ' + names.join(' and ') + '.';
     }
-    if ([...data.games, ...(data.platinum || []), ...(data.must_play || [])].some(g => g.metacritic_score != null || g.metacritic_user_score != null)) attribution += ' · Metacritic scores via Metacritic';
-    $('attribution').textContent = attribution;
+    if ([...data.games, ...(data.platinum || []), ...(data.must_play || [])].some(g => g.metacritic_score != null || g.metacritic_user_score != null)) attribution += (attribution ? ' ' : '') + 'Metacritic scores via Metacritic.';
+    $('attribution').textContent = attribution || 'Published library and reviews only.';
   } catch {
     $('notice').textContent = 'Library unavailable. Try again in a moment.';
     $('retry').hidden = false;
