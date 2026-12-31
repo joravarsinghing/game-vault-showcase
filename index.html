@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#141414">
-<link rel="icon" type="image/png" href="icons/platinum-trophy.png">
+<link rel="icon" type="image/png" href="icons/app-logo.png">
 <style>
   :root {
     color-scheme: dark;
@@ -704,6 +704,10 @@
   .statuslegend2 .srow2.zero { opacity: .5; }
   .statusnote { margin: 0; color: #8f8f8f; font-size: 11.5px; }
   @media (max-width: 380px) { .statuslegend2 { grid-template-columns: 1fr; } }
+  /* app logo (J-controller) */
+  .brand .brandlogo { width: 26px; height: 26px; object-fit: contain; flex: none; margin-right: 4px; }
+  .footbrand .footlogo img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+  @media (max-width: 680px) { header nav .brand .brandlogo { width: 24px; height: 24px; } }
   /* footer redesign */
   footer { margin-top: 56px; padding: 28px 24px 22px; border-top: 1px solid #222; color: #8a8a8a; font-size: 12.5px; text-align: left; }
   .footgrid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr); gap: 22px 40px; align-items: start; }
@@ -761,7 +765,7 @@
 <a class="skip" href="#collection">Skip to collection</a>
 <header>
   <nav aria-label="Main">
-    <a class="brand" id="brandHome" href="./" aria-label="Jvy GameVault — Home"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>JVY GAME<span>VAULT</span></a>
+    <a class="brand" id="brandHome" href="./" aria-label="Jvy GameVault — Home"><img class="brandlogo" src="icons/app-logo.webp" alt="" width="26" height="26">JVY GAME<span>VAULT</span></a>
     <button data-tab="home" aria-current="true"><svg class="ic" aria-hidden="true"><use href="#ic-view-grid"></use></svg>Home</button>
     <button data-tab="library"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>Library</button>
     <button data-tab="mustplay"><svg class="ic" aria-hidden="true"><use href="#ic-star"></use></svg>Must-play</button>
@@ -854,7 +858,7 @@
 <footer>
   <div class="footgrid">
     <div class="footbrand">
-      <span class="footlogo"><svg class="ic" aria-hidden="true"><use href="#ic-gamepad"></use></svg>JVY GAME<span>VAULT</span></span>
+      <span class="footlogo"><img src="icons/app-logo.webp" alt="" width="22" height="22">JVY GAME<span>VAULT</span></span>
       <p>A personal gaming archive by <strong>JV</strong> — the games I own, the ones I've finished, and the ones I'd recommend.</p>
       <a class="footlink" href="https://joravarsinghing.github.io/portfolio/" target="_blank" rel="noopener noreferrer">JV's portfolio <span aria-hidden="true">↗</span></a>
     </div>
@@ -2672,6 +2676,7 @@ async function buildShareCard(g) {
   } catch { /* system font fallback */ }
   const coverSrc = typeof g.cover_url === 'string' && /^(?:\/artwork\/|artwork\/)/.test(g.cover_url) ? g.cover_url : null;
   const coverIm = await loadShareImage(coverSrc);
+  const logoIm = await loadShareImage('icons/app-logo.webp');
   const platList = platformsOf(g).slice(0, 4);
   const platSpecs = platList.map(pl => sharePlatformSpec(pl));
   const platImgs = await Promise.all(platSpecs.map(sp => sp.imgSrc ? loadShareImage(sp.imgSrc) : Promise.resolve(null)));
@@ -2689,14 +2694,19 @@ async function buildShareCard(g) {
   ctx.fillStyle = glow; ctx.fillRect(0, 0, W, 720);
   ctx.fillStyle = '#e50914'; ctx.fillRect(0, 0, W, 8);
 
-  // Brand row
-  ctx.save();
-  ctx.translate(64, 50); ctx.scale(1.5, 1.5);
-  ctx.strokeStyle = '#e50914'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const d of SHARE_GAMEPAD) ctx.stroke(new Path2D(d));
-  ctx.restore();
+  // Brand row (app logo; fallback is the old stroked gamepad)
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   let bx = 64 + 24 * 1.5 + 16;
+  if (logoIm) {
+    const lh = 46, lw = lh * (logoIm.naturalWidth && logoIm.naturalHeight ? logoIm.naturalWidth / logoIm.naturalHeight : 1);
+    ctx.drawImage(logoIm, 62, 54, lw, lh);
+  } else {
+    ctx.save();
+    ctx.translate(64, 50); ctx.scale(1.5, 1.5);
+    ctx.strokeStyle = '#e50914'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const d of SHARE_GAMEPAD) ctx.stroke(new Path2D(d));
+    ctx.restore();
+  }
   ctx.font = '900 34px ' + serif;
   ctx.fillStyle = '#f5f5f5'; ctx.fillText('JVY ', bx, 77); bx += ctx.measureText('JVY ').width;
   ctx.fillText('GAME', bx, 77); bx += ctx.measureText('GAME').width;
