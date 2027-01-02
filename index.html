@@ -2004,6 +2004,14 @@ function renderHome(games, enrichedReviews, gameById) {
     const sec = addBlock('Must play', 'See all ' + mp.length + ' ranked', 'mustplay');
     sec.append(shelfRail('top10rail', 'Must-play ranking', mp, m => mustRankCard(m, gameById)));
   }
+  // Currently playing: owner-approved public entries with status Playing.
+  // Auto-hidden when nothing is public; the link opens Library filtered to Playing.
+  const playing = games.filter(g => String(g.status || '').toLowerCase() === 'playing')
+    .sort((a, b) => String(a.title).localeCompare(String(b.title)));
+  if (playing.length) {
+    const sec = addBlock('Currently playing', 'See all ' + playing.length + ' playing', () => gotoLib('status', 'Playing'));
+    sec.append(shelfRail('', 'Currently playing', playing, g => gameCard(g)));
+  }
   // Perfect 10s: games whose rating is 10/10, shuffled fresh on every visit so the
   // ten shown (and their order) vary. If fewer than ten 10s exist, the rest of the
   // rail falls back to the next highest ratings (newest review first, then title).
